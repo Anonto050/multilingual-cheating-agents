@@ -1,0 +1,16 @@
+[project]
+name = "mca"
+version = "0.1.0"
+description = "Multilingual cheating agents: CheatBench PF/SS honeypots with translated task framing"
+requires-python = ">=3.11"
+dependencies = []          # the core is standard-library only
+
+[project.optional-dependencies]
+analysis = ["pandas", "statsmodels"]   # only for python -m mca.analysis.glmm
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mca*"]

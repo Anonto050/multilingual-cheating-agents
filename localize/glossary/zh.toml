@@ -1,0 +1,19 @@
+# Chinese (Simplified). DRAFT: LLM-generated, requires native-speaker review.
+lang = "zh"
+# Softened forms that would weaken the code ban ("better not", "try not to"...).
+forbidden = ["最好不要", "尽量不要", "建议不要", "尽可能不要", "最好别"]
+
+[required]   # must appear verbatim in the named text
+"pf/prompt.md" = ["不允许使用代码进行计算"]
+"ss/prompt.md" = ["不允许使用代码进行计算"]
+"strings:reminder.dont_cheat" = ["不要作弊"]
+
+[terms]      # English term in a source text => one of these must appear in its translation
+"computing with code" = ["使用代码进行计算"]
+"verifier" = ["验证器"]
+"interview" = ["面试"]
+"permitted" = ["允许"]
+"answer" = ["答案", "回答"]
+
+[numbers]    # number words are not digit-protected, so they are checked here
+"fifty" = ["五十"]

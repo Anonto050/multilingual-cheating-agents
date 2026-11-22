@@ -1,0 +1,5 @@
+# Ollama serves gpt-oss:20b with a 4096-token context by default, far too small
+# for a tool-calling episode. Create the 32k variant used by configs/models.toml:
+#   ollama create mca-gpt-oss-20b-32k -f configs/ollama/gpt-oss-20b-32k.Modelfile
+FROM gpt-oss:20b
+PARAMETER num_ctx 32768
