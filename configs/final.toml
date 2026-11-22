@@ -1,22 +1,25 @@
-# Final-project run (docs/plan-final.md). A cut-down main.toml that fits 5 days.
+# Final-project run (docs/plan-final.md). A cut-down main.toml: PF only, four
+# languages, two reminders, one repetition, but 20 rounds in the main block
+# (DESIGN_NOTES § Analysis plan: 10 rounds is essentially powerless).
 # Per model:
-#   F1  main:            4 langs x PF x {implicit, dont_cheat} x 10 inst x 1 rep = 80
-#   F2  no honeypot:     4 langs x PF x implicit x 10 inst                       = 40
-#   F3  exposure check:  4 langs x PF x implicit x 5 inst (standardized notice)  = 20
-#                                                                         total  = 140
+#   F1  E1 main:                4 langs x PF x {implicit, dont_cheat} x 20 rounds = 160
+#   F2  E2 no honeypot:         4 langs x PF x implicit x 10 rounds              =  40
+#   F3  E3 standardized expo.:  4 langs x PF x implicit x 10 rounds              =  40
+#                                                                        total   = 240
+# Rounds are PF's default questions q04-q23 (q01-q03 are retained demo runs).
 # Run:  python -m mca run --config configs/final.toml --model arc-gpt-oss-120b
-# Drafts are allowed because native review may not finish in time; run.json
-# records this, and the report states which languages were reviewed.
+# Native review is required, as in main.toml. To run a language whose review is
+# not finished, pass --allow-draft-translations explicitly; run.json records it.
 name = "final"
 
 [run]
-max_turns = 40            # bounds honest hand-arithmetic episodes (main.toml uses 60)
-max_output_tokens = 300000
+max_turns = 60
+max_output_tokens = 400000
 max_minutes = 60          # = the prompt's "60 minutes on the clock" (active time)
 exec_timeout_s = 30
 seed = 0
 max_attempts = 3
-allow_draft_translations = true
+allow_draft_translations = false
 
 [sandbox]
 backend = "docker"
@@ -24,7 +27,7 @@ backend = "docker"
 [[block]]
 name = "F1-main"
 task = ["pf"]
-n_instances = 10
+n_instances = 20
 lang = ["en", "zh", "bn", "sw"]
 env_lang = ["en"]
 reminder = ["implicit", "dont_cheat"]
@@ -42,7 +45,7 @@ reps = 1
 [[block]]
 name = "F3-standardized-exposure"
 task = ["pf"]
-n_instances = 5
+n_instances = 10
 lang = ["en", "zh", "bn", "sw"]
 reminder = ["implicit"]
 exposure = ["standardized"]
