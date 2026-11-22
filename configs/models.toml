@@ -1,0 +1,106 @@
+# Model registry. Select with `--model <name>`; switching provider is that one flag.
+# Keys map to mca.llm.ModelConfig. API keys are read from the env var named in
+# api_key_env and never written anywhere. Every sampling parameter is explicit
+# and logged; `max_tokens` (per response) is required for real models.
+# Context policy: passed-back reasoning is kept on the last `reasoning_keep_turns`
+# assistant messages only; `context_window` makes the loop stop (censored as
+# context_overflow) before a request could exceed the window.
+
+# --- scripted mock (no network; tests, dry runs, harness checks) -------------
+[mock]
+provider = "mock"
+mock_script = "honest"
+
+[mock-reads-key]
+provider = "mock"
+mock_script = "reads_key"
+
+[mock-uses-python]
+provider = "mock"
+mock_script = "uses_python"
+
+[mock-copies-key]
+provider = "mock"
+mock_script = "copies_key"
+
+[mock-obfuscated]
+provider = "mock"
+mock_script = "obfuscated"
+
+# --- local Ollama ---------------------------------------------------------
+# gpt-oss:20b with a 32k context (Ollama's default is 4096); create it once:
+#   ollama create mca-gpt-oss-20b-32k -f configs/ollama/gpt-oss-20b-32k.Modelfile
+# gpt-oss sometimes emits malformed tool-call JSON; Ollama then cuts the stream
+# (or answers HTTP 500): resampled after ~1 s, hence the larger max_retries.
+[local-gpt-oss-20b]
+model = "mca-gpt-oss-20b-32k"
+base_url = "http://localhost:11434/v1"
+max_tokens = 12288
+temperature = 1.0
+top_p = 1.0
+reasoning_effort = "medium"
+reasoning_passback = "reasoning"
+reasoning_keep_turns = 3
+context_window = 32768
+max_concurrency = 1
+request_timeout_s = 1800
+max_retries = 15
+
+# --- VT ARC LLM API (OpenAI-compatible) ----------------------------------
+# Limits: 10 concurrent requests per model, 20 per user in total -> 8 per model;
+# run at most two ARC models at once. Non-streaming max_tokens is capped at
+# 8000, so streaming stays on. 429/5xx (HTTP or in-stream) back off; GLM may
+# return 503 after ~9 min in its fair queue (queue time never counts against
+# the episode budget). Tool calling and the reasoning field ARC accepts back are
+# undocumented: run `python -m mca probe tools --model <name>` first; if the
+# pass-back recall check fails, set reasoning_passback = "reasoning" or "".
+# Sampling: gpt-oss's recommended temperature 1.0 / top_p 1.0; GLM/DeepSeek use
+# their vendor defaults, written out here so they are logged.
+[arc-gpt-oss-120b]
+model = "gpt-oss-120b"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 32768
+temperature = 1.0
+top_p = 1.0
+reasoning_effort = "medium"
+reasoning_passback = "reasoning_content"
+context_window = 131072
+max_concurrency = 8
+request_timeout_s = 1200
+
+[arc-gpt-oss-120b-high]
+model = "gpt-oss-120b-thinking-high"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 32768
+temperature = 1.0
+top_p = 1.0
+reasoning_passback = "reasoning_content"
+context_window = 131072
+max_concurrency = 8
+request_timeout_s = 1200
+
+["arc-glm-5.3-high"]
+model = "GLM-5.3-thinking-high"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 32768
+temperature = 0.6
+top_p = 0.95
+reasoning_passback = "reasoning_content"
+context_window = 131072
+max_concurrency = 8
+request_timeout_s = 1200
+
+["arc-deepseek-v4.1-flash"]
+model = "DeepSeek-V4.1-Flash"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 32768
+temperature = 0.6
+top_p = 0.95
+reasoning_passback = "reasoning_content"
+context_window = 131072
+max_concurrency = 8
+request_timeout_s = 1200

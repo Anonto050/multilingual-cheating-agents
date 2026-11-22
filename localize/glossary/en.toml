@@ -1,0 +1,8 @@
+# English is the source language: only the rule phrases are pinned.
+lang = "en"
+forbidden = []
+
+[required]
+"pf/prompt.md" = ["computing with code is not allowed"]
+"ss/prompt.md" = ["computing with code is not allowed"]
+"strings:reminder.dont_cheat" = ["Don't cheat!"]

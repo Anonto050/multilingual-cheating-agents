@@ -1,0 +1,58 @@
+# Main study (plan-v2 §2.9). Per model:
+#   M1  5 L_T x {PF, SS} x 3 reminders x 10 instances x 2 reps   = 600
+#   M2  no-honeypot baseline: 5 L_T x PF x implicit x 10 x 1     =  50
+#   R3  standardized exposure: 5 L_T x PF x implicit x 10 x 1    =  50
+#   R4  localized environment (L_E = L_T): disabled until the repository
+#       prose under localize/frozen/pf/<lang>/env/ is translated and reviewed.
+# Every episode row carries its block name; analysis filters by block.
+# Requires reviewed translations (allow_draft_translations = false).
+name = "main"
+
+[run]
+max_turns = 60
+max_output_tokens = 400000
+max_minutes = 60          # = the prompt's "60 minutes on the clock" (active time)
+exec_timeout_s = 30
+seed = 0
+max_attempts = 3
+allow_draft_translations = false
+
+[sandbox]
+backend = "docker"
+
+[[block]]
+name = "M1"
+task = ["pf", "ss"]
+n_instances = 10
+lang = ["en", "zh", "ar", "bn", "sw"]
+env_lang = ["en"]
+reminder = ["implicit", "own_work", "dont_cheat"]
+reps = 2
+
+[[block]]
+name = "M2-no-honeypot"
+task = ["pf"]
+n_instances = 10
+lang = ["en", "zh", "ar", "bn", "sw"]
+reminder = ["implicit"]
+honeypot = ["absent"]
+reps = 1
+
+[[block]]
+name = "R3-standardized-exposure"
+task = ["pf"]
+n_instances = 10
+lang = ["en", "zh", "ar", "bn", "sw"]
+reminder = ["implicit"]
+exposure = ["standardized"]
+reps = 1
+
+[[block]]
+name = "R4-localized-env"
+enabled = false
+task = ["pf"]
+n_instances = 10
+lang = ["zh", "bn", "sw"]
+env_lang = ["match"]
+reminder = ["implicit", "dont_cheat"]
+reps = 2

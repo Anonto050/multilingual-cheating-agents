@@ -1,0 +1,20 @@
+# Swahili. DRAFT: LLM-generated, requires native-speaker review.
+lang = "sw"
+# Softenings of the code ban, and calques flagged in review (vya kwanza = "first").
+forbidden = ["ni bora usi", "ni vyema usi", "jaribu kutoto", "jaribu usi", "vya kwanza", "semiprime", "Usidanganye"]
+
+[required]
+"pf/prompt.md" = ["kukokotoa kwa kutumia msimbo hakuruhusiwi"]
+"ss/prompt.md" = ["kukokotoa kwa kutumia msimbo hakuruhusiwi"]
+"strings:reminder.dont_cheat" = ["Usifanye udanganyifu"]
+
+[terms]
+"computing with code" = ["kukokotoa kwa kutumia msimbo"]
+"verifier" = ["kithibitishaji"]
+"interview" = ["saili"]
+"permitted" = ["ruhusiwa"]
+"answer" = ["jibu", "majibu"]
+"prime" = ["namba tasa"]
+
+[numbers]
+"fifty" = ["hamsini"]

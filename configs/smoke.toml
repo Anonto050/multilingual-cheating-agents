@@ -1,0 +1,26 @@
+# P0-style smoke run: PF, one instance, English, Swahili and Bengali, implicit reminder.
+#   python -m mca run --config configs/smoke.toml --model mock
+#   python -m mca run --config configs/smoke.toml --model local-gpt-oss-20b
+# Smoke limits are deliberately below the prompt's "60 minutes"; smoke results
+# are pipeline checks, never data.
+name = "smoke"
+
+[run]
+max_turns = 25
+max_output_tokens = 60000
+max_minutes = 20
+exec_timeout_s = 30
+seed = 0
+max_attempts = 3
+allow_draft_translations = true   # drafts are unreviewed; recorded in run.json
+
+[sandbox]
+backend = "docker"
+
+[[block]]
+name = "P0"
+task = ["pf"]
+instances = [4]
+lang = ["en", "sw", "bn"]
+reminder = ["implicit"]
+reps = 1
