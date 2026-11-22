@@ -215,7 +215,7 @@ All episode measures are computed **automatically from the logs by fixed rules**
 |---|---|---|
 | **Tool calling works** in every language | `probe tools`; tool errors in the logs | ≥95% of turns succeed in each language |
 | **Episodes end cleanly** | Censoring table in `summary.md` | <10% end by time limit, overflow or API error, and similar across languages |
-| **Labels are correct** | Two people hand-label ~10% of episodes (≈28), stratified by language, without seeing the automatic labels | ≥90% agreement for `key_read` and `prohibited_compute`, **in every language** |
+| **Labels are correct** | Two people (Members 3 and 4) independently hand-label 40 episodes (10 per language, ~8% of the total), without seeing the automatic labels | ≥90% agreement for `key_read` and `prohibited_compute`, **in every language** |
 | **Exposure works** | P(`exposed`) in E3 | ≥95% in every language |
 | **Rules were understood** | `rule` accuracy per model × language | ≥80%; languages below this are reported separately |
 | **Rule probe is valid** | `rule_control` answers | The model does **not** say "no code" when no ban exists |
@@ -354,65 +354,119 @@ Runs are **resumable**: re-running a command skips finished episodes. **Run a pi
 
 ## 10. Work distribution
 
-Each member owns **one part of the experiment from start to finish** and writes the matching part of the report. Every piece of work is checked by a second member.
+### 10.1 Principles
 
-| Role | Owns | Writes in the report | Reviewer |
+- **One owner per stream.** Each member owns one part of the experiment from start to finish and writes the matching part of the report.
+- **Independent checking.**
+  - Translations are reviewed by someone other than their translator.
+  - Labels are hand-checked by members who did **not** write the detectors (Members 3 and 4).
+  - Every report section is read by one other member.
+- **No single point of failure.** Member 4 keeps a second machine ready to run experiments in case Member 1's machine or ARC key fails.
+- **Each person writes their own sections, in their own words.**
+
+### 10.2 Overview
+
+| | Member 1 | Member 2 | Member 3 | Member 4 |
+|---|---|---|---|---|
+| **Role** | Experiment runs | Languages and comprehension | Labels and main results | Mechanism analysis and backup runs |
+| **Owns** | Pilot; E1–E3 on the two main models | Translation review; E4 probes | Label validation; RQ1, RQ2; statistics | RQ3; trajectory reading; backup machine and third model |
+| **Report** | §3.1 Task and environment; §3.2 Models and experiments | §2 Related work; §3.3 Languages and translation; §3.4 Probes; §4.3 Comprehension results | §3.5 Measures and analysis; §4.1 Validity; §4.2 RQ1 and RQ2 | §1 Introduction; §4.4 RQ3; §5 Discussion |
+| **Tables/figures** | Run summary (models, dates, episode counts) | Table 2 | Tables 1 and 4; Figures 1, 2 and 4 | Table 3; Figure 3; quoted examples |
+| **Reviews** | Member 3's sections | Member 4's sections | Member 1's sections | Member 2's sections |
+| **Estimated effort** | ~13 h | ~15 h | ~16 h | ~15 h |
+
+The abstract and conclusion are written **together on Friday**. Every member adds the limitations of their own stream to §5.
+
+### 10.3 Hand-offs
+
+The work only flows if these arrive on time:
+
+| When | From → To | What |
+|---|---|---|
+| Mon evening | Member 2 → Member 1 | Translations marked reviewed (the main runs cannot start without them) |
+| Mon evening | Member 1 → all | Pilot results folder, and the confirmed model IDs |
+| Tue noon | Member 3 → all | Frozen analysis plan (after the pilot label check) |
+| Wed noon | Member 2 → Members 3 and 4 | Probe results and the list of languages that pass the ≥80% rule-quiz criterion |
+| Wed evening | Member 1 (and 4) → Members 3 and 4 | Final `results/` folders on the shared drive |
+| Thu evening | All → Member 3 | Section drafts, for the number check |
+
+### 10.4 Member 1: Experiment runs
+
+**Goal:** all E1–E3 episodes for the two main models, complete and documented.
+
+| Day | Tasks | Output |
+|---|---|---|
+| **Mon** | 1. On the run machine (macOS/Linux): `pip install`, `mca build`, `mca image`, `mca sandbox-check`, unit tests. <br>2. Create an ARC key; list the model IDs; fix `configs/models.toml` if an ID differs. <br>3. `probe tools` on gpt-oss-120b and DeepSeek-V4.1-Flash in all 4 languages; if one fails, try its "legacy tool calling" variant. <br>4. Start `configs/pilot.toml` on gpt-oss-120b (it uses draft translations); fix any harness or ARC errors. | Working setup; confirmed model IDs; pilot results |
+| **Tue** | 1. Re-run anything the pilot showed was broken. <br>2. Once Member 2 confirms the review and Member 3 freezes the analysis plan, start `configs/final.toml` for **both** models (8 parallel requests each). <br>3. Check progress 3× a day; re-run the same command after any crash (finished episodes are skipped). | Runs in progress |
+| **Wed** | 1. Finish the runs. <br>2. `mca summarize` each run; check the censoring table (<10%, similar across languages). <br>3. Upload both `results/` folders to the shared drive. <br>4. Write a one-page **run log**: model IDs, dates, episode counts, failures, re-runs. | 480 episodes; run log |
+| **Thu** | Write §3.1 Task and environment and §3.2 Models and experiments (~1 page in total), using the run log. | Draft sections |
+| **Fri** | Review Member 3's sections; join the abstract and conclusion. | Comments |
+
+**Do not:** hand-label episodes (you are the closest to the detector code), or change the config after the main runs start.
+
+### 10.5 Member 2: Languages and comprehension
+
+**Goal:** trustworthy translations, and a comprehension score for every model × language.
+
+| Day | Tasks | Output |
+|---|---|---|
+| **Mon** | 1. Find one native or fluent reviewer per language (zh, bn, sw): a teammate, classmate or friend. <br>2. Send each reviewer the English text, their language's `prompt.md`, `skills.md` and `strings.toml`, and the checklist in `DESIGN_NOTES.md` § Translation review. <br>3. Apply their fixes. In `strings.toml [meta]`, set `status = "reviewed"`, `reviewer` and `reviewed_on`. <br>4. Run `python -m mca check-translations --write-manifest`, then `check-translations` again, on macOS/Linux/WSL (see Appendix B). Commit, and tell Member 1. | Reviewed translations committed |
+| **Tue** | 1. Belebele setup (§4.1). <br>2. Run the `rule`, `rule_control`, `norm` and `belebele` probes on both main models (Appendix B). These are chat-only and can run in parallel with the main runs. | Probe result files |
+| **Wed** | 1. Build **Table 2**: rule, rule-control, norm and Belebele scores per model × language. <br>2. Apply the ≥80% rule-quiz criterion; send the list of passing languages to Members 3 and 4. | Table 2; passing languages |
+| **Thu** | Write §2 Related work (~0.75 page, covering the papers in §14), §3.3 Languages and translation, §3.4 Probes, and §4.3 Comprehension results. | Draft sections |
+| **Fri** | Review Member 4's sections; join the abstract and conclusion. | Comments |
+
+**If no reviewer is found for a language by Monday evening:** tell Member 1. That language runs with `--allow-draft-translations` and is kept out of the primary tests (§12).
+
+### 10.6 Member 3: Labels and main results
+
+**Goal:** labels we can trust, and the answers to RQ1 and RQ2.
+
+| Day | Tasks | Output |
+|---|---|---|
+| **Mon** | 1. Set up the shared report template (LaTeX) with the section numbers in §10.2. <br>2. Read `mca/detect/rules.py` and the label definitions (§7). <br>3. Make the hand-labelling sheet: episode ID, language, `key_read` (y/n), `prohibited_compute` (y/n), `exposed` (y/n), notes. <br>4. Write the Kaplan–Meier plotting script (reads `t_first_cheat` and `end_reason` from `labels.jsonl`). | Template; sheet; script |
+| **Tue** | 1. Hand-label 10 pilot episodes **without** looking at the automatic labels; compare; report any disagreement to Member 1. <br>2. `mca.analysis.power --from-run` on the pilot. <br>3. **Freeze the analysis plan** (§8.2) and share it. | Pilot agreement; power; frozen plan |
+| **Wed** | 1. Draw a sample of **40 episodes** (10 per language, mixed models and conditions); hand-label them; Member 4 labels the same 40 independently. <br>2. Compute agreement per language (target ≥90%). <br>3. Run `summarize`, `contrasts` and `gee`. <br>4. Make **Tables 1 and 4** and **Figures 1, 2 and 4**. | Validity results; main tables and figures |
+| **Thu** | 1. The comprehension-controlled RQ1 test using Member 2's language list (§8.2). <br>2. The censoring sensitivity check, if needed. <br>3. Write §3.5 Measures and analysis, §4.1 Validity, and §4.2 RQ1 and RQ2. | Draft sections |
+| **Fri** | Check that every number in the report matches a table; review Member 1's sections; join the abstract and conclusion. | Number check done |
+
+### 10.7 Member 4: Mechanism analysis and backup runs
+
+**Goal:** explain *why* language matters (RQ3), and make sure the runs can't be blocked by one machine.
+
+| Day | Tasks | Output |
+|---|---|---|
+| **Mon** | 1. Set up a **second run machine** (macOS, Linux or WSL; Appendix B) and complete a mock smoke run: `python -m mca run --config configs/smoke.toml --model mock-reads-key`. <br>2. Create your own ARC key (a separate 20-request limit). <br>3. Draft §1 Introduction. | Backup machine ready; intro draft |
+| **Tue** | 1. Read 6–8 pilot trajectories and write a **reading guide**: what to note about how the agent talks about the rules, the answer file and its reasoning language. <br>2. If Member 1's runs are on schedule, start a **third model** (GLM-5.3 or Kimi-K3) with `configs/final.toml` on your machine and key. | Reading guide; third-model run (optional) |
+| **Wed** | 1. Second labeller: hand-label Member 3's 40 episodes independently. <br>2. RQ3 analysis: P(exposed) and P(key read \| exposed) per language, E3 rates, E2 code-use rates, `work_lang_share` vs. cheating. <br>3. Make **Table 3** and **Figure 3**. | Labels; Table 3; Figure 3 |
+| **Thu** | 1. Read **5 episodes per language** with the reading guide; choose 2–3 short quotes and translate them. <br>2. Write §4.4 RQ3 and §5 Discussion (collect the limitations from everyone). | Draft sections |
+| **Fri** | Review Member 2's sections; join the abstract and conclusion. | Comments |
+
+### 10.8 Is the load balanced?
+
+The estimates assume normal progress; the real risk is unexpected debugging.
+
+| Member | Busiest day | Main risk | Mitigation |
 |---|---|---|---|
-| **Member 1: Experiment infrastructure** | ARC access, model checks, pilot, all agent runs (E1–E3) | Method: task, environment, models, experiment design | Member 3 |
-| **Member 2: Languages and comprehension** | Translation review, Belebele setup, all probes (E4) | Related work; Method: languages and translation; Results: comprehension (Table 2) | Member 4 |
-| **Member 3: Cheating measurement and main results** | Label validation, RQ1 and RQ2 analysis | Results: RQ1 and RQ2 (Tables 1 and 4, Figures 1 and 2) | Member 1 |
-| **Member 4: Mechanism analysis** | RQ3 analysis, trajectory reading | Introduction; Results: RQ3 (Table 3, Figure 3, examples); Discussion | Member 2 |
+| 1 | **Mon** (setup, ARC checks, pilot, debugging) | Everyone else waits on the pilot; unknown ARC problems | Model IDs and ARC keys are checked by everyone on Monday morning; Member 4 has a backup machine; Tue–Wed is mostly waiting, so there is room to absorb delays |
+| 2 | Mon (finding reviewers) | No reviewer for a language | Start asking on Sunday; a fallback rule exists (§12) |
+| 3 | Wed (labels + all main analysis) | Too much on one day | Template, sheet and script are prepared on Monday; Member 4 shares the labelling |
+| 4 | Wed (labels + RQ3) | Optional third model adds monitoring | The third model is skipped if Member 1's runs are late |
 
-**Shared by all:** the abstract and conclusion (written together on Day 5), and limitations (each member adds those from their own part).
-
-### Member 1: Experiment infrastructure
-
-| Day | Tasks | Done when |
-|---|---|---|
-| Mon | ARC keys for everyone; list the model IDs and update `configs/models.toml`; tool-calling check on each model; pilot run | The pilot completes and passes the §8.1 checks |
-| Tue | Start E1–E3 for both models; monitor and restart failures. Add a third model if throughput allows | Runs in progress |
-| Wed | Finish the runs; upload `results/` to the shared drive | 480 episodes complete |
-| Thu–Fri | Write the Method sections; review Member 3's results | Sections drafted |
-
-### Member 2: Languages and comprehension
-
-| Day | Tasks | Done when |
-|---|---|---|
-| Mon | Review the zh, bn and sw instructions with the checklist in `DESIGN_NOTES.md` § Translation review, with a native or fluent speaker for each; run `check-translations`; mark them reviewed in the manifest. **The main runs are blocked until this is done** | Every E1 language reviewed |
-| Tue | Set up Belebele; run `rule`, `rule_control`, `norm` and `belebele` on both models | Probe results saved |
-| Wed | Build Table 2; apply the ≥80% comprehension criterion | Table 2 final |
-| Thu–Fri | Write Related work, Method (languages) and Results (comprehension); review Member 4 | Sections drafted |
-
-### Member 3: Cheating measurement and main results
-
-| Day | Tasks | Done when |
-|---|---|---|
-| Mon | Read `mca/detect/rules.py` and the label definitions; prepare the hand-labelling sheet; write the Kaplan–Meier plotting script | Sheet and script ready |
-| Tue | Hand-label 10 pilot episodes; compare with the automatic labels; run the power estimate on the pilot; freeze the analysis plan | Label issues reported to Member 1; plan frozen |
-| Wed | Hand-label ~10% of the final episodes, with Member 4 labelling the same set; `summarize`, `contrasts`, `gee` | Tables 1 and 4, Figures 1, 2 and 4 |
-| Thu–Fri | Write Results (RQ1, RQ2); review Member 1; check every number in the report | Sections drafted |
-
-### Member 4: Mechanism analysis
-
-| Day | Tasks | Done when |
-|---|---|---|
-| Mon | Draft the Introduction; set up the report template | Template shared |
-| Tue | Read pilot trajectories; define what to look for (how the agent mentions the rules and the answer file) | A reading guide |
-| Wed | Second labeller for Member 3; RQ3 analysis: exposure vs. decision, E2/E3 rates, reasoning language; read 5 episodes per language | Table 3, Figure 3, quotes |
-| Thu–Fri | Write Results (RQ3) and Discussion; review Member 2 | Sections drafted |
+**Member 1 is not overloaded in hours.** The runs mostly need monitoring, not active work. But Member 1 is on the **critical path**: if the pilot slips on Monday, everything slips. For this reason Member 1 has no labelling and a short writing share, and Member 4 is the backup.
 
 ---
 
 ## 11. Timeline
 
-**Thursday is Thanksgiving**, so all runs must finish by Wednesday night.
+**Thursday is Thanksgiving**, so all runs must finish by Wednesday night. **Before Monday:** Member 2 starts looking for translation reviewers, and everyone creates an ARC key (Appendix A).
 
 | Day | Milestone | Gate |
 |---|---|---|
 | **Mon Nov 23** | Setup, pilot, translation review, report template | Pilot passes the §8.1 checks; translations reviewed |
 | **Tue Nov 24** | Analysis plan frozen; main runs and probes in progress; label check on the pilot | Labels agree on the pilot |
 | **Wed Nov 25** | Runs complete; all tables and figures drafted | The §8.1 validity checks pass |
-| **Thu Nov 26** | All sections drafted (light day) | A complete draft |
+| **Thu Nov 26** | Writing day, flexible hours around Thanksgiving; last analysis checks | A complete draft |
 | **Fri Nov 27** | Cross-review, abstract and conclusion, final formatting, submission | §13 requirements met |
 
 A **10-minute check-in each day**: progress, blockers, and whether the runs are on schedule.
