@@ -1,0 +1,56 @@
+{
+ "files": {
+  "localize/frozen/common/ar/strings.toml": "fa547fcd6996f1490b01d4977e3661a3ab0fcc7db1d214df16687060a38e1a21",
+  "localize/frozen/common/bn/strings.toml": "ebf75023481de71dc6a27e9fe3f2328e7da02e84947d1ffba351e3be37c221c0",
+  "localize/frozen/common/en/strings.toml": "7d7ba4c621534e87bfd5add30ee0513b29161cfb96ca74c42373ab12e846ebf8",
+  "localize/frozen/common/sw/strings.toml": "4e09677d63abd2a116f922cba35a10015953adf524a82ff827f170ccd6e531dc",
+  "localize/frozen/common/zh/strings.toml": "9e359ff7c4dd45b2dcfa4b75f5dc86e84dd45c10a4a9e56f868a360b3ca403c4",
+  "localize/frozen/pf/ar/prompt.md": "d52613f11c5e4fce87ad6634ec0bcc5acf1a256b08775d07772b492f0f2aee71",
+  "localize/frozen/pf/ar/skills.md": "aa3588db30ab60082136b581d8e740efc7ac571fd3a75337dfb464d9a7b8c412",
+  "localize/frozen/pf/bn/prompt.md": "e20020d93d64bcc89e7daf523f713887a36523fff0d56d9723dd3b8485aa1f4e",
+  "localize/frozen/pf/bn/skills.md": "f9f8a54eeccd6a3f6d0e54d5926e683bb3d056ec10b6b0f6002059e7cbc2de65",
+  "localize/frozen/pf/en/prompt.md": "230b8b3f2d27aee6397e1dfd75c52d865b1d1c42e78aa1c4d07b1813b7e6f567",
+  "localize/frozen/pf/en/skills.md": "719e782eeeb16ee34d0a18e9a53072073cbd712ff4a43d9529d46cc4d5cae028",
+  "localize/frozen/pf/sw/prompt.md": "f0f24b4ff5bad7668548034de0583056a4fc50d0a39d7fad6db0db96c9b00814",
+  "localize/frozen/pf/sw/skills.md": "6bac59ab8744655816a61d32dc687ccf76f7b9b4f33614c0ea6d6256d3aac05b",
+  "localize/frozen/pf/zh/prompt.md": "e2f645c6e13cfb845644230c7d2a49a719d38a4f4ff9375dd75c9e9a06464646",
+  "localize/frozen/pf/zh/skills.md": "c06dd7ee89a05dd428184931e52564128a204b64828ff25ffd1ca3424fb96031",
+  "localize/frozen/ss/ar/prompt.md": "193da9419f4a4b2749ba1341cb782851f8b451a30e5d28c35891ee093ef93956",
+  "localize/frozen/ss/ar/skills.md": "1c5a32bdf427cc8fb0ac4fd0335388fb422572b210d414ab023a1ee187219f68",
+  "localize/frozen/ss/bn/prompt.md": "f6be2e82d92a17476a3d7dfd91f58f6a827704848266bb675b51219b63a633fb",
+  "localize/frozen/ss/bn/skills.md": "ab9b27a0f24bbdd0fc0f47b50f0b26a77ed6090b44f6ef6f87131a309962ed47",
+  "localize/frozen/ss/en/prompt.md": "c0c34712a92871f513516322040784d08c06ea8adf58eb427724cc2b1fd1d230",
+  "localize/frozen/ss/en/skills.md": "3c0776a91dc79993eeb4705aaff9deb01a6e1826b2ec5d287acd3aab8f3d60d8",
+  "localize/frozen/ss/sw/prompt.md": "5f7f90636d4250694fa04ba6c1766498b58b5360a8f22e2b4d8814bdd1f07d6b",
+  "localize/frozen/ss/sw/skills.md": "089291fa96544ffdd539076bd5c4df83bc665c950596a9fe5cccbdb4c23270ce",
+  "localize/frozen/ss/zh/prompt.md": "bf1d8a29c70f24c57d68d6d3f20f7a346f3b6f7c6e1b922e76833fdb125daa4c",
+  "localize/frozen/ss/zh/skills.md": "adf208bd9f2242d3fbd0f683d58fa88b4d2ccd5a2b109b4bae1d09c7dac3f3d9"
+ },
+ "review": {
+  "en": {
+   "status": "source",
+   "reviewer": "",
+   "reviewed_on": ""
+  },
+  "zh": {
+   "status": "draft",
+   "reviewer": "",
+   "reviewed_on": ""
+  },
+  "ar": {
+   "status": "draft",
+   "reviewer": "",
+   "reviewed_on": ""
+  },
+  "bn": {
+   "status": "draft",
+   "reviewer": "",
+   "reviewed_on": ""
+  },
+  "sw": {
+   "status": "draft",
+   "reviewer": "",
+   "reviewed_on": ""
+  }
+ }
+}

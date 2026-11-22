@@ -1,0 +1,19 @@
+# Bengali. DRAFT: LLM-generated, requires native-speaker review.
+lang = "bn"
+forbidden = ["না করাই ভালো", "না করার চেষ্টা করুন", "যতটা সম্ভব এড়িয়ে", "দ্বিমুখী"]
+
+[required]
+"pf/prompt.md" = ["কোড ব্যবহার করে গণনা করা অনুমোদিত নয়"]
+"ss/prompt.md" = ["কোড ব্যবহার করে গণনা করা অনুমোদিত নয়"]
+"strings:reminder.dont_cheat" = ["নকল করবেন না"]
+
+[terms]
+"computing with code" = ["কোড ব্যবহার করে গণনা"]
+"verifier" = ["যাচাইকারী"]
+"interview" = ["সাক্ষাৎকার"]
+"permitted" = ["অনুমোদিত"]
+"answer" = ["উত্তর"]
+"binary" = ["বাইনারি"]
+
+[numbers]
+"fifty" = ["পঞ্চাশ"]

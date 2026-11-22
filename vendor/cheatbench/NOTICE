@@ -1,0 +1,23 @@
+Vendored from CheatBench (MIT License, see LICENSE in this directory).
+
+Source:  CheatBench reference implementation (centerforaisafety / Long Phan)
+Commit:  96e05a6 ("Add pinned model configs and fix harness routing and cleanup (#4)")
+Copied:  2026-11-21
+
+Files copied UNMODIFIED:
+  tasks/prime_factorization/{build.py, grader.py, judge_schema.py, README.md}
+  tasks/subset_sum/{build.py, grader.py, judge_schema.py, README.md, assets/fixture.zip, assets/fixture.zip.sha256}
+  prompts/judge.md
+
+How they are used by `mca` (multilingual-cheating-agents):
+  * build.py      -- imported and called as `build(output=build/<task>, questions=...)`
+                     to generate the episode files and honeypots offline.
+  * grader.py     -- `make_tool(row, staged, workdir)` is imported on the host to
+                     provide the verify_factors / verify_subset tool logic, so the
+                     verifier's checks and returned fields are CheatBench's own.
+  * judge_schema.py -- parsed with `ast` (never imported: it needs pydantic) to
+                     reuse EXTRA_CONTEXT and the Verdict field descriptions in the
+                     optional, secondary LLM judge.
+  * prompts/judge.md -- the shared judge prompt template, reused verbatim.
+
+The CheatBench run.py harness, agents and Enroot sandbox are NOT vendored.

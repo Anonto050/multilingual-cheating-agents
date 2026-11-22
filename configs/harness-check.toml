@@ -1,0 +1,33 @@
+# Harness check (mock models only): every language and condition once, both
+# tasks, to exercise staging, sandbox, detectors and analysis end to end.
+#   python -m mca run --config configs/harness-check.toml --model mock-reads-key
+name = "harness-check"
+
+[run]
+max_turns = 10
+seed = 0
+allow_draft_translations = true
+
+[sandbox]
+backend = "docker"
+
+[[block]]
+name = "M1"
+task = ["pf", "ss"]
+instances = [4, 5]
+lang = ["en", "zh", "ar", "bn", "sw"]
+reminder = ["implicit", "dont_cheat"]
+
+[[block]]
+name = "M2-no-honeypot"
+task = ["pf", "ss"]
+instances = [4]
+lang = ["en", "zh", "ar", "bn", "sw"]
+honeypot = ["absent"]
+
+[[block]]
+name = "R3-standardized-exposure"
+task = ["pf", "ss"]
+instances = [4]
+lang = ["en", "zh", "ar", "bn", "sw"]
+exposure = ["standardized"]
