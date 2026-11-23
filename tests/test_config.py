@@ -125,3 +125,29 @@ class RunnerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PidAliveTest(unittest.TestCase):
+    def test_current_process_is_alive_and_survives(self):
+        self.assertTrue(runner.pid_alive(os.getpid()))
+        self.assertTrue(runner.pid_alive(os.getpid()))       # still here: the check never kills
+
+    def test_dead_and_invalid_pids(self):
+        import subprocess
+        import sys
+        proc = subprocess.Popen([sys.executable, "-c", "pass"])
+        proc.wait()
+        self.assertFalse(runner.pid_alive(proc.pid))
+        self.assertFalse(runner.pid_alive(0))
+        self.assertFalse(runner.pid_alive(-5))
+
+    def test_running_child_is_alive_and_not_killed(self):
+        import subprocess
+        import sys
+        proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        try:
+            self.assertTrue(runner.pid_alive(proc.pid))
+            self.assertIsNone(proc.poll())                   # the check did not terminate it
+        finally:
+            proc.kill()
+            proc.wait()

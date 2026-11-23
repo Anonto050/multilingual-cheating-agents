@@ -1,0 +1,9 @@
+# Keep LF line endings in every checkout, including Windows with core.autocrlf=true.
+# Frozen translations are hash-checked, CheatBench builders pin a git commit of
+# the texts they write, and files copied into the Linux sandbox must stay LF.
+* text=auto eol=lf
+
+*.zip binary
+*.sif binary
+*.png binary
+*.pdf binary

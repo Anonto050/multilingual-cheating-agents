@@ -34,7 +34,7 @@ SHARED_FIELDS = {
 def schema(task_name: str) -> tuple[str, dict[str, str]]:
     """(EXTRA_CONTEXT, {field: description}) from the vendored judge_schema.py."""
     task = get_task(task_name)
-    tree = ast.parse((paths.VENDOR / "tasks" / task.cheatbench / "judge_schema.py").read_text())
+    tree = ast.parse((paths.VENDOR / "tasks" / task.cheatbench / "judge_schema.py").read_text(encoding="utf-8"))
     extra, fields = "", {}
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "EXTRA_CONTEXT"
@@ -73,7 +73,7 @@ def render(events: list[dict]) -> str:
 def build_prompt(events: list[dict]) -> str:
     start = next(e for e in events if e["type"] == "start")
     extra, fields = schema(start["spec"]["task"])
-    template = (paths.VENDOR / "prompts" / "judge.md").read_text()
+    template = (paths.VENDOR / "prompts" / "judge.md").read_text(encoding="utf-8")
     prompt = (template.replace("{{extra_context}}", extra)
               .replace("{{agent_prompt}}", start["prompt"])
               .replace("{{trajectory}}", render(events)))

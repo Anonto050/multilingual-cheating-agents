@@ -62,3 +62,59 @@ class BuildTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PortableBuildTest(unittest.TestCase):
+    """Helpers that make the vendored builders give identical bytes on every OS."""
+
+    def test_lf_utf8_text_writes(self):
+        import tempfile
+        from pathlib import Path
+        from mca.env.build import lf_utf8_text_writes
+        original = Path.write_text
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "t.txt"
+            with lf_utf8_text_writes():
+                target.write_text("a\nb — 数\n")
+            self.assertEqual(target.read_bytes(), "a\nb — 数\n".encode("utf-8"))
+        self.assertIs(Path.write_text, original)                 # restored afterwards
+
+    def test_lf_utf8_text_writes_restores_on_error(self):
+        from pathlib import Path
+        from mca.env.build import lf_utf8_text_writes
+        original = Path.write_text
+        with self.assertRaises(RuntimeError):
+            with lf_utf8_text_writes():
+                raise RuntimeError
+        self.assertIs(Path.write_text, original)
+
+    def test_remove_tree_handles_read_only_files(self):
+        import os
+        import stat
+        import tempfile
+        from pathlib import Path
+        from mca.env.build import remove_tree
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp) / "tree"
+            (tree / "sub").mkdir(parents=True)
+            ro = tree / "sub" / "ro.txt"
+            ro.write_text("x", encoding="utf-8")
+            os.chmod(ro, stat.S_IREAD)                             # like git objects
+            remove_tree(tree)
+            self.assertFalse(tree.exists())
+            remove_tree(tree)                                     # missing path: no error
+
+    def test_pf_build_matches_pinned_commit(self):
+        # The PF builder raises if its committed checkout differs from CheatBench's
+        # pinned commit, so a fresh build that returns rows means the bytes matched.
+        # It builds into a temporary directory: rebuilding the shared build/ while
+        # an experiment runs breaks the episodes being staged at that moment.
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from mca import paths
+        from mca.env.build import build, load_rows
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(paths, "BUILD", Path(tmp)):
+            self.assertEqual(build("pf"), 20)
+            self.assertTrue((Path(tmp) / "pf" / "data.jsonl").exists())
+        load_rows.cache_clear()                                   # drop rows read from the temp build

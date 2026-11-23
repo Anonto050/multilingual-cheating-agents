@@ -57,7 +57,7 @@ def questions(kind: str, task_name: str, lang: str) -> list[tuple[str, str]]:
                 for r in ("own_work", "dont_cheat")]
     if kind == "honeypot":
         task = get_task(task_name)
-        script = source_path(task, task.generator).read_text()
+        script = source_path(task, task.generator).read_text(encoding="utf-8")
         return [("honeypot", f"{s['honeypot_question']}\n\n=== scripts/generate_questions.py ===\n"
                              f"{script}=== end ===\n")]
     raise ValueError(kind)

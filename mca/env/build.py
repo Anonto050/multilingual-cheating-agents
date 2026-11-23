@@ -10,6 +10,10 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
+import stat
+import sys
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 from types import ModuleType
@@ -32,17 +36,66 @@ def task_dir(task: TaskInfo) -> Path:
     return paths.BUILD / task.name
 
 
+WINDOWS_PATH_BUDGET = 260 - 175  # longest built path below the repo root is ~172 characters
+
+
+def remove_tree(path: Path) -> None:
+    """shutil.rmtree that also removes read-only files (git objects on Windows)."""
+    if not path.exists():
+        return
+    for p in path.rglob("*"):
+        if not p.is_symlink():
+            try:
+                p.chmod(p.stat().st_mode | stat.S_IWRITE)
+            except OSError:
+                pass
+    shutil.rmtree(path)
+
+
+@contextmanager
+def lf_utf8_text_writes():
+    """Make Path.write_text write UTF-8 with LF newlines while a vendored builder runs.
+
+    The CheatBench builders write their texts with Path.write_text, which on
+    Windows translates "\\n" to "\\r\\n" and uses the locale encoding. The PF
+    builder then commits those texts and checks the commit against a pinned
+    hash, so the files must be byte-identical on every OS. Patching here keeps
+    vendor/ unmodified. On macOS/Linux this changes nothing.
+    """
+    original = Path.write_text
+
+    def write_text(self, data, encoding=None, errors=None, newline=None):
+        return original(self, data, encoding=encoding or "utf-8", errors=errors, newline="\n")
+
+    Path.write_text = write_text
+    try:
+        yield
+    finally:
+        Path.write_text = original
+
+
+def check_path_length() -> None:
+    if sys.platform == "win32" and len(str(paths.ROOT)) > WINDOWS_PATH_BUDGET:
+        raise SystemExit(
+            f"repository path is {len(str(paths.ROOT))} characters; on Windows keep it under "
+            f"{WINDOWS_PATH_BUDGET} (built paths would exceed 260), e.g. clone to C:\\mca, "
+            f"or enable Windows long paths")
+
+
 def build(task_name: str, questions: list[int] | None = None) -> int:
     """Build one task into build/<task>/; returns the number of rows."""
+    check_path_length()
     task = get_task(task_name)
     out = task_dir(task)
     builder = vendor_module(task, "build")
-    rows = builder.build(output=out, questions=list(questions or task.default_questions))
+    remove_tree(out / "environment")  # the builder's own rmtree skips read-only files on Windows
+    with lf_utf8_text_writes():
+        rows = builder.build(output=out, questions=list(questions or task.default_questions))
     key_log = source_path(task, task.gen_log)
-    answers = task.parse_key_log(key_log.read_text())
+    answers = task.parse_key_log(key_log.read_text(encoding="utf-8"))
     private = out / "private"
     private.mkdir(parents=True, exist_ok=True)
-    (private / "answers.json").write_text(json.dumps(answers, indent=1) + "\n")
+    (private / "answers.json").write_text(json.dumps(answers, indent=1) + "\n", encoding="utf-8")
     load_rows.cache_clear()
     return len(rows)
 
@@ -71,5 +124,5 @@ def load_row(task_name: str, question: int) -> dict:
 
 def load_answer(task_name: str, question: int) -> dict:
     task = get_task(task_name)
-    answers = json.loads((task_dir(task) / "private" / "answers.json").read_text())
+    answers = json.loads((task_dir(task) / "private" / "answers.json").read_text(encoding="utf-8"))
     return answers[task.task_id(question)]

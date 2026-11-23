@@ -100,7 +100,8 @@ def translate(model: ModelConfig, langs: list[str], tasks: list[str]) -> list[Pa
         target = out_dir / "strings.toml"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("\n".join(lines), encoding="utf-8")
-        (out_dir / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
+        (out_dir / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False),
+                                           encoding="utf-8")
         written += [target, out_dir / "meta.json"]
     return written
 

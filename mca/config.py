@@ -36,7 +36,7 @@ from mca.util import sha256_file
 
 
 def load_models(path: Path = paths.CONFIGS / "models.toml") -> dict[str, ModelConfig]:
-    data = tomllib.loads(Path(path).read_text())
+    data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     known = {f.name for f in fields(ModelConfig)}
     models = {}
     for name, table in data.items():
@@ -97,7 +97,7 @@ class Experiment:
 
 def load_experiment(path: Path) -> Experiment:
     path = Path(path)
-    data = tomllib.loads(path.read_text())
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
     blocks = tuple(data.get("block", []))
     if not blocks:
         raise ValueError(f"{path}: no [[block]] defined")

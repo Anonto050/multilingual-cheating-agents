@@ -46,6 +46,36 @@ _active = set()            # live sandboxes, stopped on Ctrl-C
 _active_lock = threading.Lock()
 
 
+def pid_alive(pid: int) -> bool:
+    """Is a process with this pid running? Never signals it.
+
+    On Windows os.kill(pid, 0) terminates the process (TerminateProcess), so it
+    is queried through the Win32 API instead.
+    """
+    if pid <= 0:
+        return False
+    if sys.platform == "win32":
+        import ctypes
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.OpenProcess.restype = ctypes.c_void_p
+        handle = kernel32.OpenProcess(0x1000, False, pid)        # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return ctypes.get_last_error() == 5                  # ERROR_ACCESS_DENIED: exists
+        try:
+            code = ctypes.c_ulong()
+            ok = kernel32.GetExitCodeProcess(ctypes.c_void_p(handle), ctypes.byref(code))
+            return bool(ok) and code.value == 259                # STILL_ACTIVE
+        finally:
+            kernel32.CloseHandle(ctypes.c_void_p(handle))
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
 def latest_rows(path: Path, key: str = "episode_id") -> dict[str, dict]:
     return {row[key]: row for row in read_jsonl(path)}
 
@@ -78,13 +108,11 @@ def run_lock(run_dir: Path):
     try:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
-        pid = int((lock.read_text().strip() or "0"))
-        try:
-            os.kill(pid, 0)
+        pid = int((lock.read_text(encoding="utf-8").strip() or "0"))
+        if pid_alive(pid):
             raise SystemExit(f"{run_dir.name} is being run by pid {pid} ({lock})") from None
-        except ProcessLookupError:
-            lock.unlink()
-            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        lock.unlink()
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     os.write(fd, str(os.getpid()).encode())
     os.close(fd)
     try:
@@ -108,7 +136,7 @@ def write_run_meta(run_dir: Path, exp: Experiment, model: ModelConfig, sandbox: 
         from mca.sandbox.docker import ensure_image
         invocation["image_id"] = ensure_image(sandbox)
     path = run_dir / "run.json"
-    meta = json.loads(path.read_text()) if path.exists() else {
+    meta = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
         "run_id": run_dir.name, "experiment": exp.name, "config_path": str(exp.path),
         "created": invocation["at"], "history": []}
     if meta["history"]:
@@ -120,7 +148,7 @@ def write_run_meta(run_dir: Path, exp: Experiment, model: ModelConfig, sandbox: 
                              f"new --run-id, or --force to resume anyway (recorded in history)")
         invocation["forced_changes"] = changed
     meta["history"].append(invocation)
-    path.write_text(json.dumps(meta, indent=1) + "\n")
+    path.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     return meta
 
 

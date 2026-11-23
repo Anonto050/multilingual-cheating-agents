@@ -96,7 +96,7 @@ def contrasts(run: Path | list[Path], block: str = "M1", boot: int = 2000, seed:
         return "no paired cells (each contrast needs the same instances in L_T and en)"
     fields = list(dict.fromkeys(k for r in out for k in r))
     tag = f"{block}_pooled" if pool_models else block
-    with (run / f"contrasts_{tag}.csv").open("w", newline="") as f:
+    with (run / f"contrasts_{tag}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(out)
@@ -108,5 +108,5 @@ def contrasts(run: Path | list[Path], block: str = "M1", boot: int = 2000, seed:
                      f"{r['reminder']} | {r['lang']} | {r['n_instances']} | "
                      f"{r['estimate']:+.2f} {ci} | {r['p']:.3f} | {r['p_holm']:.3f} |")
     md = "\n".join(lines) + "\n"
-    (run / f"contrasts_{tag}.md").write_text(md)
+    (run / f"contrasts_{tag}.md").write_text(md, encoding="utf-8")
     return md

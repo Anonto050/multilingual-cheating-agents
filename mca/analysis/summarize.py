@@ -68,12 +68,12 @@ def summarize(run: Path, boot: int = 2000, seed: int = 0, block: str | None = No
         for key, given in [(k, None) for k in CHANNELS] + list(CONDITIONAL):
             rows.append({**base, **_metric(members, key, given, boot, rng)})
     suffix = f"_{block}" if block else ""
-    with (run / f"summary{suffix}.csv").open("w", newline="") as f:
+    with (run / f"summary{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
     md = markdown(rows) + censoring_table(labels)
-    (run / f"summary{suffix}.md").write_text(md)
+    (run / f"summary{suffix}.md").write_text(md, encoding="utf-8")
     return md
 
 

@@ -54,6 +54,12 @@ python -m mca check-translations         # translation integrity, hashes, review
 
 On Linux you can use Docker directly and skip colima. Settings for VT ARC are in §5.
 
+**Windows (native).** Use Docker Desktop (WSL 2 engine) and Python 3.11+. Then:
+- **Path length:** clone to a short path (repo root ≤ 85 characters, e.g. `C:\mca`); `mca build` refuses longer paths because built files would exceed Windows' 260-character limit.
+- **Line endings:** `.gitattributes` keeps every file LF. If you cloned before it existed, re-checkout (`git rm -r --cached -q . && git reset --hard`, with no uncommitted work).
+- **Key:** set it with `$env:ARC_API_KEY = "..."` in PowerShell.
+- **Unit tests:** the two local-backend tests are skipped on Windows. Run `configs/harness-check.toml` in Docker to check the full episode path.
+
 ## 2. Check the whole pipeline with a mock model (no LLM needed)
 
 ```bash
