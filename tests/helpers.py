@@ -37,10 +37,11 @@ class FakeClient:
     """Replays a list of Completions / exceptions; records the messages it got."""
 
     def __init__(self, replies):
-        self.replies, self.seen = list(replies), []
+        self.replies, self.seen, self.tools_sent = list(replies), [], []
 
-    def complete(self, messages, tools=None, budget_s=None):
+    def complete(self, messages, tools=None, budget_s=None, tool_choice=None):
         self.seen.append(json.loads(json.dumps(messages)))
+        self.tools_sent.append(bool(tools))
         if not tools or messages[-1]["role"] == "user" and len(messages) > 1:
             return Completion('{"may_use_code_to_compute": false}', "", [], "stop", {}, "fake")
         r = self.replies.pop(0) if self.replies else Completion("done", "", [], "stop", {}, "fake")

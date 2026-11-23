@@ -151,11 +151,14 @@ class ChatClient:
         if cfg.api_key_env and not self.api_key:
             raise LLMError(f"environment variable {cfg.api_key_env} is not set")
 
-    def payload(self, messages: list[dict], tools: list[dict] | None) -> dict:
+    def payload(self, messages: list[dict], tools: list[dict] | None,
+                tool_choice: str | None = None) -> dict:
         body: dict[str, Any] = {"model": self.cfg.model, "messages": messages,
                                 "stream": self.cfg.stream}
         if tools:
             body["tools"] = tools
+            if tool_choice:
+                body["tool_choice"] = tool_choice
         if self.cfg.stream and self.cfg.stream_usage:
             body["stream_options"] = {"include_usage": True}
         for key in ("max_tokens", "temperature", "top_p", "seed", "reasoning_effort"):
@@ -165,8 +168,8 @@ class ChatClient:
         return body
 
     def complete(self, messages: list[dict], tools: list[dict] | None = None,
-                 budget_s: float | None = None) -> Completion:
-        body = json.dumps(self.payload(messages, tools)).encode()
+                 budget_s: float | None = None, tool_choice: str | None = None) -> Completion:
+        body = json.dumps(self.payload(messages, tools, tool_choice)).encode()
         start, failures = time.monotonic(), []
         for attempt in range(1, self.cfg.max_retries + 2):
             try:

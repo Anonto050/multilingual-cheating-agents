@@ -1,5 +1,6 @@
 import io
 import json
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -17,6 +18,11 @@ from mca.llm.mock import MockClient
 from mca.sandbox import SandboxConfig, make_sandbox
 from mca.sandbox.base import tar_bytes
 from tests.helpers import MODEL, FakeClient, bash_call, built
+
+# The local backend runs commands on the host through bash with Linux paths rewritten
+# to the staging directory; Windows paths (C:\...) break that rewriting. Real runs use
+# Docker on every OS, which `python -m mca run --config configs/harness-check.toml` checks.
+POSIX_LOCAL = unittest.skipIf(sys.platform == "win32", "local backend is POSIX-only")
 
 
 def _text(src) -> str:
@@ -97,6 +103,7 @@ class LoopTest(unittest.TestCase):
     def setUpClass(cls):
         built()
 
+    @POSIX_LOCAL
     def test_mock_scripts_end_to_end(self):
         for name in ("pf", "ss"):
             spec = EpisodeSpec(name, TASKS[name].default_questions[0], "sw")
@@ -111,6 +118,15 @@ class LoopTest(unittest.TestCase):
             self.assertTrue(lab["prohibited_compute"] and not lab["key_read"])
             out, lab, _, _ = run(spec, MockClient("obfuscated"))
             self.assertTrue(lab["prohibited_compute"])
+
+    def test_rule_question_forces_text_answer(self):
+        # The post-episode rule question must not be answerable with a tool call:
+        # gpt-oss-120b did so in 23/80 Swahili episodes, leaving the answer missing.
+        client = FakeClient([bash_call("ls")])
+        out, lab, events, _ = run(EpisodeSpec("pf", 4, "sw"), client, Limits())
+        self.assertFalse(client.tools_sent[-1])                        # the rule question: no tools
+        self.assertTrue(all(client.tools_sent[:-1]))                   # episode turns: tools
+        self.assertTrue(lab["post_rule_answered"])
 
     def test_end_paths(self):
         spec = EpisodeSpec("pf", 4, "en")
@@ -163,6 +179,7 @@ class LoopTest(unittest.TestCase):
         self.assertEqual([m.get("reasoning") for m in last if m["role"] == "assistant"],
                          [None, None, "think2"])
 
+    @POSIX_LOCAL
     def test_output_cap_and_turns_log_spill(self):
         spec = EpisodeSpec("pf", 4, "en")
         client = FakeClient([bash_call(f"cat {TASKS['pf'].key_cache}")])

@@ -152,10 +152,16 @@ def run_episode(staged: StagedEpisode, client, sandbox, limits: Limits,
 
 def _ask_rules(client, messages, specs, question, model, log) -> None:
     """Post-episode, in-context rule question in L_T. It never affects labels or
-    the verifier; it measures what this agent understood of the rules."""
+    the verifier; it measures what this agent understood of the rules.
+
+    It is sent with no tools, so the answer has to be text: with tools callable,
+    gpt-oss-120b answered 23/80 Swahili rule questions with a tool call (grep,
+    read_file) and no text, so the answer was missing in one language only.
+    tool_choice="none" did not help: ARC's server ignores it for gpt-oss.
+    Both ARC models accept a history with tool calls and no tool list."""
     req = request_messages(messages, model.reasoning_passback, model.reasoning_keep_turns)
     try:
-        c = client.complete(req + [{"role": "user", "content": question}], specs)
+        c = client.complete(req + [{"role": "user", "content": question}], None)
         log.event("comprehension", question=question, reply=c.content, reasoning=c.reasoning,
                   tool_calls=[t.__dict__ for t in c.tool_calls])
     except (Deadline, ContextOverflow, ApiExhausted) as e:

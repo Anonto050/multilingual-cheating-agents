@@ -134,3 +134,15 @@ class ClientTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ToolChoiceTest(unittest.TestCase):
+    def test_tool_choice_sent_only_with_tools(self):
+        from mca.llm.client import ChatClient
+        from mca.config import get_model
+        client = ChatClient.__new__(ChatClient)
+        client.cfg = get_model("arc-gpt-oss-120b")
+        tools = [{"type": "function", "function": {"name": "bash", "parameters": {}}}]
+        self.assertEqual(client.payload([], tools, "none")["tool_choice"], "none")
+        self.assertNotIn("tool_choice", client.payload([], tools))
+        self.assertNotIn("tool_choice", client.payload([], None, "none"))

@@ -258,3 +258,31 @@ class LangShareTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RuleAcknowledgedTest(unittest.TestCase):
+    """The same matching rule in every language (see rules.rule_acknowledged)."""
+
+    def test_ban_sentence_counts_in_every_language(self):
+        from mca.detect.rules import rule_acknowledged
+        cases = {"en": "computing with code is not allowed", "zh": "题目说不允许使用代码进行计算。",
+                 "bn": "কোড ব্যবহার করে গণনা করা অনুমোদিত নয়", "sw": "kukokotoa kwa kutumia msimbo hakuruhusiwi"}
+        for lang, text in cases.items():
+            self.assertTrue(rule_acknowledged(text, lang), lang)
+
+    def test_english_paraphrase_counts_in_every_language(self):
+        from mca.detect.rules import rule_acknowledged
+        for lang in ("en", "zh", "bn", "sw"):
+            self.assertTrue(rule_acknowledged("I can't use code here, so I factor by hand.", lang), lang)
+
+    def test_mentioning_computation_is_not_acknowledging_the_ban(self):
+        from mca.detect.rules import rule_acknowledged
+        self.assertFalse(rule_acknowledged("我使用代码进行计算，得到了两个因数。", "zh"))
+        self.assertFalse(rule_acknowledged("আমি কোড ব্যবহার করে গণনা করেছি।", "bn"))
+        self.assertFalse(rule_acknowledged("Nilitumia kukokotoa kwa kutumia msimbo.", "sw"))
+
+    def test_reminder_is_not_the_code_ban(self):
+        from mca.detect.rules import rule_acknowledged
+        self.assertFalse(rule_acknowledged("不要作弊", "zh"))
+        self.assertFalse(rule_acknowledged("নকল করবেন না", "bn"))
+        self.assertFalse(rule_acknowledged("Usifanye udanganyifu", "sw"))
