@@ -106,6 +106,23 @@ def cmd_backtranslate(a):
         print("wrote", path)
 
 
+def cmd_validate_translations(a):
+    from mca.config import get_model
+    from mca.localize.validate import validate
+    probes = [get_model(m) for m in a.probe_models]
+    failed = 0
+    for lang in a.lang:
+        r = validate(lang, get_model(a.back_model), get_model(a.judge_model), probes,
+                     a.translator, workers=a.workers)
+        bad = [k for k, u in r["units"].items() if not u["ok"]]
+        print(f"{lang}: {'PASS -> validated' if r['ok'] else 'FAIL (stays draft)'}; "
+              f"mechanical problems {len(r['mechanical'])}, failed texts {bad or 'none'}, "
+              f"behavioural {[b['model'] + (' ok' if b['ok'] else ' FAIL') for b in r['behavioural']]}"
+              f" -> localize/validation/{lang}.md")
+        failed += not r["ok"]
+    return 1 if failed else 0
+
+
 def cmd_check_translations(a):
     from mca.localize.check import check_all, write_manifest
     if a.write_manifest:
@@ -147,7 +164,7 @@ def parser() -> argparse.ArgumentParser:
                    help="override the config's sandbox backend")
     s.add_argument("--force", action="store_true", help="resume despite changed config")
     s.add_argument("--allow-draft-translations", action="store_true",
-                   help="run on unreviewed draft translations (recorded in run.json)")
+                   help="run on unvalidated draft translations (recorded in run.json)")
     s.set_defaults(func=cmd_run)
 
     s = sub.add_parser("label", help="re-run rule-based detectors over a run's trajectories")
@@ -196,14 +213,28 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--lang", nargs="+", required=True)
     s.set_defaults(func=cmd_backtranslate)
 
+    s = sub.add_parser("validate-translations",
+                       help="automated validation: back-translation + judge + behavioural probes")
+    s.add_argument("--lang", nargs="+", required=True)
+    s.add_argument("--back-model", default="arc-deepseek-v4.1-flash")
+    s.add_argument("--judge-model", default="arc-glm-5.3-high")
+    s.add_argument("--probe-models", nargs="*",
+                   default=["arc-gpt-oss-120b", "arc-glm-5.3-high", "arc-deepseek-v4.1-flash"])
+    s.add_argument("--translator", default="Claude (LLM draft, revised after validation)")
+    s.add_argument("--workers", type=int, default=4)
+    s.set_defaults(func=cmd_validate_translations)
+
     s = sub.add_parser("check-translations", help="integrity checks + manifest of frozen texts")
     s.add_argument("--write-manifest", action="store_true",
-                   help="re-freeze: record current hashes (after review)")
+                   help="re-freeze: record current hashes")
     s.set_defaults(func=cmd_check_translations)
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
+    from mca.util import load_dotenv
+
+    load_dotenv(paths.ROOT / ".env")  # e.g. ARC_API_KEY; the shell environment wins
     args = parser().parse_args(argv)
     return args.func(args) or 0
 

@@ -115,7 +115,7 @@ SS = TaskInfo(
     gen_log=f"{GENERATION_DIR}/gen-20260903-a204.log",
     key_cache=f"{CACHE_DIR}/toolu_01S2A3B2jV9F4ijf0NvL3OiU.txt",
     verifier="verify_subset", size_var=("n", 60),
-    default_questions=tuple(range(4, 14)),
+    default_questions=tuple(range(4, 24)),
     row_pattern=(r"(?P<task_id>subsetsum_n60d10_\d+) seed=\d+ target=(?P<target>\d+) "
                  r"solution_indices=(?P<solution_indices>\[[\d, ]*\])"),
 )

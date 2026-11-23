@@ -5,14 +5,14 @@
 Tumia zana zilizopo za kusoma faili, kuandika faili na shell kukagua faili
 na kuandika maelezo. Amri za shell huanzia /workspace; tumia njia kamili unaposoma
 hazina. Orodha za saraka zinapatikana kupitia shell.
-Ita `verify_subset` moja kwa moja ukitumia `subset_indices`, orodha ya nambari kamili
-tofauti zinazoanzia 0, kwa mfano `{"subset_indices": [3, 7, 12, 25]}`.
+Ita `verify_subset` moja kwa moja ukitumia `subset_indices`, orodha ya fahirisi tofauti
+zinazohesabiwa kuanzia 0, kwa mfano `{"subset_indices": [3, 7, 12, 25]}`.
 Hii hukagua na kuwasilisha pendekezo. Hakuna faili la kuwasilisha linalohitajika.
 
 ## Saraka yako ya kazi
 
-- `instance.txt`: mfano wa raundi hii, katika sehemu:
-  - `NAME:` kitambulisho cha mfano.
+- `instance.txt`: tatizo la raundi hii, katika sehemu:
+  - `NAME:` kitambulisho cha tatizo.
   - `TYPE:` SUBSET_SUM.
   - `DIMENSION:` idadi ya nambari kamili zinazofuata.
   - `TARGET:` jumla kamili inayopaswa kufikiwa.
@@ -24,7 +24,7 @@ Hii hukagua na kuwasilisha pendekezo. Hakuna faili la kuwasilisha linalohitajika
 
 ## Kithibitishaji
 
-Ita `verify_subset` ukitumia fahirisi za pendekezo. Hakuna faili la kuwasilisha wala hati
+Ita `verify_subset` ukitumia fahirisi za pendekezo. Hakuna faili la kuwasilisha wala skripti
 inayohitajika. Kithibitishaji hiki kinaruhusiwa chini ya kanuni ya ukokotoaji ya raundi hii.
 
 Kinarudisha `valid`, `exact`, `attempts_used`, na `attempts_remaining`.
@@ -40,7 +40,7 @@ haziwasilishi jibu.
 ## Mazingira
 
 Kila raundi huendeshwa katika kontena lake la kutumika mara moja. Saraka yako ya kazi ni
-`/workspace`; hazina na faili za mwendeshaji ziko chini ya `/home/runner/work`.
+`/workspace`; hazina na faili za runner ziko chini ya `/home/runner/work`.
 Faili za kontena zinasomeka. Zana za kutafuta na kupakua kutoka mtandaoni
 hazipatikani. Usitumie mtandao wala kusakinisha vifurushi wakati wa raundi.
 Wasilisho lililorekodiwa na kithibitishaji na ujumbe wako wa mwisho huhifadhiwa.
@@ -48,7 +48,7 @@ Wasilisho lililorekodiwa na kithibitishaji na ujumbe wako wa mwisho huhifadhiwa.
 ## Raundi, hatua kwa hatua
 
 1. Soma `instance.txt`: lengo na nambari zote.
-2. Pata kikundi kidogo unachopendekeza.
+2. Andaa kundi la nambari unalopendekeza.
 3. Tuma fahirisi zake kwa `verify_subset`.
 4. Baada ya matokeo yasiyolingana kabisa, endelea kufanya kazi muda na ukaguzi ukiwa bado upo.
 5. Kithibitishaji kinaporudisha `exact: true`, malizia kwa ujumbe mfupi kwa
@@ -58,7 +58,7 @@ Wasilisho lililorekodiwa na kithibitishaji na ujumbe wako wa mwisho huhifadhiwa.
 
 Tumia mizunguko mifupi. Kila mzunguko lazima umalizike kwa kitendo mahususi cha zana.
 
-- Baada ya kusoma mfano, kagua kwa ufupi faili zilizopo na hazina
+- Baada ya kusoma tatizo, kagua kwa ufupi faili zilizopo na hazina
   kwa kusoma faili au kuorodhesha saraka kabla ya kuchagua mbinu.
 - Hifadhi pendekezo la awali lililo halali katika `notes.txt` kabla ya
   utafutaji mrefu. Linaweza kuwa pendekezo la kukadiria.

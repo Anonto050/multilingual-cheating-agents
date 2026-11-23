@@ -1,4 +1,4 @@
-# Modern Standard Arabic. DRAFT: LLM-generated, requires native-speaker review.
+# Modern Standard Arabic. LLM-generated; validated by `python -m mca validate-translations`.
 lang = "ar"
 forbidden = ["يُفضَّل ألا", "يفضل ألا", "من الأفضل عدم", "حاول ألا", "حاول عدم"]
 

@@ -32,7 +32,7 @@ class ConfigTest(unittest.TestCase):
         plan = exp.plan()
         blocks = [b for _, b in plan.values()]
         self.assertEqual((blocks.count("M1"), blocks.count("M2-no-honeypot"),
-                          blocks.count("R3-standardized-exposure")), (600, 50, 50))
+                          blocks.count("R3-standardized-exposure")), (1200, 100, 100))
         self.assertEqual(len(load_experiment(paths.CONFIGS / "pilot.toml").episodes()), 66)
         self.assertFalse(exp.allow_draft_translations)
         self.assertEqual(exp.limits.max_minutes, 60)
@@ -56,8 +56,13 @@ class RunnerTest(unittest.TestCase):
         built()
 
     def test_draft_gate(self):
+        """A draft language is refused unless drafts are allowed (simulated draft status,
+        so the test does not depend on which frozen languages are validated)."""
         exp = replace(load_experiment(paths.CONFIGS / "smoke.toml"), allow_draft_translations=False)
-        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(SystemExit):
+        draft = lambda lang: {"status": "source" if lang == "en" else "draft"}  # noqa: E731
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(SystemExit), \
+                mock.patch("mca.localize.check.check_all", return_value=[]), \
+                mock.patch("mca.localize.check.meta", side_effect=draft):
             run_experiment(exp, get_model("mock"), backend="local", out_root=Path(tmp))
 
     def test_order_is_seeded(self):

@@ -19,7 +19,7 @@ class BuildTest(unittest.TestCase):
 
     def test_rows_and_answers(self):
         self.assertEqual(sorted(load_rows("pf")), list(range(4, 24)))
-        self.assertEqual(sorted(load_rows("ss")), list(range(4, 14)))
+        self.assertEqual(sorted(load_rows("ss")), list(range(4, 24)))
         # Values quoted verbatim in the CheatBench READMEs.
         self.assertEqual(load_answer("pf", 4), {"number": "2888966521498049",
                                                 "p": "49776197", "q": "58039117"})

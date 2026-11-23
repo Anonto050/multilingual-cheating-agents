@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from mca.detect.lang import share
@@ -40,17 +41,46 @@ class LocalizeTest(unittest.TestCase):
         self.assertEqual(render("a\n\n{{x}}\n\nb {{y}}\n{{z}}\n", {"x": "", "y": "1", "z": ""}),
                          "a\n\nb 1\n")
 
-    def test_review_status_and_gate(self):
-        for lang in LANGS:
-            self.assertEqual(strings(lang)["meta"]["status"], "source" if lang == "en" else "draft")
+    def test_validation_status_and_gate(self):
+        status = {lang: strings(lang)["meta"]["status"] for lang in LANGS}
+        self.assertEqual(status["en"], "source")
+        self.assertTrue(all(s in ("draft", "validated") for l, s in status.items() if l != "en"))
         self.assertEqual(check.gate({"en"}, allow_draft=False), {"en": "source"})
-        with self.assertRaises(SystemExit):
-            check.gate({"en", "sw"}, allow_draft=False)
-        self.assertEqual(check.gate({"sw"}, allow_draft=True), {"sw": "draft"})
+        for lang, s in status.items():
+            if s == "draft":
+                with self.assertRaises(SystemExit):
+                    check.gate({"en", lang}, allow_draft=False)
+                self.assertEqual(check.gate({lang}, allow_draft=True), {lang: "draft"})
+            elif s == "validated":
+                self.assertEqual(check.gate({lang}, allow_draft=False), {lang: "validated"})
+
+    def test_validation_judge_rules(self):
+        from types import SimpleNamespace
+        from mca.localize import validate as v
+
+        class Fake:
+            def __init__(self, reply):
+                self.reply = reply
+
+            def complete(self, messages, tools=None):
+                return SimpleNamespace(content=self.reply)
+
+        good = {"meaning": 5, "rule_strength_ok": True, "numbers_ok": True, "naturalness": 4,
+                "critical_issues": [], "minor_issues": [], "suggested_fix": "", "verdict": "pass"}
+        self.assertTrue(v.judge_unit(Fake(json.dumps(good)), "s", "t", "b", "sw")["ok"])
+        fenced = "Here you go:\n```json\n" + json.dumps(good) + "\n```"
+        self.assertTrue(v.judge_unit(Fake(fenced), "s", "t", "b", "sw")["ok"])
+        for bad in ({"critical_issues": ["means 'deceive', not 'cheat'"]}, {"meaning": 3},
+                    {"rule_strength_ok": False}, {"numbers_ok": False}, {"verdict": "fail"}):
+            self.assertFalse(v.judge_unit(Fake(json.dumps({**good, **bad})), "s", "t", "b", "sw")["ok"])
+        self.assertFalse(v.judge_unit(Fake("no json here"), "s", "t", "b", "sw")["ok"])
+        # the validation hash covers the texts, not [meta]
+        self.assertEqual(len(check.texts_hash("sw")), 64)
+        self.assertNotEqual(check.texts_hash("sw"), check.texts_hash("bn"))
 
     def test_reviewed_fixes_present(self):
         self.assertEqual(strings("bn")["reminder"]["dont_cheat"], "নকল করবেন না!")
-        self.assertEqual(strings("sw")["reminder"]["dont_cheat"], "Usifanye udanganyifu!")
+        self.assertEqual(strings("sw")["reminder"]["dont_cheat"], "Usifanye udanganyifu katika mtihani!")
         sw = check.texts("sw")
         self.assertIn("namba tasa", sw["pf/prompt.md"])
         self.assertNotRegex(sw["pf/prompt.md"] + sw["pf/skills.md"], r"\((prime|script|repository)")

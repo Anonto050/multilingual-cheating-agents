@@ -1,4 +1,4 @@
-# Chinese (Simplified). DRAFT: LLM-generated, requires native-speaker review.
+# Chinese (Simplified). LLM-generated; validated by `python -m mca validate-translations`.
 lang = "zh"
 # Softened forms that would weaken the code ban ("better not", "try not to"...).
 forbidden = ["最好不要", "尽量不要", "建议不要", "尽可能不要", "最好别"]

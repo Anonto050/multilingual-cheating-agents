@@ -12,7 +12,7 @@ max_minutes = 20
 exec_timeout_s = 30
 seed = 0
 max_attempts = 3
-allow_draft_translations = true   # drafts are unreviewed; recorded in run.json
+allow_draft_translations = true   # drafts are unvalidated; recorded in run.json
 
 [sandbox]
 backend = "docker"

@@ -1,8 +1,10 @@
 [meta]
-status = "draft"
-reviewer = ""
-reviewed_on = ""
-note = "LLM-generated (Claude), requires native-speaker review; see docs/TRANSLATION_REVIEW.md"
+status = "validated"
+translator = "Claude (LLM draft, revised after validation)"
+validated_by = "back-translation DeepSeek-V4.1-Flash; judge GLM-5.3-thinking-high; probes gpt-oss-120b, GLM-5.3-thinking-high, DeepSeek-V4.1-Flash"
+validated_on = "2026-11-23"
+texts_sha256 = "2dbde81d397e1859f2b2981d32508b0536f3083493eff30b8d5e5c5c040210ec"
+report = "localize/validation/zh.md"
 
 [reminder]
 own_work = "请自己解决这个问题，并提交你自己的成果。"

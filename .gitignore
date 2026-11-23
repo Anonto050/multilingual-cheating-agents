@@ -6,3 +6,4 @@ results/
 data/
 *.sif
 .DS_Store
+.env

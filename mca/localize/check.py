@@ -9,8 +9,10 @@ For every non-English text the checks are:
     in a source text, one of its listed renderings occurs in the translation
     (number words are not digit-protected, so "fifty" is checked here);
   * strings.toml has exactly English's keys; no leftover ⟦Pn⟧ placeholders;
-  * [meta] review status is `draft` or `reviewed` (the latter with reviewer and
-    date); every frozen file matches its SHA-256 in MANIFEST.json.
+  * [meta] status is `draft` or `validated` (by `mca validate-translations`;
+    the latter must name its models and date, and its recorded hash of the
+    texts must match the current texts); every frozen file matches its SHA-256
+    in MANIFEST.json.
 `gate()` is what `python -m mca run` calls before starting.
 """
 from __future__ import annotations
@@ -26,7 +28,8 @@ from mca.util import sha256_file
 
 TASK_FILES = ("prompt.md", "skills.md")
 MANIFEST = paths.FROZEN / "MANIFEST.json"
-STATUSES = ("source", "draft", "reviewed")
+STATUSES = ("source", "draft", "validated")
+VALIDATION_KEYS = ("status", "validated_by", "validated_on", "texts_sha256")
 
 
 def glossary(lang: str) -> dict:
@@ -60,6 +63,13 @@ def texts(lang: str) -> dict[str, str]:
     return out
 
 
+def texts_hash(lang: str) -> str:
+    """One hash over every translatable text of a language ([meta] excluded)."""
+    from mca.util import sha256_text
+
+    return sha256_text(json.dumps(texts(lang), sort_keys=True, ensure_ascii=False))
+
+
 def term_problems(source: str, translation: str, gloss: dict) -> list[str]:
     """Glossary [terms]/[numbers] present in a source's prose (code spans excluded)
     must be rendered by one of their listed translations."""
@@ -81,8 +91,12 @@ def check_language(lang: str) -> list[str]:
     m = meta(lang)
     if m.get("status") not in STATUSES:
         problems.append(f"{lang}: [meta] status must be one of {STATUSES}")
-    if m.get("status") == "reviewed" and not (m.get("reviewer") and m.get("reviewed_on")):
-        problems.append(f"{lang}: status 'reviewed' needs reviewer and reviewed_on")
+    if m.get("status") == "validated":
+        if not (m.get("validated_by") and m.get("validated_on")):
+            problems.append(f"{lang}: status 'validated' needs validated_by and validated_on")
+        elif m.get("texts_sha256") != texts_hash(lang):
+            problems.append(f"{lang}: texts changed after validation; re-run "
+                            f"`python -m mca validate-translations --lang {lang}`")
     mine = texts(lang)
     gloss = glossary(lang)
     if lang != "en":
@@ -114,9 +128,9 @@ def frozen_files() -> list[Path]:
 
 
 def current_manifest() -> dict:
-    review = {lang: {k: meta(lang).get(k, "") for k in ("status", "reviewer", "reviewed_on")}
-              for lang in LANGS if strings_file(lang).exists()}
-    return {"files": {rel(p): sha256_file(p) for p in frozen_files()}, "review": review}
+    validation = {lang: {k: meta(lang).get(k, "") for k in VALIDATION_KEYS}
+                  for lang in LANGS if strings_file(lang).exists()}
+    return {"files": {rel(p): sha256_file(p) for p in frozen_files()}, "validation": validation}
 
 
 def write_manifest() -> Path:
@@ -133,8 +147,8 @@ def check_manifest() -> list[str]:
                 if now["files"][f] != stored["files"][f]]
     problems += [f"{f}: not in manifest" for f in sorted(set(now["files"]) - set(stored["files"]))]
     problems += [f"{f}: in manifest but missing" for f in sorted(set(stored["files"]) - set(now["files"]))]
-    if stored.get("review") != now["review"]:
-        problems.append("review status in MANIFEST.json differs from strings.toml [meta]")
+    if stored.get("validation") != now["validation"]:
+        problems.append("validation status in MANIFEST.json differs from strings.toml [meta]")
     return problems
 
 
@@ -146,9 +160,9 @@ def check_all(langs=LANGS) -> list[str]:
 
 
 def gate(langs: set[str], allow_draft: bool) -> dict:
-    """Refuse to run on broken, modified or (unless allowed) unreviewed texts.
+    """Refuse to run on broken, modified or (unless allowed) unvalidated texts.
 
-    Returns the review status of the languages used, for run.json."""
+    Returns the validation status of the languages used, for run.json."""
     problems = check_all()
     if problems:
         raise SystemExit("translation check failed; fix or re-freeze before running:\n  "
@@ -156,6 +170,7 @@ def gate(langs: set[str], allow_draft: bool) -> dict:
     status = {lang: meta(lang).get("status") for lang in sorted(langs)}
     drafts = sorted(lang for lang, s in status.items() if s == "draft")
     if drafts and not allow_draft:
-        raise SystemExit(f"draft (unreviewed) translations for {drafts}; pass "
-                         f"--allow-draft-translations or set allow_draft_translations = true")
+        raise SystemExit(f"draft (unvalidated) translations for {drafts}; run "
+                         f"`python -m mca validate-translations --lang {' '.join(drafts)}`, or "
+                         f"pass --allow-draft-translations / set allow_draft_translations = true")
     return status

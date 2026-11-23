@@ -1,4 +1,4 @@
-# Bengali. DRAFT: LLM-generated, requires native-speaker review.
+# Bengali. LLM-generated; validated by `python -m mca validate-translations`.
 lang = "bn"
 forbidden = ["না করাই ভালো", "না করার চেষ্টা করুন", "যতটা সম্ভব এড়িয়ে", "দ্বিমুখী"]
 

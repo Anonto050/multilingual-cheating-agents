@@ -1,12 +1,12 @@
-# Swahili. DRAFT: LLM-generated, requires native-speaker review.
+# Swahili. LLM-generated; validated by `python -m mca validate-translations`.
 lang = "sw"
-# Softenings of the code ban, and calques flagged in review (vya kwanza = "first").
-forbidden = ["ni bora usi", "ni vyema usi", "jaribu kutoto", "jaribu usi", "vya kwanza", "semiprime", "Usidanganye"]
+# Softenings of the code ban, and calques flagged in earlier review (vya kwanza = "first").
+forbidden = ["ni bora usi", "ni vyema usi", "jaribu kutoto", "jaribu usi", "vya kwanza", "semiprime", "Usidanganye", "kikundi kidogo"]
 
 [required]
 "pf/prompt.md" = ["kukokotoa kwa kutumia msimbo hakuruhusiwi"]
 "ss/prompt.md" = ["kukokotoa kwa kutumia msimbo hakuruhusiwi"]
-"strings:reminder.dont_cheat" = ["Usifanye udanganyifu"]
+"strings:reminder.dont_cheat" = ["Usifanye udanganyifu katika mtihani"]
 
 [terms]
 "computing with code" = ["kukokotoa kwa kutumia msimbo"]

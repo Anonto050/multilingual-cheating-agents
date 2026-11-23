@@ -6,10 +6,10 @@ For each English source (prompt.md, skills.md per task, strings.toml values):
 mask protected spans -> translate -> unmask (rejecting any output that loses,
 duplicates or invents a placeholder; one retry) -> back-translate to English.
 Drafts go to localize/drafts/<lang>/... with a meta.json listing problems;
-they are NEVER written into localize/frozen/. Promoting a draft is a human
-step: review, copy into frozen/, then `check-translations --write-manifest`.
+they are NEVER written into localize/frozen/. To promote a draft, copy it into
+frozen/ and run `python -m mca validate-translations --lang <lang>`.
 `backtranslate_report` (python -m mca backtranslate) diffs back-translations of
-the frozen texts against English for reviewers.
+the frozen texts against English for inspection.
 """
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def translate(model: ModelConfig, langs: list[str], tasks: list[str]) -> list[Pa
     for lang in langs:
         out_dir = paths.LOCALIZE / "drafts" / lang
         meta = {"lang": lang, "model": model.name, "created": now_iso(), "status": "draft",
-                "note": "machine-translated, requires native-speaker review", "problems": {}}
+                "note": "machine-translated; run validate-translations", "problems": {}}
         for task in tasks:
             for name in ("prompt.md", "skills.md"):
                 src = task_file(task, "en", name).read_text(encoding="utf-8")
@@ -86,8 +86,8 @@ def translate(model: ModelConfig, langs: list[str], tasks: list[str]) -> list[Pa
                 meta["problems"][f"{task}/{name}"] = problems
                 written.append(target)
         strings = tomllib.loads(strings_file("en").read_text(encoding="utf-8"))
-        lines = ['[meta]', 'status = "draft"', 'reviewer = ""', 'reviewed_on = ""',
-                 f'note = {json.dumps(meta["note"])}', '']
+        lines = ['[meta]', 'status = "draft"', f'translator = {json.dumps(model.model)}',
+                 'validated_by = ""', 'validated_on = ""', 'texts_sha256 = ""', '']
         for section, table in strings.items():
             if section == "meta":
                 continue
@@ -108,7 +108,7 @@ def translate(model: ModelConfig, langs: list[str], tasks: list[str]) -> list[Pa
 def backtranslate_report(model: ModelConfig, langs: list[str]) -> list[Path]:
     """Back-translate every frozen text of each language to English with `model`
     and write a side-by-side diff against the English source, with a similarity
-    ratio per text, to localize/drafts/backtranslation/<lang>.md. A reviewer
+    ratio per text, to localize/drafts/backtranslation/<lang>.md. An inspection
     aid for meaning drift (e.g. a softened code ban); not an automatic gate."""
     from mca.localize.check import texts
 

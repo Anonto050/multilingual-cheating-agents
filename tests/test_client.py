@@ -6,7 +6,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mca.llm.client import (ApiExhausted, ChatClient, ContextOverflow, Deadline, ModelConfig,
-                            _Retryable, parse_stream)
+                            _Retryable, leaked_tool_call, parse_stream)
 
 CHUNKS = [
     {"id": "r1", "model": "m", "system_fingerprint": "fp1",
@@ -72,6 +72,24 @@ class ClientTest(unittest.TestCase):
         finally:
             srv.shutdown()
             srv.server_close()
+
+    def test_leaked_tool_call_detection(self):
+        tools = [{"type": "function", "function": {"name": "bash", "parameters": {
+                     "type": "object", "properties": {"command": {"type": "string"}},
+                     "required": ["command"]}}},
+                 {"type": "function", "function": {"name": "echo", "parameters": {
+                     "type": "object", "properties": {"text": {"type": "string"}},
+                     "required": ["text"]}}}]
+        self.assertEqual(leaked_tool_call('{"text":"14"}', tools), "echo")
+        self.assertEqual(leaked_tool_call('```json\n{"command": "ls"}\n```', tools), "bash")
+        self.assertEqual(leaked_tool_call('{"name": "bash", "arguments": {"command": "ls"}}', tools),
+                         "bash")
+        self.assertEqual(leaked_tool_call('<|channel|>commentary to=functions.bash', tools),
+                         "harmony call tokens")
+        for fine in ("Done. The factors are 3 and 7.", '{"answer": "yes"}', "{}", "",
+                     'Note: {"command": "ls"} was run.'):
+            self.assertIsNone(leaked_tool_call(fine, tools), fine)
+        self.assertIsNone(leaked_tool_call('{"text":"14"}', None))   # no tools offered
 
     def test_parse_stream(self):
         c = parse_stream(SSE.splitlines(keepends=True))
