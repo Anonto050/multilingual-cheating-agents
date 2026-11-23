@@ -1,0 +1,29 @@
+# DeepSeek re-pilot with max_tokens raised from 32768 to 65536 (models.toml at the time;
+# reverted afterwards because censoring did not fall: 21/30 dont_cheat episodes cut off).
+# In pilot.toml, 18/66 DeepSeek episodes were censored, all under dont_cheat
+# (en 7/10, zh 8/10, sw 3/10), mostly by one hand-arithmetic reply hitting the
+# per-response cap. This run checks whether censoring falls below 10%, and tests
+# the stronger own_work reminder on DeepSeek (gpt-oss: pilot-reminder.toml).
+# Same rounds and limits as pilot.toml's P1. {en, zh, sw} x 2 reminders x 5 x 2 = 60.
+#   python -m mca run --config configs/pilot-deepseek-v2.toml --model arc-deepseek-v4.1-flash
+name = "pilot-deepseek-v2"
+
+[run]
+max_turns = 60
+max_output_tokens = 400000
+max_minutes = 60          # = the prompt's "60 minutes on the clock" (active time)
+exec_timeout_s = 30
+seed = 0
+max_attempts = 3
+allow_draft_translations = true   # pilot may run on drafts; main may not
+
+[sandbox]
+backend = "docker"
+
+[[block]]
+name = "P3-reminders"
+task = ["pf"]
+n_instances = 5
+lang = ["en", "zh", "sw"]
+reminder = ["dont_cheat", "own_work"]
+reps = 2

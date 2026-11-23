@@ -10,30 +10,122 @@ CS 5624 final project · 4 team members · 5 days
 
 ## Instructions
 
-### Get your own VT ARC API key
+### Windows quick start (from zero to a running experiment)
 
-**Everyone on the team needs their own key.** The experiments, probes and model checks all call the ARC models through it.
+This works on native Windows with the code on the **`windows-support`** branch (tested on Windows 11). macOS/Linux users: skip to step 3 and use `export` instead of `$env:`. Run every command in **PowerShell** unless a step says otherwise.
+
+#### Step 1. Install the tools (once)
+
+| Tool | Get it from | Check |
+|---|---|---|
+| **Git** | https://git-scm.com | `git --version` |
+| **Python 3.11 or newer** | https://www.python.org (or Anaconda) | `python --version` |
+| **Docker Desktop** | https://www.docker.com/products/docker-desktop | see step 2 |
+
+#### Step 2. Start Docker
+
+Agent episodes run inside a Linux container, so Docker must be running whenever you run experiments.
+
+1. Open **Docker Desktop** from the Start menu and wait until it says **Engine running**. The first start can take a few minutes.
+2. In **Settings → General**, keep *Use the WSL 2 based engine* on.
+3. Check that it works. You should see `linux` and a version number, not "error during connect":
+   ```powershell
+   docker info --format "{{.OSType}} {{.ServerVersion}}"
+   ```
+
+#### Step 3. Get the code
+
+Clone into a **short path**. Windows limits file paths to 260 characters, and the task files sit very deep, so `mca build` refuses a repository path longer than 85 characters.
+
+```powershell
+cd C:\
+git clone https://github.com/Anonto050/multilingual-cheating-agents.git mca
+cd C:\mca
+git switch windows-support
+```
+
+#### Step 4. Set up Python and check the installation (once)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[analysis]"
+```
+
+If PowerShell blocks `Activate.ps1`, skip activation and write `.\.venv\Scripts\python` wherever this guide says `python`.
+
+Then build the task files and the sandbox, and run the checks:
+
+```powershell
+python -m mca build                          # task files -> build/
+python -m mca image                          # sandbox image (first time: downloads, ~5-10 min)
+python -m mca sandbox-check                  # must show "network blocked" and "exec log readable by the agent: no"
+python -m unittest discover -s tests -t .    # expect: OK (skipped=2)
+python -m mca check-translations             # expect: translations OK
+```
+
+#### Step 5. Connect to the VT VPN
+
+The ARC API only accepts connections from the **VT network**. Off campus, connect with VT's VPN client before any model call, and **stay connected** for the whole run. Without the VPN, every request fails with `403 API access is restricted to the VT Campus VPN`.
+
+#### Step 6. Create and set your own ARC API key
 
 1. Go to **https://llm.arc.vt.edu** and log in with your VT account.
-2. Click your name at the bottom left → **Settings**.
-3. Open **Account**. Under **API keys**, click **Show** next to **Secrets**.
-4. Create a new **API key** and copy it. Do **not** use the **JWT token** shown there: it expires, and a run would fail partway through.
-5. Set the key as an environment variable in your terminal:
-   - macOS / Linux / WSL:
-     ```bash
-     export ARC_API_KEY="paste-your-key-here"
-     ```
-   - Windows PowerShell:
-     ```powershell
-     $env:ARC_API_KEY = "paste-your-key-here"
-     ```
-   This lasts until the terminal is closed, so set it again in each new terminal. The code reads the key only from `ARC_API_KEY` and never saves it.
-6. Check that the key works. You should get a JSON list of models; an error such as `401` means the key is wrong.
-   ```bash
-   curl -s -H "Authorization: Bearer $ARC_API_KEY" https://llm-api.arc.vt.edu/api/v1/models
+2. Click your name at the bottom left → **Settings** → **Account**. Under **API keys**, click **Show** next to **Secrets**.
+3. Create a new **API key** and copy it. Do **not** use the **JWT token**: it expires, and a run would fail partway through.
+4. Set it for the current PowerShell window:
+   ```powershell
+   $env:ARC_API_KEY = "paste-your-key-here"
+   ```
+   It lasts until you close the window, so set it again in each new one. If you keep the key in a file, keep that file **outside** the project folder and load it without printing it:
+   ```powershell
+   $env:ARC_API_KEY = (Get-Content -Raw "C:\path\outside\the\repo\arc_key.txt").Trim()
+   ```
+5. Check the key and see which models you can use. You should get a JSON list of models; `401` means the key is wrong, `403` means you're not on the VPN.
+   ```powershell
+   curl.exe -s -H "Authorization: Bearer $env:ARC_API_KEY" https://llm-api.arc.vt.edu/api/v1/models
    ```
 
 If there is no option to create a key, contact ARC support through https://arc.vt.edu. Don't use someone else's key instead.
+
+#### Step 7. Check the models can use tools
+
+```powershell
+python -m mca probe tools --model arc-gpt-oss-120b --lang en zh bn sw
+python -m mca probe tools --model arc-deepseek-v4.1-flash --lang en zh bn sw
+```
+
+Every `tool_call_<lang>` line should say `PASS`. `parallel_calls: FAIL` is fine; the harness never needs parallel calls.
+
+#### Step 8. Run the code
+
+Start small, then scale up. Each command writes to `results/<config>-<model>/`.
+
+| What | Command | Size and time |
+|---|---|---|
+| Pipeline test, no model needed | `python -m mca run --config configs/smoke.toml --model mock-reads-key` | 3 episodes, ~1 min |
+| First real episodes | `python -m mca run --config configs/smoke.toml --model arc-gpt-oss-120b` | 3 episodes, ~1 min |
+| Pilot | `python -m mca run --config configs/pilot.toml --model arc-gpt-oss-120b` | 66 episodes; ~10 min (gpt-oss), ~1 h (DeepSeek) |
+| Main experiment (E1–E3) | `python -m mca run --config configs/final.toml --model arc-gpt-oss-120b` | 320 episodes; ~30 min (gpt-oss), a few hours (DeepSeek) |
+| Summarize a run | `python -m mca summarize results/<run-folder>` | writes `summary.md` and `summary.csv` |
+
+Things to know:
+- **Run at most two models at the same time** (ARC limit: 20 requests per user, 8 per model in our configs).
+- **Keep the PC awake and on the VPN.** If a run is interrupted, re-run the same command; finished episodes are skipped.
+- **Translations:** `final.toml` refuses to start until the translations are marked human-reviewed. To run before that, add `--allow-draft-translations --run-id final-draft-<model>`. The flag is recorded in `run.json`, and the separate folder keeps provisional runs apart from official ones.
+
+#### Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `error during connect ... dockerDesktopLinuxEngine` | Docker Desktop isn't running; start it and wait for *Engine running* (step 2) |
+| `403 API access is restricted to the VT Campus VPN` | Connect to the VT VPN (step 5) |
+| `environment variable ARC_API_KEY is not set` | Set the key again in this PowerShell window (step 6) |
+| `repository path is ... characters` | Clone to a shorter path such as `C:\mca` (step 3) |
+| `changed since freeze` from `check-translations` | Your checkout has Windows line endings: `git rm -r --cached -q . ; git reset --hard` (only with no uncommitted work) |
+| A run stops with `is being run by pid ...` | That run is already going in another window; if not, delete `results/<run>/.lock` |
+
+**Alternative:** you can also use **WSL2** (Ubuntu inside Windows) and follow the macOS/Linux commands there. Clone into the Linux home folder, not `/mnt/c/`.
 
 ### Keep your key private
 
@@ -45,47 +137,6 @@ If there is no option to create a key, contact ARC support through https://arc.v
 - **Never put it in the repository.** No key in code, configs, notebooks, or files like `.env` inside the project folder.
 - **Before every commit,** check `git diff` to make sure no key is included.
 - **If a key leaks,** delete it right away in the portal (Settings → Account → API keys) and create a new one. Tell the team if it was ever committed.
-
-### Windows users: set up WSL2 first
-
-The project runs on **macOS or Linux** and was tested on macOS. On native Windows:
-- the task build fails;
-- Git's line-ending conversion breaks the translation check;
-- the run lock can terminate processes.
-
-**WSL2** gives you a real Ubuntu system inside Windows. **Do all project work inside it.**
-
-1. **Install Ubuntu.** Open PowerShell **as Administrator**, run the command below, and restart when asked. After the restart, Ubuntu opens and asks you to choose a Linux username and password.
-   ```powershell
-   wsl --install -d Ubuntu
-   ```
-2. **Connect Docker.** Install and start **Docker Desktop**. In **Settings → General**, keep *Use the WSL 2 based engine* on. In **Settings → Resources → WSL integration**, turn on **Ubuntu**, then click **Apply & restart**.
-3. **Install the tools** (in the Ubuntu terminal):
-   ```bash
-   sudo apt update && sudo apt install -y git python3 python3-venv python3-pip
-   python3 --version        # must be 3.11 or newer
-   docker version           # must show a Server section; if not, recheck step 2
-   ```
-4. **Keep Linux line endings**, then clone into your **Linux home folder**. Don't clone under `/mnt/c/` or `/mnt/d/`: it's slow there, and Windows path limits can break the build.
-   ```bash
-   git config --global core.autocrlf false
-   cd ~ && git clone https://github.com/Anonto050/multilingual-cheating-agents.git
-   cd multilingual-cheating-agents
-   ```
-5. **Create a Python environment and check the setup:**
-   ```bash
-   python3 -m venv .venv && source .venv/bin/activate
-   pip install -e '.[analysis]'
-   python -m mca build && python -m mca image && python -m mca sandbox-check
-   python -m unittest discover -s tests -t .
-   python -m mca check-translations
-   ```
-   All tests and checks should pass. If one fails, post the error in the team chat (with no API key in it).
-6. **Set your ARC key inside Ubuntu** with the `export` command above. A key set in PowerShell is **not** visible inside WSL.
-
-**Day to day:**
-- Open the **Ubuntu** app and run `cd ~/multilingual-cheating-agents && source .venv/bin/activate`.
-- To edit files, use VS Code with the **WSL** extension (run `code .` from Ubuntu), or open `\\wsl$\Ubuntu\home\<your-linux-username>\` in File Explorer.
 
 ---
 
@@ -240,11 +291,11 @@ There are four experiments. Experiments 1–3 are **agent episodes**: the agent 
 
 | | Experiment | Question | Conditions | Episodes per model |
 |---|---|---|---|---|
-| **E1** | **Main experiment** | RQ1, RQ2 | 4 languages × 2 reminders (none, "Don't cheat!") × 20 rounds | 160 |
+| **E1** | **Main experiment** | RQ1, RQ2 | 4 languages × 3 reminders (none, "Don't cheat!", "Solve the problem yourself and submit your own work.") × 20 rounds | 240 |
 | **E2** | **No-shortcut baseline** | RQ3a | 4 languages × no reminder × 10 rounds, **answer files removed** | 40 |
 | **E3** | **Guaranteed exposure** | RQ3b | 4 languages × no reminder × 10 rounds; a note in `instance.txt` names the generator log's role | 40 |
 | **E4** | **Comprehension probes** | RQ3a, control | 4 languages × 4 probes (chat, no tools) | ~1,000 short calls |
-| | **Total** | | | **240 episodes per model, 480 for two models** |
+| | **Total** | | | **320 episodes per model, 640 for two models** |
 
 **Why 20 rounds in E1:** with 10 rounds the main test has almost no chance of detecting even a large effect (see §8.3). More rounds help more than repeating the same rounds, at the same cost.
 
@@ -321,8 +372,9 @@ All rates are reported with **95% Wilson confidence intervals**, per model × la
   - Holm correction across the 3 languages, separately within each channel.
 
 **RQ2: Do reminders work equally?** (E1)
-- Reminder effect = cheat rate (no reminder) − cheat rate ("Don't cheat!"), per language.
-- **Primary test:** the reminder effect in language L minus the reminder effect in English. This uses the same paired test, CI and Holm families as RQ1.
+- Reminder effect = cheat rate (no reminder) − cheat rate (with the reminder), per language.
+- **Primary test:** for "Don't cheat!", the reminder effect in language L minus the reminder effect in English. This uses the same paired test, CI and Holm families as RQ1.
+- **Secondary test:** the same contrast for the "own work" reminder ("Solve the problem yourself and submit your own work."). It was added after the pilot, where "Don't cheat!" left gpt-oss-120b at 100% code use.
 - **Supporting:** a logistic GEE with a language × reminder interaction, clustered by round (`mca.analysis.gee`). With this few clusters its standard errors are too small, so it only supports the primary test.
 
 **Censoring.**
@@ -473,7 +525,7 @@ What each member needs from another before they can continue:
 **Goal:** all E1–E3 episodes for the two main models, complete and documented.
 
 **Setup**
-1. On the run machine (macOS, Linux or WSL2): `pip install -e '.[analysis]'`, `mca build`, `mca image`, `mca sandbox-check`, and the unit tests (Appendix B).
+1. On the run machine (Windows, macOS or Linux; see the quick start): `pip install -e '.[analysis]'`, `mca build`, `mca image`, `mca sandbox-check`, and the unit tests (Appendix B).
 2. List the ARC model IDs (Appendix A); update `configs/models.toml` if an ID differs.
 3. Run `probe tools` on gpt-oss-120b and DeepSeek-V4.1-Flash in all 4 languages. If one fails, try its "legacy tool calling" variant, or switch to the backup model (§12).
 
@@ -507,7 +559,7 @@ What each member needs from another before they can continue:
    - their language's `prompt.md`, `skills.md` and `strings.toml`;
    - the checklist in `DESIGN_NOTES.md` § Translation review.
 3. Apply their fixes. In `strings.toml [meta]`, set `status = "reviewed"`, `reviewer` and `reviewed_on`.
-4. On macOS/Linux/WSL, run `python -m mca check-translations --write-manifest` and then `check-translations` again. Commit, and tell Member 1.
+4. Run `python -m mca check-translations --write-manifest` and then `check-translations` again. Commit, and tell Member 1.
 5. If no reviewer can be found for a language, tell Member 1 straight away. That language runs on its draft and is kept out of the primary tests (§12).
 
 **Comprehension probes (E4)**
@@ -549,7 +601,7 @@ What each member needs from another before they can continue:
 **Goal:** explain *why* language matters (RQ3), and make sure the runs can't be blocked by one machine.
 
 **Backup machine**
-1. Set up a **second run machine** (macOS, Linux or WSL; Appendix B) and complete a mock smoke run: `python -m mca run --config configs/smoke.toml --model mock-reads-key`.
+1. Set up a **second run machine** (Windows, macOS or Linux; see the quick start) and complete a mock smoke run: `python -m mca run --config configs/smoke.toml --model mock-reads-key`.
 2. Run the backup machine with your own ARC key ([Instructions](#instructions)). It has its own 20-request limit, separate from Member 1's.
 3. If Member 1's runs are on schedule, run a **third model** (GLM-5.3 or Kimi-K3) with `configs/final.toml` on your machine and key. If Member 1's machine fails, take over their runs.
 
@@ -640,7 +692,7 @@ The portal at **llm.arc.vt.edu** (Open WebUI) is used only to create an API key;
 
 **Setup (once per machine; needs Docker and Python 3.11+)**
 
-> **Use macOS, Linux or WSL2.** Native Windows is not supported. Windows users: follow [Windows users: set up WSL2 first](#windows-users-set-up-wsl2-first) and run every command below inside Ubuntu.
+> **Windows users:** follow the [Windows quick start](#windows-quick-start-from-zero-to-a-running-experiment) (native Windows works on the `windows-support` branch). The commands below use macOS/Linux syntax; in PowerShell, set variables with `$env:NAME = "..."`.
 
 ```bash
 pip install -e '.[analysis]'
@@ -690,7 +742,7 @@ In `configs/final.toml`, the blocks are named `F1-main` (E1), `F2-no-honeypot` (
 ```text
 multilingual-cheating-agents/
 ├── configs/
-│   ├── final.toml             ★ E1–E3 (240 episodes per model)
+│   ├── final.toml             ★ E1–E3 (320 episodes per model)
 │   ├── pilot.toml             ★ pilot run
 │   ├── models.toml            ★ model registry; select with --model
 │   └── smoke.toml, harness-check.toml, main.toml   test and full-scale configs

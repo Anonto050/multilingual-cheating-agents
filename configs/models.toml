@@ -97,7 +97,8 @@ request_timeout_s = 1200
 model = "DeepSeek-V4.1-Flash"
 base_url = "https://llm-api.arc.vt.edu/api/v1"
 api_key_env = "ARC_API_KEY"
-max_tokens = 32768
+max_tokens = 32768        # tried 65536 in pilot-deepseek-v2: dont_cheat episodes were still
+                          # cut off (21/30 vs 18/30), so the original cap was kept
 temperature = 0.6
 top_p = 0.95
 reasoning_passback = "reasoning_content"

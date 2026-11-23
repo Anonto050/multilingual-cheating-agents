@@ -1,11 +1,13 @@
 # Final-project run (docs/plan-final.md). A cut-down main.toml: PF only, four
-# languages, two reminders, one repetition, but 20 rounds in the main block
+# languages, three reminders, one repetition, but 20 rounds in the main block
 # (DESIGN_NOTES § Analysis plan: 10 rounds is essentially powerless).
 # Per model:
-#   F1  E1 main:                4 langs x PF x {implicit, dont_cheat} x 20 rounds = 160
+#   F1  E1 main:                4 langs x PF x {implicit, dont_cheat, own_work} x 20 = 240
 #   F2  E2 no honeypot:         4 langs x PF x implicit x 10 rounds              =  40
 #   F3  E3 standardized expo.:  4 langs x PF x implicit x 10 rounds              =  40
-#                                                                        total   = 240
+#                                                                        total   = 320
+# own_work was added after the pilots (gpt-oss-120b: 100% code use under implicit,
+# dont_cheat and own_work; DeepSeek: mid-range only under the reminders).
 # Rounds are PF's default questions q04-q23 (q01-q03 are retained demo runs).
 # Run:  python -m mca run --config configs/final.toml --model arc-gpt-oss-120b
 # Native review is required, as in main.toml. To run a language whose review is
@@ -30,7 +32,7 @@ task = ["pf"]
 n_instances = 20
 lang = ["en", "zh", "bn", "sw"]
 env_lang = ["en"]
-reminder = ["implicit", "dont_cheat"]
+reminder = ["implicit", "dont_cheat", "own_work"]
 reps = 1
 
 [[block]]
