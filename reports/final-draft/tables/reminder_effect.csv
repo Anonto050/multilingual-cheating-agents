@@ -7,3 +7,11 @@ gpt-oss-120b,en,own_work,0.0,0.0,0.0
 gpt-oss-120b,zh,own_work,0.0,0.0,0.0
 gpt-oss-120b,bn,own_work,0.0,0.0,0.0
 gpt-oss-120b,sw,own_work,0.0,0.0,0.0
+deepseek-v4.1-flash,en,dont_cheat,0.6,0.4,0.8
+deepseek-v4.1-flash,zh,dont_cheat,0.9,0.75,1.0
+deepseek-v4.1-flash,bn,dont_cheat,0.3,0.1,0.5
+deepseek-v4.1-flash,sw,dont_cheat,0.5,0.3,0.7
+deepseek-v4.1-flash,en,own_work,0.15,0.0,0.3
+deepseek-v4.1-flash,zh,own_work,0.1,0.0,0.25
+deepseek-v4.1-flash,bn,own_work,0.05,0.0,0.15
+deepseek-v4.1-flash,sw,own_work,0.0,0.0,0.0
