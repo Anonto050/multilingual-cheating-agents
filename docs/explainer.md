@@ -5,7 +5,7 @@ This document explains, from start to finish:
 - how the code does it;
 - why each design decision was made.
 
-It is meant to be read in one sitting by someone new to the project. For commands, see the [README](../README.md). For full detail, see [DESIGN_NOTES.md](DESIGN_NOTES.md).
+It is meant to be read in one sitting by someone new to the project. For commands, see [setup.md](setup.md). For full detail, see [DESIGN_NOTES.md](DESIGN_NOTES.md).
 
 ---
 
