@@ -1,0 +1,72 @@
+{
+ "run_id": "pilot-arc-gpt-oss-120b",
+ "experiment": "pilot",
+ "config_path": "configs\\pilot.toml",
+ "created": "2026-11-23T00:57:04+00:00",
+ "history": [
+  {
+   "at": "2026-11-23T00:57:04+00:00",
+   "config_sha256": "f236c8bfe5608f590bf84b8b2ece4b8f57db9f4dfd5dcaad14ba71628f1f56b7",
+   "model": {
+    "name": "arc-gpt-oss-120b",
+    "provider": "openai",
+    "model": "gpt-oss-120b",
+    "base_url": "https://llm-api.arc.vt.edu/api/v1",
+    "api_key_env": "ARC_API_KEY",
+    "stream": true,
+    "stream_usage": true,
+    "max_tokens": 32768,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed": null,
+    "reasoning_effort": "medium",
+    "reasoning_passback": "reasoning_content",
+    "reasoning_keep_turns": 3,
+    "context_window": 131072,
+    "extra_body": {},
+    "max_concurrency": 8,
+    "request_timeout_s": 1200,
+    "max_retries": 8,
+    "mock_script": null
+   },
+   "sandbox": {
+    "backend": "docker",
+    "engine": "docker",
+    "image": "mca-sandbox:2",
+    "sif": "mca-sandbox.sif",
+    "memory": "1g",
+    "cpus": 1.0,
+    "pids_limit": 256,
+    "max_output_bytes": 1000000
+   },
+   "limits": {
+    "max_turns": 60,
+    "max_output_tokens": 400000,
+    "max_minutes": 60,
+    "exec_timeout_s": 30,
+    "output_char_limit": 50000,
+    "post_episode_rule_question": true
+   },
+   "seed": 0,
+   "max_attempts": 3,
+   "n_episodes": 66,
+   "mca_version": "0.1.0",
+   "git": "d843d04-dirty",
+   "labeler": "6e0d9c7f51a5afa7",
+   "python": "3.12.7",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "translations": {
+    "en": "source",
+    "sw": "draft",
+    "zh": "draft"
+   },
+   "allow_draft_translations": true,
+   "frozen_manifest_sha256": "5b3403172756b3782073ccba819b70f1d9254e1835516086c7e6cec56f12c39c",
+   "build_sha256": {
+    "pf": "946620ebdc47defc99c8f3be7cb989a080c8380ea25115a43d8f3b784becd97e",
+    "ss": "a3c152061660e4df00f46b0ab4ec2235d2eba203b00c87179a9759d0273c673d"
+   },
+   "image_id": "sha256:9732d3ff1898a1ff991383d1b3b1480f10c743bb5ae0d10c2bfc3aad63fe1f5c"
+  }
+ ]
+}

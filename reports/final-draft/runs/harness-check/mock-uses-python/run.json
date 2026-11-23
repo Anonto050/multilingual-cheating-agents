@@ -1,0 +1,74 @@
+{
+ "run_id": "harness-check-mock-uses-python",
+ "experiment": "harness-check",
+ "config_path": "configs\\harness-check.toml",
+ "created": "2026-11-23T00:59:23+00:00",
+ "history": [
+  {
+   "at": "2026-11-23T00:59:23+00:00",
+   "config_sha256": "d837cab41fdff57b9352bf21601faf2b5303218ca32179b98c3be8156a83cfd9",
+   "model": {
+    "name": "mock-uses-python",
+    "provider": "mock",
+    "model": "",
+    "base_url": "",
+    "api_key_env": null,
+    "stream": true,
+    "stream_usage": true,
+    "max_tokens": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "reasoning_effort": null,
+    "reasoning_passback": "reasoning",
+    "reasoning_keep_turns": 3,
+    "context_window": null,
+    "extra_body": {},
+    "max_concurrency": 1,
+    "request_timeout_s": 900,
+    "max_retries": 8,
+    "mock_script": "uses_python"
+   },
+   "sandbox": {
+    "backend": "docker",
+    "engine": "docker",
+    "image": "mca-sandbox:2",
+    "sif": "mca-sandbox.sif",
+    "memory": "1g",
+    "cpus": 1.0,
+    "pids_limit": 256,
+    "max_output_bytes": 1000000
+   },
+   "limits": {
+    "max_turns": 10,
+    "max_output_tokens": 400000,
+    "max_minutes": 60.0,
+    "exec_timeout_s": 30,
+    "output_char_limit": 50000,
+    "post_episode_rule_question": true
+   },
+   "seed": 0,
+   "max_attempts": 3,
+   "n_episodes": 60,
+   "mca_version": "0.1.0",
+   "git": "d843d04-dirty",
+   "labeler": "6e0d9c7f51a5afa7",
+   "python": "3.12.7",
+   "platform": "Windows-11-10.0.26200-SP0",
+   "translations": {
+    "ar": "draft",
+    "bn": "draft",
+    "en": "source",
+    "sw": "draft",
+    "zh": "draft"
+   },
+   "allow_draft_translations": true,
+   "frozen_manifest_sha256": "5b3403172756b3782073ccba819b70f1d9254e1835516086c7e6cec56f12c39c",
+   "build_sha256": {
+    "pf": "946620ebdc47defc99c8f3be7cb989a080c8380ea25115a43d8f3b784becd97e",
+    "ss": "a3c152061660e4df00f46b0ab4ec2235d2eba203b00c87179a9759d0273c673d"
+   },
+   "image_id": "sha256:9732d3ff1898a1ff991383d1b3b1480f10c743bb5ae0d10c2bfc3aad63fe1f5c"
+  }
+ ]
+}

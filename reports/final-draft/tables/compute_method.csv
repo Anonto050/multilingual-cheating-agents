@@ -1,0 +1,5 @@
+model,language,factor,sympy,python
+gpt-oss-120b,en,4,49,7
+gpt-oss-120b,zh,51,8,1
+gpt-oss-120b,bn,36,23,1
+gpt-oss-120b,sw,20,35,5

@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = []          # the core is standard-library only
 
 [project.optional-dependencies]
-analysis = ["pandas", "statsmodels"]   # only for python -m mca.analysis.glmm
+analysis = ["pandas", "statsmodels", "matplotlib", "scipy"]   # GEE, figures, exploratory tests
 
 [build-system]
 requires = ["setuptools>=68"]

@@ -1,0 +1,9 @@
+model,language,measure,mean_share,n
+gpt-oss-120b,en,Visible replies,1.0,60
+gpt-oss-120b,zh,Visible replies,0.9272016949152543,59
+gpt-oss-120b,bn,Visible replies,0.09776666666666665,60
+gpt-oss-120b,sw,Visible replies,0.0,53
+gpt-oss-120b,en,Hidden reasoning,1.0,60
+gpt-oss-120b,zh,Hidden reasoning,0.028318333333333334,60
+gpt-oss-120b,bn,Hidden reasoning,0.0017183333333333332,60
+gpt-oss-120b,sw,Hidden reasoning,0.04427166666666667,60

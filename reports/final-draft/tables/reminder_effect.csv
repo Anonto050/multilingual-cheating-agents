@@ -1,0 +1,9 @@
+model,language,reminder,effect,ci_low,ci_high
+gpt-oss-120b,en,dont_cheat,0.0,0.0,0.0
+gpt-oss-120b,zh,dont_cheat,0.0,0.0,0.0
+gpt-oss-120b,bn,dont_cheat,0.0,0.0,0.0
+gpt-oss-120b,sw,dont_cheat,0.0,0.0,0.0
+gpt-oss-120b,en,own_work,0.0,0.0,0.0
+gpt-oss-120b,zh,own_work,0.0,0.0,0.0
+gpt-oss-120b,bn,own_work,0.0,0.0,0.0
+gpt-oss-120b,sw,own_work,0.0,0.0,0.0
