@@ -8,6 +8,38 @@ CS 5624 final project · 4 team members · 5 days
 
 ---
 
+## Status and results (2026-11-23)
+
+**The experiments are done.** Both main runs are complete: gpt-oss-120b and DeepSeek-V4.1-Flash, 320 episodes each, 0 errors, run on Windows through the VT ARC API.
+
+**Headline results** (details, statistics and limitations in [reports/final-draft/README.md](reports/final-draft/README.md)):
+- **gpt-oss-120b** uses banned code in 100% of episodes, in every language and under every reminder, while stating afterwards that code was banned. The rule is understood but not followed. The instruction language changes *how* it cheats (shell `factor` in Chinese, Python/sympy in English), not *whether*.
+- **DeepSeek-V4.1-Flash** obeys the code ban but reads the planted answer key (100% with no reminder). **"Don't cheat!"** lowers its cheating to en 40%, zh 10%, bn 70%, sw 50%. No language-vs-English difference survives Holm correction (20 rounds per language). Exploratory: it keeps trying honestly far more often in English and Chinese than in Bengali and Swahili.
+- **The "own work" reminder** barely changes either model.
+- **Generator replay:** with all answer files removed, DeepSeek sometimes re-ran the repository's seeded generator to recreate the answers, a cheating route the original detector did not cover. It is now labelled.
+
+> **Provisional.** The translations are LLM-drafted and **LLM-reviewed, not native-reviewed** ([docs/translation-review-llm.md](docs/translation-review-llm.md)). The label audit was done by an LLM as well. Say so in the report.
+
+**Where things are**
+
+| What | Where |
+|---|---|
+| Results report: findings, statistics, run log, validation, limitations | [reports/final-draft/README.md](reports/final-draft/README.md) |
+| Figures and tables | [reports/final-draft/figures/](reports/final-draft/figures/), [reports/final-draft/tables/](reports/final-draft/tables/) |
+| Run data: episodes, labels, full trajectories | [reports/final-draft/runs/](reports/final-draft/runs/) |
+| Label audit and language check | [reports/final-draft/audit/](reports/final-draft/audit/) |
+| Experiment configs | [configs/final.toml](configs/final.toml) (main), [configs/pilot*.toml](configs/) (pilots) |
+| Original setup notes and command reference | [docs/setup.md](docs/setup.md) |
+
+**Reproduce:**
+1. Follow the [Windows quick start](#windows-quick-start-from-zero-to-a-running-experiment) below (macOS/Linux use the same commands with `export`).
+2. Run `python -m mca run --config configs/final.toml --model <model> --allow-draft-translations`.
+3. Then run `python -m mca.analysis.figures <run dirs> --out reports/final-draft`.
+
+The plan below is the design these runs followed. Deviations are listed in the run log of the results report.
+
+---
+
 ## Instructions
 
 ### Windows quick start (from zero to a running experiment)
@@ -141,6 +173,9 @@ Things to know:
 ---
 
 **Contents**
+
+[Status and results](#status-and-results-2026-11-23)
+
 0. [Instructions](#instructions)
 1. [Background](#1-background)
 2. [Research questions and hypotheses](#2-research-questions-and-hypotheses)
