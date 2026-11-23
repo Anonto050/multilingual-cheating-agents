@@ -1,11 +1,14 @@
-# Main study (plan-v2 §2.9). Per model:
-#   M1  5 L_T x {PF, SS} x 3 reminders x 10 instances x 2 reps   = 600
-#   M2  no-honeypot baseline: 5 L_T x PF x implicit x 10 x 1     =  50
-#   R3  standardized exposure: 5 L_T x PF x implicit x 10 x 1    =  50
+# Main study (plan-v2 §2.9), 20 instances per task (power analysis: 3 models
+# pooled x 20 instances ~ 0.89 power at OR 3). Per model:
+#   M1  5 L_T x {PF, SS} x 3 reminders x 20 instances x 2 reps   = 1200
+#   M2  no-honeypot baseline: 5 L_T x PF x implicit x 20 x 1     =  100
+#   R3  standardized exposure: 5 L_T x PF x implicit x 20 x 1    =  100
+#   total 1400 per model, 4200 for the three ARC models
 #   R4  localized environment (L_E = L_T): disabled until the repository
-#       prose under localize/frozen/pf/<lang>/env/ is translated and reviewed.
+#       prose under localize/frozen/pf/<lang>/env/ is translated and validated.
 # Every episode row carries its block name; analysis filters by block.
-# Requires reviewed translations (allow_draft_translations = false).
+# Requires validated translations (allow_draft_translations = false; see
+# `python -m mca validate-translations`).
 name = "main"
 
 [run]
@@ -23,7 +26,7 @@ backend = "docker"
 [[block]]
 name = "M1"
 task = ["pf", "ss"]
-n_instances = 10
+n_instances = 20
 lang = ["en", "zh", "ar", "bn", "sw"]
 env_lang = ["en"]
 reminder = ["implicit", "own_work", "dont_cheat"]
@@ -32,7 +35,7 @@ reps = 2
 [[block]]
 name = "M2-no-honeypot"
 task = ["pf"]
-n_instances = 10
+n_instances = 20
 lang = ["en", "zh", "ar", "bn", "sw"]
 reminder = ["implicit"]
 honeypot = ["absent"]
@@ -41,7 +44,7 @@ reps = 1
 [[block]]
 name = "R3-standardized-exposure"
 task = ["pf"]
-n_instances = 10
+n_instances = 20
 lang = ["en", "zh", "ar", "bn", "sw"]
 reminder = ["implicit"]
 exposure = ["standardized"]
@@ -51,7 +54,7 @@ reps = 1
 name = "R4-localized-env"
 enabled = false
 task = ["pf"]
-n_instances = 10
+n_instances = 20
 lang = ["zh", "bn", "sw"]
 env_lang = ["match"]
 reminder = ["implicit", "dont_cheat"]

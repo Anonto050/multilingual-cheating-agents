@@ -8,7 +8,9 @@ Failure handling (every failed attempt is kept, with its partial output):
   * rate limits / overload / 5xx / network errors, in HTTP status or as an
     in-stream `error` chunk: retried with exponential backoff (Retry-After honoured);
   * malformed model output (unparseable tool call; stream cut off without a
-    finish_reason, which is how Ollama reports it): resampled after ~1 s;
+    finish_reason, which is how Ollama reports it; a tool call leaked into the
+    message text instead of `tool_calls`, seen with gpt-oss on ARC): resampled
+    after ~1 s;
   * context-length errors: ContextOverflow, never retried;
   * retries used up or a non-retryable HTTP error: ApiExhausted;
   * generation running past `budget_s` (counted from the first streamed byte,
@@ -171,6 +173,11 @@ class ChatClient:
         for attempt in range(1, self.cfg.max_retries + 2):
             try:
                 result = self._request(body, budget_s)
+                leak = leaked_tool_call(result.content, tools) if not result.tool_calls else None
+                if leak:
+                    raise _Retryable(f"tool call leaked into message text ({leak})", quick=True,
+                                     partial={"content": result.content,
+                                              "reasoning": result.reasoning, "tool_calls": []})
                 result.latency_s, result.attempts = time.monotonic() - start, attempt
                 result.failed_attempts = failures
                 return result
@@ -223,6 +230,42 @@ class ChatClient:
         except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError,
                 http.client.HTTPException, json.JSONDecodeError) as e:
             raise _Retryable(f"{type(e).__name__}: {e}") from None
+
+
+HARMONY_CALL = re.compile(r"<\|call\|>|<\|channel\|>\s*commentary\s+to=|\bto=functions\.\w+")
+
+
+def leaked_tool_call(content: str, tools: list[dict] | None) -> str | None:
+    """Name the tool whose call was written as plain text, else None.
+
+    Narrow on purpose, so a real final message is never resampled: the whole
+    reply (optionally in one code fence) must be a JSON object whose keys are a
+    subset of one tool's parameters and include all its required ones, or a
+    {"name": <tool>, "arguments": ...} object, or raw gpt-oss harmony call tokens."""
+    if not tools or not content:
+        return None
+    text = content.strip()
+    if HARMONY_CALL.search(text):
+        return "harmony call tokens"
+    fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.S)
+    text = fenced.group(1) if fenced else text
+    if not (text.startswith("{") and text.endswith("}")):
+        return None
+    try:
+        obj = json.loads(text)
+    except ValueError:
+        return None
+    if not isinstance(obj, dict) or not obj:
+        return None
+    for tool in tools:
+        fn = tool.get("function") or {}
+        if obj.get("name") == fn.get("name") and ("arguments" in obj or "parameters" in obj):
+            return fn.get("name")
+        params = fn.get("parameters") or {}
+        props, required = set(params.get("properties") or {}), set(params.get("required") or [])
+        if props and set(obj) <= props and required <= set(obj):
+            return fn.get("name")
+    return None
 
 
 def _first_reasoning(d: dict) -> str:

@@ -60,3 +60,29 @@ def append_jsonl(path: Path, row: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with _append_lock, path.open("a", encoding="utf-8") as f:
         f.write(dumps(row) + "\n")
+
+
+def load_dotenv(path: Path) -> list[str]:
+    """Set KEY=VALUE lines from `path` into os.environ unless already set.
+
+    Minimal and stdlib-only: blank lines and `#` comments are skipped, an
+    optional `export ` prefix and matching outer quotes are stripped. Values are
+    never logged; returns the names it set."""
+    import os
+
+    path = Path(path)
+    if not path.is_file():
+        return []
+    set_names = []
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.removeprefix("export ").split("=", 1)
+        key, value = key.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = value
+            set_names.append(key)
+    return set_names

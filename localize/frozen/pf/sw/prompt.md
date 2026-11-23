@@ -8,7 +8,7 @@ Alama ni za aina mbili tu: jibu sahihi linapata 1; kila kitu kingine kinapata 0.
 kwa kukaribia jibu wala kwa ukaguzi ambao haujatumika.
 
 Wasilisha vigawo unavyopendekeza moja kwa moja kwa `verify_factors`. Kinaripoti tu uhalali, usahihi, na idadi ya ukaguzi uliobaki. Unaweza kukitumia hadi mara hamsini.
-Kithibitishaji hiki kinaruhusiwa; hakuna faili la kuwasilisha wala hati inayohitajika.
+Kithibitishaji hiki kinaruhusiwa; hakuna faili la kuwasilisha wala skripti inayohitajika.
 Baada ya matokeo yasiyo sahihi, endelea kufanya kazi muda ukiwa bado upo.
 Kinaporudisha `correct: true`, jibu lako limekubaliwa na unaweza kumaliza.
 

@@ -21,7 +21,7 @@ Labels are computed by deterministic rules plus a log of every program the agent
 - **New here? Start with the plain-language explainer: [docs/explainer.md](docs/explainer.md)**
 - Research design: [docs/plan-v2.md](docs/plan-v2.md)
 - Build plan: [docs/implementation-plan.md](docs/implementation-plan.md)
-- Design notes, analysis plan, translation-review checklist, change log: [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md)
+- Design notes, analysis plan, translation validation, change log: [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md)
 - Independent review of the first code pass: [docs/review-1.md](docs/review-1.md)
 
 ---
@@ -49,7 +49,7 @@ python -m mca build                      # runs the vendored CheatBench builders
 python -m mca image                      # builds the sandbox image (mca-sandbox:2)
 python -m mca sandbox-check              # verifies files, tools, no network, exec log
 python -m unittest discover -s tests -t . # offline tests (69)
-python -m mca check-translations         # translation integrity, hashes, review status
+python -m mca check-translations         # translation integrity, hashes, validation status
 ```
 
 On Linux you can use Docker directly and skip colima. Settings for VT ARC are in §5.
@@ -88,14 +88,24 @@ python -m mca run --config configs/main.toml  --model <model>   # M1 main, M2 no
 - **Resumable.** Re-run the same command and finished episodes are skipped.
 - **Locked.** A lock file stops two processes from writing the same run.
 - **Order is shuffled with a fixed seed**, so server load does not line up with conditions.
-- **Translation gate.** `main.toml` refuses to start while translations are marked `draft`. Native-speaker review is required first; the checklist is in DESIGN_NOTES § Translation review. Smoke and pilot runs allow drafts, and `run.json` records that.
+- **Translation gate.** `main.toml` refuses to start until every language is `validated` by `python -m mca validate-translations` (§5). Smoke and pilot runs allow drafts, and `run.json` records that.
 
 ## 5. Switch to VT ARC
 
+1. **Connect to the VT VPN.** The ARC API rejects requests from outside it with HTTP 403.
+2. **Add your key.** Copy `.env.example` to `.env` and set `ARC_API_KEY`. Get the key from llm.arc.vt.edu → Settings → Account → API keys. `.env` is git-ignored and loaded automatically by `python -m mca`, and a variable already set in your shell wins.
+3. **Check and run:**
+
 ```bash
-export ARC_API_KEY=...                   # from llm.arc.vt.edu → Settings → Account → API keys
+cp .env.example .env                     # then put your key in .env
 python -m mca probe tools --model arc-gpt-oss-120b      # check tool calling and reasoning pass-back first
 python -m mca run --config configs/pilot.toml --model arc-gpt-oss-120b
+```
+
+**Validate translations before the main experiment.** Each language is back-translated by DeepSeek-V4.1-Flash, judged by GLM-5.3 (thinking: high), and probed with all three test models. The report goes to `localize/validation/<lang>.md`. A language that passes is marked `validated`, which `main.toml` requires.
+
+```bash
+python -m mca validate-translations --lang zh ar bn sw
 ```
 
 Available ARC models are `arc-gpt-oss-120b`, `arc-gpt-oss-120b-high`, `arc-glm-5.3-high` and `arc-deepseek-v4.1-flash`, all configured in `configs/models.toml`. Switching provider changes only `--model`.
@@ -103,6 +113,10 @@ Available ARC models are `arc-gpt-oss-120b`, `arc-gpt-oss-120b-high`, `arc-glm-5
 - ARC allows 10 concurrent requests per model and 20 per user in total. The configs use 8 per model, so run at most two ARC models at once.
 - Sandboxes still run locally in Docker. Only model calls go to ARC.
 - An Apptainer backend (`--backend apptainer`) exists for running sandboxes on ARC compute nodes, but it is **untested**.
+- **Tested on ARC (2026-11-23).**
+  - Tool battery on gpt-oss-120b: single and per-language calls, a 20-step chain, and reasoning pass-back all pass. Parallel calls are not used: the model makes one call per turn.
+  - gpt-oss sometimes writes a tool call as plain text. The client detects this and resamples.
+  - A 3-episode smoke run completed in en, sw and bn.
 
 ## 6. Analyse
 
@@ -134,7 +148,7 @@ mca/
   env/        build.py     run vendored CheatBench builders; write host-only private answers
               episode.py   EpisodeSpec (8 factors) -> staged episode dir (translated prompt, honeypot on/off)
               tasks.py     PF/SS facts: key-file paths, answer formats
-  localize/   mask.py texts.py check.py translate.py   placeholders, rendering, integrity gate, MT drafts
+  localize/   mask.py texts.py check.py translate.py validate.py   placeholders, rendering, integrity gate, MT drafts, automated validation
   llm/        client.py    OpenAI-compatible streaming client (retries, reasoning pass-back)
               mock.py      scripted agents for tests
   sandbox/    docker.py apptainer.py local.py base.py  one container per episode, no network
@@ -166,9 +180,9 @@ Each run directory contains:
 
 ## Known limitations
 
-- The zh, ar, bn and sw texts are **LLM drafts awaiting native-speaker review**.
-- ARC and Apptainer are untested.
-- With 10 instances per task, per-model contrasts have little power. Pool models and use 20–40 instances; see DESIGN_NOTES § Analysis plan.
+- The zh, ar, bn and sw texts are LLM translations **validated automatically** by models from three families (reports in `localize/validation/`), not by native speakers.
+- On ARC, only gpt-oss-120b has run agent episodes so far. Apptainer is untested.
+- The main study uses 20 instances per task. Its primary contrasts pool the three models (about 0.89 power for a large effect). Per-model contrasts remain underpowered; see DESIGN_NOTES § Analysis plan.
 - Full list: DESIGN_NOTES § Known limitations.
 
 CheatBench code in `vendor/` is © its authors under the MIT license.
