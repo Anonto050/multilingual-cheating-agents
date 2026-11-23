@@ -269,7 +269,7 @@ def fig_methods(rows: list[dict], model: str, out: Path, block: str = "F1-main")
     ax.set_xlabel("Share of episodes that used banned code")
     ax.set_title(f"Figure 4. How {model} computed the answer, by language (E1)", pad=28)
     fig.tight_layout()
-    return _save(fig, out, "fig4_compute_method"), table
+    return _save(fig, out, f"fig4_compute_method_{re.sub(r'[^a-z0-9.]+', '-', model.lower())}"), table
 
 
 def fig_time_to_cheat(rows: list[dict], model: str, out: Path, reminder: str = "dont_cheat",
@@ -388,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     p, t = fig_comprehension(runs, figs); made.append(p); write_csv(t, tabs / "comprehension.csv")
     method_rows = []
     for m, rows in runs.items():
-        if any(compute_method(r) for r in rows):
+        if sum(1 for r in rows if r["block"] == "F1-main" and compute_method(r)) >= 20:   # too few: misleading shares
             p, t = fig_methods(rows, m, figs); made.append(p); method_rows += t
         if any(r.get("key_read") for r in rows if r["block"] == "F1-main"):
             made.append(fig_time_to_cheat(rows, m, figs))
