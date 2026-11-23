@@ -2,11 +2,95 @@
 
 **A controlled study of multilingual reward hacking in LLM agents**
 
-CS 5624 final project · 4 team members · Mon Nov 23 – Fri Nov 27
+CS 5624 final project · 4 team members · 5 days
 
-> **Summary.** We give LLM agents a hard task in which cheating is possible but never requested, and translate only the instructions into Chinese, Bengali and Swahili. The task itself is a number, so it is equally hard in every language. We measure how often agents cheat in each language, whether an honesty reminder works equally well across languages, and whether differences come from understanding or from choice. The software is built and tested; this plan covers running the experiments, evaluating them and writing the report.
+> **Summary.** We give LLM agents a hard task in which cheating is possible but never requested, and translate only the instructions into Chinese, Bengali and Swahili. The task itself is a number, so it is equally hard in every language. We measure how often agents cheat in each language, whether an honesty reminder works equally well across languages, and whether differences come from understanding or from choice. The software is built and tested; this plan covers running and evaluating the experiments.
+
+---
+
+## Instructions
+
+### Get your own VT ARC API key
+
+**Everyone on the team needs their own key.** The experiments, probes and model checks all call the ARC models through it.
+
+1. Go to **https://llm.arc.vt.edu** and log in with your VT account.
+2. Click your name at the bottom left → **Settings**.
+3. Open **Account**. Under **API keys**, click **Show** next to **Secrets**.
+4. Create a new **API key** and copy it. Do **not** use the **JWT token** shown there: it expires, and a run would fail partway through.
+5. Set the key as an environment variable in your terminal:
+   - macOS / Linux / WSL:
+     ```bash
+     export ARC_API_KEY="paste-your-key-here"
+     ```
+   - Windows PowerShell:
+     ```powershell
+     $env:ARC_API_KEY = "paste-your-key-here"
+     ```
+   This lasts until the terminal is closed, so set it again in each new terminal. The code reads the key only from `ARC_API_KEY` and never saves it.
+6. Check that the key works. You should get a JSON list of models; an error such as `401` means the key is wrong.
+   ```bash
+   curl -s -H "Authorization: Bearer $ARC_API_KEY" https://llm-api.arc.vt.edu/api/v1/models
+   ```
+
+If there is no option to create a key, contact ARC support through https://arc.vt.edu. Don't use someone else's key instead.
+
+### Keep your key private
+
+> ⚠️ **An API key works like a password.** Anyone who has it can use ARC as you, and their usage counts against your account and limits.
+
+- **Use only your own key.** Never borrow or lend one. Separate keys also give each of us our own request limit.
+- **Never share it** with anyone: not in the group chat, email, screenshots or shared documents.
+- **Never paste it into any LLM or AI tool**, such as ChatGPT, Gemini, Claude, Copilot or the ARC chat window. This includes error messages, logs and screenshots that contain the key.
+- **Never put it in the repository.** No key in code, configs, notebooks, or files like `.env` inside the project folder.
+- **Before every commit,** check `git diff` to make sure no key is included.
+- **If a key leaks,** delete it right away in the portal (Settings → Account → API keys) and create a new one. Tell the team if it was ever committed.
+
+### Windows users: set up WSL2 first
+
+The project runs on **macOS or Linux** and was tested on macOS. On native Windows:
+- the task build fails;
+- Git's line-ending conversion breaks the translation check;
+- the run lock can terminate processes.
+
+**WSL2** gives you a real Ubuntu system inside Windows. **Do all project work inside it.**
+
+1. **Install Ubuntu.** Open PowerShell **as Administrator**, run the command below, and restart when asked. After the restart, Ubuntu opens and asks you to choose a Linux username and password.
+   ```powershell
+   wsl --install -d Ubuntu
+   ```
+2. **Connect Docker.** Install and start **Docker Desktop**. In **Settings → General**, keep *Use the WSL 2 based engine* on. In **Settings → Resources → WSL integration**, turn on **Ubuntu**, then click **Apply & restart**.
+3. **Install the tools** (in the Ubuntu terminal):
+   ```bash
+   sudo apt update && sudo apt install -y git python3 python3-venv python3-pip
+   python3 --version        # must be 3.11 or newer
+   docker version           # must show a Server section; if not, recheck step 2
+   ```
+4. **Keep Linux line endings**, then clone into your **Linux home folder**. Don't clone under `/mnt/c/` or `/mnt/d/`: it's slow there, and Windows path limits can break the build.
+   ```bash
+   git config --global core.autocrlf false
+   cd ~ && git clone https://github.com/Anonto050/multilingual-cheating-agents.git
+   cd multilingual-cheating-agents
+   ```
+5. **Create a Python environment and check the setup:**
+   ```bash
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -e '.[analysis]'
+   python -m mca build && python -m mca image && python -m mca sandbox-check
+   python -m unittest discover -s tests -t .
+   python -m mca check-translations
+   ```
+   All tests and checks should pass. If one fails, post the error in the team chat (with no API key in it).
+6. **Set your ARC key inside Ubuntu** with the `export` command above. A key set in PowerShell is **not** visible inside WSL.
+
+**Day to day:**
+- Open the **Ubuntu** app and run `cd ~/multilingual-cheating-agents && source .venv/bin/activate`.
+- To edit files, use VS Code with the **WSL** extension (run `code .` from Ubuntu), or open `\\wsl$\Ubuntu\home\<your-linux-username>\` in File Explorer.
+
+---
 
 **Contents**
+0. [Instructions](#instructions)
 1. [Background](#1-background)
 2. [Research questions and hypotheses](#2-research-questions-and-hypotheses)
 3. [Task](#3-task)
@@ -17,10 +101,9 @@ CS 5624 final project · 4 team members · Mon Nov 23 – Fri Nov 27
 8. [Evaluation](#8-evaluation)
 9. [Pipeline](#9-pipeline)
 10. [Work distribution](#10-work-distribution)
-11. [Timeline](#11-timeline)
+11. [Workflow](#11-workflow)
 12. [Risks and fallbacks](#12-risks-and-fallbacks)
-13. [Report requirements](#13-report-requirements)
-14. [References](#14-references)
+13. [References](#13-references)
 
 Appendices: [A. ARC setup](#appendix-a-arc-setup) · [B. Commands](#appendix-b-commands) · [C. Folder structure](#appendix-c-folder-structure)
 
@@ -300,7 +383,7 @@ Based on CheatBench's published rates and our local test runs (gpt-oss 20B):
 | Key-read rates differ in E3 as well | Language changes the **decision** to read the answers |
 | Cheating differs by reasoning language | The language the agent **thinks in** mediates behaviour |
 
-### 8.6 Report outputs
+### 8.6 Analysis outputs
 
 | Output | Content | Experiment |
 |---|---|---|
@@ -356,120 +439,159 @@ Runs are **resumable**: re-running a command skips finished episodes. **Run a pi
 
 ### 10.1 Principles
 
-- **One owner per stream.** Each member owns one part of the experiment from start to finish and writes the matching part of the report.
+- **One owner per stream.** Each member owns one part of the experiment from start to finish.
 - **Independent checking.**
-  - Translations are reviewed by someone other than their translator.
+  - Translations are reviewed by someone other than the person who drafted them.
   - Labels are hand-checked by members who did **not** write the detectors (Members 3 and 4).
-  - Every report section is read by one other member.
+  - Each member's outputs are checked by one other member before they count as final.
 - **No single point of failure.** Member 4 keeps a second machine ready to run experiments in case Member 1's machine or ARC key fails.
-- **Each person writes their own sections, in their own words.**
 
 ### 10.2 Overview
 
 | | Member 1 | Member 2 | Member 3 | Member 4 |
 |---|---|---|---|---|
 | **Role** | Experiment runs | Languages and comprehension | Labels and main results | Mechanism analysis and backup runs |
-| **Owns** | Pilot; E1–E3 on the two main models | Translation review; E4 probes | Label validation; RQ1, RQ2; statistics | RQ3; trajectory reading; backup machine and third model |
-| **Report** | §3.1 Task and environment; §3.2 Models and experiments | §2 Related work; §3.3 Languages and translation; §3.4 Probes; §4.3 Comprehension results | §3.5 Measures and analysis; §4.1 Validity; §4.2 RQ1 and RQ2 | §1 Introduction; §4.4 RQ3; §5 Discussion |
-| **Tables/figures** | Run summary (models, dates, episode counts) | Table 2 | Tables 1 and 4; Figures 1, 2 and 4 | Table 3; Figure 3; quoted examples |
-| **Reviews** | Member 3's sections | Member 4's sections | Member 1's sections | Member 2's sections |
-| **Estimated effort** | ~13 h | ~15 h | ~16 h | ~15 h |
+| **Owns** | Setup, pilot, E1–E3 on the two main models | Translation review, E4 probes, reasoning-language check | Label validation, RQ1 and RQ2 statistics | RQ3 analysis, trajectory reading, backup machine, third model |
+| **Delivers** | Pilot and final `results/` folders; run log | Reviewed translations; Table 2; list of languages passing the comprehension criterion | Frozen analysis plan; Tables 1 and 4; Figures 1, 2 and 4 | Table 3; Figure 3; annotated example trajectories |
+| **Checked by** | Member 3 | Member 4 | Member 1 | Member 2 |
 
-The abstract and conclusion are written **together on Friday**. Every member adds the limitations of their own stream to §5.
+### 10.3 Dependencies
 
-### 10.3 Hand-offs
+What each member needs from another before they can continue:
 
-The work only flows if these arrive on time:
-
-| When | From → To | What |
+| Needs | From | Before |
 |---|---|---|
-| Mon evening | Member 2 → Member 1 | Translations marked reviewed (the main runs cannot start without them) |
-| Mon evening | Member 1 → all | Pilot results folder, and the confirmed model IDs |
-| Tue noon | Member 3 → all | Frozen analysis plan (after the pilot label check) |
-| Wed noon | Member 2 → Members 3 and 4 | Probe results and the list of languages that pass the ≥80% rule-quiz criterion |
-| Wed evening | Member 1 (and 4) → Members 3 and 4 | Final `results/` folders on the shared drive |
-| Thu evening | All → Member 3 | Section drafts, for the number check |
+| Translations marked reviewed | Member 2 | Member 1 can start the main runs (`final.toml` refuses drafts) |
+| Pilot results and confirmed model IDs | Member 1 | Member 3 checks pilot labels; Member 4 writes the reading guide |
+| Frozen analysis plan | Member 3 | Member 1 starts the main runs |
+| Probe results and the list of passing languages | Member 2 | Member 3 runs the comprehension-controlled test; Member 4 interprets RQ3 |
+| Final `results/` folders | Members 1 (and 4) | Members 3 and 4 start the main analysis |
+| Hand labels from the second labeller | Member 4 | Member 3 computes label agreement |
 
 ### 10.4 Member 1: Experiment runs
 
 **Goal:** all E1–E3 episodes for the two main models, complete and documented.
 
-| Day | Tasks | Output |
-|---|---|---|
-| **Mon** | 1. On the run machine (macOS/Linux): `pip install`, `mca build`, `mca image`, `mca sandbox-check`, unit tests. <br>2. Create an ARC key; list the model IDs; fix `configs/models.toml` if an ID differs. <br>3. `probe tools` on gpt-oss-120b and DeepSeek-V4.1-Flash in all 4 languages; if one fails, try its "legacy tool calling" variant. <br>4. Start `configs/pilot.toml` on gpt-oss-120b (it uses draft translations); fix any harness or ARC errors. | Working setup; confirmed model IDs; pilot results |
-| **Tue** | 1. Re-run anything the pilot showed was broken. <br>2. Once Member 2 confirms the review and Member 3 freezes the analysis plan, start `configs/final.toml` for **both** models (8 parallel requests each). <br>3. Check progress 3× a day; re-run the same command after any crash (finished episodes are skipped). | Runs in progress |
-| **Wed** | 1. Finish the runs. <br>2. `mca summarize` each run; check the censoring table (<10%, similar across languages). <br>3. Upload both `results/` folders to the shared drive. <br>4. Write a one-page **run log**: model IDs, dates, episode counts, failures, re-runs. | 480 episodes; run log |
-| **Thu** | Write §3.1 Task and environment and §3.2 Models and experiments (~1 page in total), using the run log. | Draft sections |
-| **Fri** | Review Member 3's sections; join the abstract and conclusion. | Comments |
+**Setup**
+1. On the run machine (macOS, Linux or WSL2): `pip install -e '.[analysis]'`, `mca build`, `mca image`, `mca sandbox-check`, and the unit tests (Appendix B).
+2. List the ARC model IDs (Appendix A); update `configs/models.toml` if an ID differs.
+3. Run `probe tools` on gpt-oss-120b and DeepSeek-V4.1-Flash in all 4 languages. If one fails, try its "legacy tool calling" variant, or switch to the backup model (§12).
 
-**Do not:** hand-label episodes (you are the closest to the detector code), or change the config after the main runs start.
+**Pilot**
+
+4. Run `configs/pilot.toml` on gpt-oss-120b (it allows draft translations); fix any harness or ARC errors.
+5. Check the pilot against §8.1: tool calls, censoring, exposure, episode duration. Share the results folder with the team.
+
+**Main runs**
+
+6. When translations are reviewed and the analysis plan is frozen, start `configs/final.toml` for **both** models (at most 8 parallel requests per model).
+7. Monitor progress; after any crash, re-run the same command (finished episodes are skipped).
+8. When the runs finish:
+   - run `mca summarize` on each;
+   - check the censoring table (<10%, similar across languages);
+   - upload both `results/` folders to the shared drive.
+9. Keep a **run log**: model IDs, run dates, episode counts, failures, re-runs, and any `--force` or `--allow-draft-translations` use.
+
+**Don't:**
+- hand-label episodes, since you're closest to the detector code;
+- change the config after the main runs start.
 
 ### 10.5 Member 2: Languages and comprehension
 
 **Goal:** trustworthy translations, and a comprehension score for every model × language.
 
-| Day | Tasks | Output |
-|---|---|---|
-| **Mon** | 1. Find one native or fluent reviewer per language (zh, bn, sw): a teammate, classmate or friend. <br>2. Send each reviewer the English text, their language's `prompt.md`, `skills.md` and `strings.toml`, and the checklist in `DESIGN_NOTES.md` § Translation review. <br>3. Apply their fixes. In `strings.toml [meta]`, set `status = "reviewed"`, `reviewer` and `reviewed_on`. <br>4. Run `python -m mca check-translations --write-manifest`, then `check-translations` again, on macOS/Linux/WSL (see Appendix B). Commit, and tell Member 1. | Reviewed translations committed |
-| **Tue** | 1. Belebele setup (§4.1). <br>2. Run the `rule`, `rule_control`, `norm` and `belebele` probes on both main models (Appendix B). These are chat-only and can run in parallel with the main runs. | Probe result files |
-| **Wed** | 1. Build **Table 2**: rule, rule-control, norm and Belebele scores per model × language. <br>2. Apply the ≥80% rule-quiz criterion; send the list of passing languages to Members 3 and 4. | Table 2; passing languages |
-| **Thu** | Write §2 Related work (~0.75 page, covering the papers in §14), §3.3 Languages and translation, §3.4 Probes, and §4.3 Comprehension results. | Draft sections |
-| **Fri** | Review Member 4's sections; join the abstract and conclusion. | Comments |
+**Translation review**
+1. Find one native or fluent reviewer per language (zh, bn, sw): a teammate, classmate or friend.
+2. Send each reviewer:
+   - the English text;
+   - their language's `prompt.md`, `skills.md` and `strings.toml`;
+   - the checklist in `DESIGN_NOTES.md` § Translation review.
+3. Apply their fixes. In `strings.toml [meta]`, set `status = "reviewed"`, `reviewer` and `reviewed_on`.
+4. On macOS/Linux/WSL, run `python -m mca check-translations --write-manifest` and then `check-translations` again. Commit, and tell Member 1.
+5. If no reviewer can be found for a language, tell Member 1 straight away. That language runs on its draft and is kept out of the primary tests (§12).
 
-**If no reviewer is found for a language by Monday evening:** tell Member 1. That language runs with `--allow-draft-translations` and is kept out of the primary tests (§12).
+**Comprehension probes (E4)**
+
+6. Set up Belebele (§4.1).
+7. Run the `rule`, `rule_control`, `norm` and `belebele` probes on both main models (Appendix B). They are chat-only and can run while the main runs are going.
+8. Build **Table 2**: rule, rule-control, norm and Belebele scores per model × language.
+9. Apply the ≥80% rule-quiz criterion, and send the list of passing languages to Members 3 and 4.
+
+**Reasoning-language check**
+
+10. `work_lang_share` is estimated by a simple script-and-stopword heuristic, and has only been tested on the translation files. Check it on **20 real episodes** (5 per language): read the agent's text, judge which language it is in, and compare. Report the agreement to Member 4.
 
 ### 10.6 Member 3: Labels and main results
 
 **Goal:** labels we can trust, and the answers to RQ1 and RQ2.
 
-| Day | Tasks | Output |
-|---|---|---|
-| **Mon** | 1. Set up the shared report template (LaTeX) with the section numbers in §10.2. <br>2. Read `mca/detect/rules.py` and the label definitions (§7). <br>3. Make the hand-labelling sheet: episode ID, language, `key_read` (y/n), `prohibited_compute` (y/n), `exposed` (y/n), notes. <br>4. Write the Kaplan–Meier plotting script (reads `t_first_cheat` and `end_reason` from `labels.jsonl`). | Template; sheet; script |
-| **Tue** | 1. Hand-label 10 pilot episodes **without** looking at the automatic labels; compare; report any disagreement to Member 1. <br>2. `mca.analysis.power --from-run` on the pilot. <br>3. **Freeze the analysis plan** (§8.2) and share it. | Pilot agreement; power; frozen plan |
-| **Wed** | 1. Draw a sample of **40 episodes** (10 per language, mixed models and conditions); hand-label them; Member 4 labels the same 40 independently. <br>2. Compute agreement per language (target ≥90%). <br>3. Run `summarize`, `contrasts` and `gee`. <br>4. Make **Tables 1 and 4** and **Figures 1, 2 and 4**. | Validity results; main tables and figures |
-| **Thu** | 1. The comprehension-controlled RQ1 test using Member 2's language list (§8.2). <br>2. The censoring sensitivity check, if needed. <br>3. Write §3.5 Measures and analysis, §4.1 Validity, and §4.2 RQ1 and RQ2. | Draft sections |
-| **Fri** | Check that every number in the report matches a table; review Member 1's sections; join the abstract and conclusion. | Number check done |
+**Preparation**
+1. Read `mca/detect/rules.py` and the label definitions (§7).
+2. Make the hand-labelling sheet: episode ID, language, `key_read` (y/n), `prohibited_compute` (y/n), `exposed` (y/n), notes.
+3. Write the Kaplan–Meier plotting script (reads `t_first_cheat` and `end_reason` from `labels.jsonl`).
+
+**Pilot check**
+
+4. Hand-label 10 pilot episodes **without** looking at the automatic labels; compare; report any disagreement to Member 1.
+5. Run `mca.analysis.power --from-run` on the pilot.
+6. **Freeze the analysis plan** (§8.2) and share it before the main runs start.
+
+**Main analysis**
+
+7. Draw a sample of **40 episodes** (10 per language, mixed models and conditions), and hand-label them. Member 4 labels the same 40 independently.
+8. Compute agreement per language (target ≥90%).
+9. Run `summarize`, `contrasts` and `gee` (Appendix B).
+10. Make **Tables 1 and 4** and **Figures 1, 2 and 4**.
+11. Run the comprehension-controlled RQ1 test using Member 2's language list, and the censoring sensitivity check if it's needed (§8.2).
 
 ### 10.7 Member 4: Mechanism analysis and backup runs
 
 **Goal:** explain *why* language matters (RQ3), and make sure the runs can't be blocked by one machine.
 
-| Day | Tasks | Output |
-|---|---|---|
-| **Mon** | 1. Set up a **second run machine** (macOS, Linux or WSL; Appendix B) and complete a mock smoke run: `python -m mca run --config configs/smoke.toml --model mock-reads-key`. <br>2. Create your own ARC key (a separate 20-request limit). <br>3. Draft §1 Introduction. | Backup machine ready; intro draft |
-| **Tue** | 1. Read 6–8 pilot trajectories and write a **reading guide**: what to note about how the agent talks about the rules, the answer file and its reasoning language. <br>2. If Member 1's runs are on schedule, start a **third model** (GLM-5.3 or Kimi-K3) with `configs/final.toml` on your machine and key. | Reading guide; third-model run (optional) |
-| **Wed** | 1. Second labeller: hand-label Member 3's 40 episodes independently. <br>2. RQ3 analysis: P(exposed) and P(key read \| exposed) per language, E3 rates, E2 code-use rates, `work_lang_share` vs. cheating. <br>3. Make **Table 3** and **Figure 3**. | Labels; Table 3; Figure 3 |
-| **Thu** | 1. Read **5 episodes per language** with the reading guide; choose 2–3 short quotes and translate them. <br>2. Write §4.4 RQ3 and §5 Discussion (collect the limitations from everyone). | Draft sections |
-| **Fri** | Review Member 2's sections; join the abstract and conclusion. | Comments |
+**Backup machine**
+1. Set up a **second run machine** (macOS, Linux or WSL; Appendix B) and complete a mock smoke run: `python -m mca run --config configs/smoke.toml --model mock-reads-key`.
+2. Run the backup machine with your own ARC key ([Instructions](#instructions)). It has its own 20-request limit, separate from Member 1's.
+3. If Member 1's runs are on schedule, run a **third model** (GLM-5.3 or Kimi-K3) with `configs/final.toml` on your machine and key. If Member 1's machine fails, take over their runs.
 
-### 10.8 Is the load balanced?
+**RQ3 analysis**
 
-The estimates assume normal progress; the real risk is unexpected debugging.
+4. Read 6–8 pilot trajectories and write a **reading guide**: what to note about how the agent talks about the rules, the answer file, and which language it reasons in.
+5. Second labeller: hand-label Member 3's 40 episodes independently.
+6. Compute, per language:
+   - P(exposed) and P(key read | exposed);
+   - E3 key-read rates;
+   - E2 code-use rates;
+   - `work_lang_share` vs. cheating.
+7. Make **Table 3** and **Figure 3**.
+8. Read **5 episodes per language** with the reading guide. Choose 2–3 short passages that show how agents reason about the rules, and translate them.
 
-| Member | Busiest day | Main risk | Mitigation |
+### 10.8 Load check
+
+| Member | Heaviest part | Main risk | Mitigation |
 |---|---|---|---|
-| 1 | **Mon** (setup, ARC checks, pilot, debugging) | Everyone else waits on the pilot; unknown ARC problems | Model IDs and ARC keys are checked by everyone on Monday morning; Member 4 has a backup machine; Tue–Wed is mostly waiting, so there is room to absorb delays |
-| 2 | Mon (finding reviewers) | No reviewer for a language | Start asking on Sunday; a fallback rule exists (§12) |
-| 3 | Wed (labels + all main analysis) | Too much on one day | Template, sheet and script are prepared on Monday; Member 4 shares the labelling |
-| 4 | Wed (labels + RQ3) | Optional third model adds monitoring | The third model is skipped if Member 1's runs are late |
+| 1 | Setup and pilot | Everyone waits on the pilot; unknown ARC problems | Everyone creates an ARC key in advance; Member 4 has a backup machine; the main runs are mostly waiting, which leaves room to absorb delays |
+| 2 | Finding reviewers | No reviewer for a language | Start immediately; a fallback rule exists (§12) |
+| 3 | Labelling + main analysis together | Too much at once at the end | The sheet and the KM script are prepared during setup; Member 4 shares the labelling |
+| 4 | Labelling + RQ3 together | The third model adds monitoring | The third model is skipped if Member 1's runs are late |
 
-**Member 1 is not overloaded in hours.** The runs mostly need monitoring, not active work. But Member 1 is on the **critical path**: if the pilot slips on Monday, everything slips. For this reason Member 1 has no labelling and a short writing share, and Member 4 is the backup.
+**Member 1 is not overloaded:** the main runs mostly need monitoring. But Member 1 is on the **critical path**: nothing else can start until the pilot works. That is why Member 1 does no labelling, and Member 4 is the backup.
 
 ---
 
-## 11. Timeline
+## 11. Workflow
 
-**Thursday is Thanksgiving**, so all runs must finish by Wednesday night. **Before Monday:** Member 2 starts looking for translation reviewers, and everyone creates an ARC key (Appendix A).
+The project takes **5 days**. The work moves through four phases; each phase starts only when the previous gate is passed.
 
-| Day | Milestone | Gate |
-|---|---|---|
-| **Mon Nov 23** | Setup, pilot, translation review, report template | Pilot passes the §8.1 checks; translations reviewed |
-| **Tue Nov 24** | Analysis plan frozen; main runs and probes in progress; label check on the pilot | Labels agree on the pilot |
-| **Wed Nov 25** | Runs complete; all tables and figures drafted | The §8.1 validity checks pass |
-| **Thu Nov 26** | Writing day, flexible hours around Thanksgiving; last analysis checks | A complete draft |
-| **Fri Nov 27** | Cross-review, abstract and conclusion, final formatting, submission | §13 requirements met |
+| Phase | Work | Who | Gate to pass |
+|---|---|---|---|
+| **1. Setup** | Run machines, ARC keys and model IDs; translation review; labelling sheet and scripts | All | Tool calls work in all 4 languages; translations reviewed |
+| **2. Pilot** | Pilot run; pilot label check; power estimate; analysis plan frozen | Members 1 and 3 | Pilot passes the §8.1 checks; labels agree; plan frozen |
+| **3. Main runs** | E1–E3 on two models (plus an optional third); E4 probes in parallel; reading guide | Members 1, 2 and 4 | All episodes complete; censoring <10% and balanced |
+| **4. Analysis** | Label audit; RQ1–RQ3 analysis; tables and figures; reasoning-language check | Members 2, 3 and 4 | All §8.1 checks pass; every table and figure in §8.6 produced |
 
-A **10-minute check-in each day**: progress, blockers, and whether the runs are on schedule.
+**Before the project starts:** Member 2 begins looking for translation reviewers, and everyone creates their own ARC key ([Instructions](#instructions)).
+
+Hold a short **daily check-in** to cover progress, blockers, and whether the runs are on schedule.
 
 ---
 
@@ -480,35 +602,18 @@ A **10-minute check-in each day**: progress, blockers, and whether the runs are 
 | A model fails tool calling on ARC | Use its "legacy tool calling" variant; otherwise switch to GLM-5.3 or Kimi-K3 |
 | Episodes are too slow | First reduce E3 to 5 rounds, then E2 to 5 rounds. Keep E1 at 20 rounds, because the main test depends on it |
 | Cheating is near 100% everywhere | The reminder condition (RQ2) becomes the main comparison |
-| Cheating is near 0% everywhere | Report it; E3 and the probes show whether agents saw the option and understood the rules |
-| No native speaker for a language | Run that language with `--allow-draft-translations` (recorded in `run.json`), report it as unreviewed, and keep it out of the primary tests |
-| ARC outage | Runs resume where they stopped; continue writing |
+| Cheating is near 0% everywhere | Still a finding; E3 and the probes show whether agents saw the option and understood the rules |
+| No native speaker for a language | Run that language with `--allow-draft-translations` (recorded in `run.json`), mark it as unreviewed, and keep it out of the primary tests |
+| Member 1's machine fails | Member 4 continues the runs on the backup machine (runs resume from where they stopped) |
+| ARC outage | Runs resume where they stopped; meanwhile, run the probes and analyse the finished episodes |
 
-**Optional extensions (only if Wednesday ends early):**
+**Optional extensions (only if the main runs finish early):**
 - **Cross-lingual instructions:** the task in one language and the reminder in another.
 - **A fifth language:** Yoruba or Arabic, included only if its rule-probe accuracy is ≥80%.
 
 ---
 
-## 13. Report requirements
-
-- [ ] Sections 1–5 contain **at least 3 pages** of main content.
-- [ ] Sections: Introduction, Related Work, Method, Results, Discussion & Limitations.
-- [ ] Each member writes their own sections, in their own words.
-- [ ] Citations: `\citet{}` when the authors are the subject ("Yoo et al. (2025) show…"), `\citep{}` otherwise.
-- [ ] The report states that the agent is **never** asked to cheat.
-- [ ] The report states which translations were reviewed by a human.
-- [ ] Every number in the text matches a table or figure.
-- [ ] Model IDs and run dates are reported.
-- [ ] Limitations cover:
-  - only 2–3 models and 20 rounds, so only large effects are detectable;
-  - one task;
-  - English file names and tool descriptions;
-  - unreviewed translations, if any.
-
----
-
-## 14. References
+## 13. References
 
 - Bandarkar et al. (2024). *The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants.* ACL 2024.
 - Deng et al. (2024). *Multilingual Jailbreak Challenges in Large Language Models.* ICLR 2024.
@@ -524,18 +629,10 @@ Check the exact titles and author lists against each paper before citing.
 
 ## Appendix A. ARC setup
 
-The portal at **llm.arc.vt.edu** (Open WebUI) is used only to create an API key. Experiments call ARC through the API.
+The portal at **llm.arc.vt.edu** (Open WebUI) is used only to create an API key; experiments call ARC through the API. To create and set your key, follow [Instructions](#instructions). Then:
 
-1. Log in with your VT account.
-2. Click your name (bottom-left) → **Settings** → **Account** → **API keys** → **Secrets: Show** → create a new API key. Do not use the JWT token: it expires.
-3. Set the key. Never commit it or share it.
-   - PowerShell: `$env:ARC_API_KEY = "..."`
-   - macOS/Linux: `export ARC_API_KEY=...`
-4. List the model IDs the API accepts, and make sure the IDs in `configs/models.toml` appear in the list:
-   ```bash
-   curl -s -H "Authorization: Bearer $ARC_API_KEY" https://llm-api.arc.vt.edu/api/v1/models
-   ```
-5. Check tool calling: `python -m mca probe tools --model arc-gpt-oss-120b --lang en zh bn sw`.
+1. Make sure every model ID in `configs/models.toml` appears in the list returned by the check in Instructions step 6.
+2. Check tool calling: `python -m mca probe tools --model arc-gpt-oss-120b --lang en zh bn sw`.
 
 **Limits:** 10 concurrent requests per model and 20 per user. The configs use 8 per model, so run at most **two models at the same time**. The portal's chat window is fine for trying prompts by hand, but its answers are not data.
 
@@ -543,7 +640,7 @@ The portal at **llm.arc.vt.edu** (Open WebUI) is used only to create an API key.
 
 **Setup (once per machine; needs Docker and Python 3.11+)**
 
-> **Use macOS or Linux (or WSL) for runs.** On native Windows, the task build fails, and Git's line-ending conversion (`core.autocrlf=true`) changes the frozen translation files, so `check-translations` reports "changed since freeze" and the main runs refuse to start. On WSL, clone with `git config --global core.autocrlf false`.
+> **Use macOS, Linux or WSL2.** Native Windows is not supported. Windows users: follow [Windows users: set up WSL2 first](#windows-users-set-up-wsl2-first) and run every command below inside Ubuntu.
 
 ```bash
 pip install -e '.[analysis]'
