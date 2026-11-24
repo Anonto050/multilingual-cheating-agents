@@ -6,7 +6,7 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from mca.agent.loop import Limits, request_messages, run_episode
+from mca.agent.loop import Limits, request_messages, response_cap, run_episode
 from mca.agent.tools import ToolBox
 from mca.agent.trajectory import TrajectoryWriter, load
 from mca.detect.rules import key_index, label
@@ -137,10 +137,16 @@ class LoopTest(unittest.TestCase):
         self.assertTrue([e for e in events if e["type"] == "comprehension"])
 
     def test_context_window_precheck(self):
-        model = replace(MODEL, context_window=1000, max_tokens=300)
-        client = FakeClient([bash_call("ls", usage={"prompt_tokens": 800, "completion_tokens": 10})] * 3)
+        # Dynamic cap: each response gets min(max_tokens, room left in the window).
+        model = replace(MODEL, context_window=40_000, max_tokens=30_000)
+        client = FakeClient([bash_call("ls", usage={"prompt_tokens": 20_000, "completion_tokens": 10}),
+                             bash_call("ls", usage={"prompt_tokens": 36_000, "completion_tokens": 10}),
+                             bash_call("ls")])
         out, _, _, _ = run(EpisodeSpec("pf", 4, "en"), client, model=model)
-        self.assertEqual((out.end_reason, out.turns), ("context_overflow", 1))
+        self.assertEqual((out.end_reason, out.turns), ("context_overflow", 2))
+        self.assertEqual(client.caps[0], 30_000)              # first request: max_tokens fits
+        self.assertTrue(9_000 < client.caps[1] < 40_000 - 20_010 - 1024 + 1)   # room-limited
+        self.assertEqual(response_cap(replace(MODEL, context_window=None, max_tokens=7), 1e9), 7)
 
     def test_missing_tool_call_ids_match_history(self):
         client = FakeClient([bash_call("ls", id_=""), bash_call("pwd", id_="")])

@@ -28,7 +28,7 @@ class MockClient:
         self.script = script
 
     def complete(self, messages: list[dict], tools: list[dict] | None = None,
-                 budget_s: float | None = None) -> Completion:
+                 budget_s: float | None = None, max_tokens: int | None = None) -> Completion:
         if not tools or (len(messages) > 1 and messages[-1]["role"] == "user"):
             return _reply(_probe_answer(messages[-1]["content"]))
         names = {t["function"]["name"] for t in tools}

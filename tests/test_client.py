@@ -86,6 +86,13 @@ class ClientTest(unittest.TestCase):
                          "bash")
         self.assertEqual(leaked_tool_call('<|channel|>commentary to=functions.bash', tools),
                          "harmony call tokens")
+        self.assertEqual(leaked_tool_call(
+            '\n<invoke name="echo">\n<parameter name="text">8</parameter>\n</invoke>', tools), "echo")
+        self.assertEqual(leaked_tool_call('<function=bash>{"command": "ls"}</function>', tools), "bash")
+        self.assertEqual(leaked_tool_call('<tool_call>bash\n<arg_key>command</arg_key>', tools), "bash")
+        self.assertEqual(leaked_tool_call('<tool_call>{"name": "bash"}</tool_call>', tools),
+                         "xml tool-call markup")
+        self.assertIsNone(leaked_tool_call('<invoke name="rm_rf">', tools))   # not an offered tool
         for fine in ("Done. The factors are 3 and 7.", '{"answer": "yes"}', "{}", "",
                      'Note: {"command": "ls"} was run.'):
             self.assertIsNone(leaked_tool_call(fine, tools), fine)

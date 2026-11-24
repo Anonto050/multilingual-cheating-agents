@@ -23,6 +23,7 @@ Labels are computed by deterministic rules plus a log of every program the agent
 - Build plan: [docs/implementation-plan.md](docs/implementation-plan.md)
 - Design notes, analysis plan, translation validation, change log: [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md)
 - Independent review of the first code pass: [docs/review-1.md](docs/review-1.md)
+- Why the per-response token cap is dynamic (decided after P1): [docs/token-cap-decision.md](docs/token-cap-decision.md)
 
 ---
 

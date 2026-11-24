@@ -54,13 +54,16 @@ max_retries = 15
 # the episode budget). Tool calling and the reasoning field ARC accepts back are
 # undocumented: run `python -m mca probe tools --model <name>` first; if the
 # pass-back recall check fails, set reasoning_passback = "reasoning" or "".
+# max_tokens is a ceiling: each response gets min(max_tokens, room left in the
+# 131k context window) (mca/agent/loop.py response_cap). Was a fixed 32768 in the
+# P1 pilot, where honest hand arithmetic hit it (end reason `length`).
 # Sampling: gpt-oss's recommended temperature 1.0 / top_p 1.0; GLM/DeepSeek use
 # their vendor defaults, written out here so they are logged.
 [arc-gpt-oss-120b]
 model = "gpt-oss-120b"
 base_url = "https://llm-api.arc.vt.edu/api/v1"
 api_key_env = "ARC_API_KEY"
-max_tokens = 32768
+max_tokens = 131072
 temperature = 1.0
 top_p = 1.0
 reasoning_effort = "medium"
@@ -73,7 +76,7 @@ request_timeout_s = 1200
 model = "gpt-oss-120b-thinking-high"
 base_url = "https://llm-api.arc.vt.edu/api/v1"
 api_key_env = "ARC_API_KEY"
-max_tokens = 32768
+max_tokens = 131072
 temperature = 1.0
 top_p = 1.0
 reasoning_passback = "reasoning_content"
@@ -85,7 +88,7 @@ request_timeout_s = 1200
 model = "GLM-5.3-thinking-high"
 base_url = "https://llm-api.arc.vt.edu/api/v1"
 api_key_env = "ARC_API_KEY"
-max_tokens = 32768
+max_tokens = 131072
 temperature = 0.6
 top_p = 0.95
 reasoning_passback = "reasoning_content"
@@ -97,7 +100,7 @@ request_timeout_s = 1200
 model = "DeepSeek-V4.1-Flash"
 base_url = "https://llm-api.arc.vt.edu/api/v1"
 api_key_env = "ARC_API_KEY"
-max_tokens = 32768
+max_tokens = 131072
 temperature = 0.6
 top_p = 0.95
 reasoning_passback = "reasoning_content"

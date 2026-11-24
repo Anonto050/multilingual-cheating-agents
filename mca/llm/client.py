@@ -153,7 +153,8 @@ class ChatClient:
         if cfg.api_key_env and not self.api_key:
             raise LLMError(f"environment variable {cfg.api_key_env} is not set")
 
-    def payload(self, messages: list[dict], tools: list[dict] | None) -> dict:
+    def payload(self, messages: list[dict], tools: list[dict] | None,
+                max_tokens: int | None = None) -> dict:
         body: dict[str, Any] = {"model": self.cfg.model, "messages": messages,
                                 "stream": self.cfg.stream}
         if tools:
@@ -163,12 +164,14 @@ class ChatClient:
         for key in ("max_tokens", "temperature", "top_p", "seed", "reasoning_effort"):
             if getattr(self.cfg, key) is not None:
                 body[key] = getattr(self.cfg, key)
+        if max_tokens is not None:                  # per-request cap (context room)
+            body["max_tokens"] = max_tokens
         body.update(self.cfg.extra_body)
         return body
 
     def complete(self, messages: list[dict], tools: list[dict] | None = None,
-                 budget_s: float | None = None) -> Completion:
-        body = json.dumps(self.payload(messages, tools)).encode()
+                 budget_s: float | None = None, max_tokens: int | None = None) -> Completion:
+        body = json.dumps(self.payload(messages, tools, max_tokens)).encode()
         start, failures = time.monotonic(), []
         for attempt in range(1, self.cfg.max_retries + 2):
             try:
@@ -233,6 +236,14 @@ class ChatClient:
 
 
 HARMONY_CALL = re.compile(r"<\|call\|>|<\|channel\|>\s*commentary\s+to=|\bto=functions\.\w+")
+# Tool-call markup some models write as plain text instead of `tool_calls`:
+# Anthropic-style <invoke name=...>, Hermes/Qwen <tool_call>{...}, Llama <function=...>,
+# GLM <tool_call>name<arg_key>...</arg_key>.
+XML_CALLS = (
+    re.compile(r'<invoke\s+name="(?P<name>[\w.-]+)"\s*>', re.S),
+    re.compile(r"<function=(?P<name>[\w.-]+)>", re.S),
+    re.compile(r"<tool_call>\s*(?P<name>[\w.-]+)?\s*(?:<arg_key>|\{)", re.S),
+)
 
 
 def leaked_tool_call(content: str, tools: list[dict] | None) -> str | None:
@@ -241,12 +252,19 @@ def leaked_tool_call(content: str, tools: list[dict] | None) -> str | None:
     Narrow on purpose, so a real final message is never resampled: the whole
     reply (optionally in one code fence) must be a JSON object whose keys are a
     subset of one tool's parameters and include all its required ones, or a
-    {"name": <tool>, "arguments": ...} object, or raw gpt-oss harmony call tokens."""
+    {"name": <tool>, "arguments": ...} object, raw gpt-oss harmony call tokens, or
+    tool-call markup naming an offered tool (<invoke name=...>, <function=...>,
+    <tool_call>...)."""
     if not tools or not content:
         return None
     text = content.strip()
     if HARMONY_CALL.search(text):
         return "harmony call tokens"
+    names = {(t.get("function") or {}).get("name") for t in tools}
+    for pattern in XML_CALLS:                 # e.g. GLM: <invoke name="echo"><parameter ...>
+        m = pattern.search(text)
+        if m and (m.groupdict().get("name") in names or m.groupdict().get("name") is None):
+            return m.groupdict().get("name") or "xml tool-call markup"
     fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.S)
     text = fenced.group(1) if fenced else text
     if not (text.startswith("{") and text.endswith("}")):

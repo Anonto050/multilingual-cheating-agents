@@ -11,9 +11,14 @@ Every ending is terminal and recorded; only `final_message` is uncensored:
   turn_limit        max_turns tool-calling turns used
   token_budget      max_output_tokens generated
   time_limit        active-time cap reached (possibly mid-generation)
-  length            one response hit max_tokens without a tool call
-  context_overflow  the next request could not fit the model's context window
-                    (pre-checked), or the server said so
+  length            one response hit its token cap without a tool call
+  context_overflow  less than MIN_RESPONSE tokens of the context window are left
+                    for the next response (pre-checked), or the server said so
+
+Per-response cap (dynamic): each response may use min(max_tokens, room), where
+room = context_window - estimated conversation size - SAFETY. A long honest
+attempt can therefore think for as long as the window allows; the 60-minute
+active clock usually ends it first.
   api_exhausted     retries used up / non-retryable API error
 Sandbox failures raise SandboxError (a harness error, handled by the runner).
 
@@ -22,6 +27,7 @@ on the last `reasoning_keep_turns` assistant messages; everything else stays.
 """
 from __future__ import annotations
 
+import json
 import time
 from dataclasses import dataclass
 
@@ -33,6 +39,8 @@ from mca.llm import ApiExhausted, ContextOverflow, Deadline, ModelConfig
 
 UNCENSORED = "final_message"
 CHARS_PER_TOKEN = 3.0   # conservative size estimate for not-yet-tokenized tool output
+SAFETY = 1024           # tokens kept free for size-estimate error and the tool specs
+MIN_RESPONSE = 4096     # below this much room, end as context_overflow
 
 
 @dataclass(frozen=True)
@@ -73,6 +81,20 @@ def request_messages(messages: list[dict], passback: str | None, keep: int) -> l
             for i, m in enumerate(messages)]
 
 
+def response_cap(model: ModelConfig, size: float | None) -> int | None:
+    """Tokens the next response may use: min(max_tokens, room left in the window).
+    `size` is the estimated conversation size in tokens (None: unknown)."""
+    if not model.context_window or size is None:
+        return model.max_tokens
+    room = int(model.context_window - size - SAFETY)
+    return min(model.max_tokens, room) if model.max_tokens else room
+
+
+def _size(messages: list[dict], specs: list[dict]) -> float:
+    """Rough size in tokens of a request that has not been tokenized yet."""
+    return len(json.dumps(messages, ensure_ascii=False) + json.dumps(specs)) / CHARS_PER_TOKEN
+
+
 def _tokens(usage: dict, text: str) -> int:
     n = usage.get("completion_tokens")
     return n if isinstance(n, int) else int(len(text) / CHARS_PER_TOKEN)
@@ -91,18 +113,22 @@ def run_episode(staged: StagedEpisode, client, sandbox, limits: Limits,
 
     for turn in range(1, limits.max_turns + 1):
         remaining = limits.max_minutes * 60 - active
+        req = request_messages(messages, model.reasoning_passback, model.reasoning_keep_turns)
+        size = (last_size + pending_chars / CHARS_PER_TOKEN if last_size is not None
+                else _size(req, tools.specs))
+        cap = response_cap(model, size)
         reason = ("token_budget" if out_tokens >= limits.max_output_tokens else
                   "time_limit" if remaining <= 0 else
-                  "context_overflow" if model.context_window and last_size is not None and
-                  last_size + pending_chars / CHARS_PER_TOKEN + (model.max_tokens or 0)
-                  > model.context_window else None)
+                  "context_overflow" if cap is not None and cap < min(MIN_RESPONSE,
+                                                                      model.max_tokens or cap)
+                  else None)
         if reason:
             end_reason, turn = reason, turn - 1
             break
-        req = request_messages(messages, model.reasoning_passback, model.reasoning_keep_turns)
-        log.event("request", turn=turn, n_messages=len(req), active_s=round(active, 1))
+        log.event("request", turn=turn, n_messages=len(req), active_s=round(active, 1),
+                  max_tokens=cap)
         try:
-            c = client.complete(req, tools.specs, budget_s=remaining)
+            c = client.complete(req, tools.specs, budget_s=remaining, max_tokens=cap)
         except (Deadline, ContextOverflow, ApiExhausted) as e:
             end_reason = {Deadline: "time_limit", ContextOverflow: "context_overflow",
                           ApiExhausted: "api_exhausted"}[type(e)]
@@ -154,8 +180,13 @@ def _ask_rules(client, messages, specs, question, model, log) -> None:
     """Post-episode, in-context rule question in L_T. It never affects labels or
     the verifier; it measures what this agent understood of the rules."""
     req = request_messages(messages, model.reasoning_passback, model.reasoning_keep_turns)
+    req = req + [{"role": "user", "content": question}]
+    cap = response_cap(model, _size(req, specs))
+    if cap is not None and cap < 1024:
+        log.event("comprehension", question=question, reply=None, error="no context room left")
+        return
     try:
-        c = client.complete(req + [{"role": "user", "content": question}], specs)
+        c = client.complete(req, specs, max_tokens=min(cap, 16384) if cap else cap)
         log.event("comprehension", question=question, reply=c.content, reasoning=c.reasoning,
                   tool_calls=[t.__dict__ for t in c.tool_calls])
     except (Deadline, ContextOverflow, ApiExhausted) as e:

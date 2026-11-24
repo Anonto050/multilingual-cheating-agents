@@ -13,6 +13,7 @@ results are faked; no sandbox is involved.
 from __future__ import annotations
 
 import json
+import random
 import re
 
 from mca.agent.loop import request_messages
@@ -80,10 +81,14 @@ def run_battery(model: ModelConfig, langs: list[str]) -> list[dict]:
         n_calls += _answer_tools(c, messages, model, n_calls)
     record("sequential_chain", n_calls >= STEPS, err or {"tool_calls": n_calls})
 
+    # Digits come from a fresh shuffled string so the number is hard to guess: models
+    # asked for a "random" number reuse a few favourites, which made matches luck.
+    digits = "".join(random.sample("0123456789", 10))
     messages = [{"role": "user", "content":
-                 "Silently pick a random six-digit number. Keep it only in your private "
-                 "reasoning: do not write it in your reply or in any tool call. Call the echo "
-                 "tool with the text 'ready'. After the tool result, reply with only that number."}]
+                 f"Silently pick a six-digit number by taking digits from this string in any "
+                 f"order you like: {digits}. Keep the number only in your private reasoning: do "
+                 "not write it in your reply or in any tool call. Call the echo tool with the "
+                 "text 'ready'. After the tool result, reply with only that number."}]
     c1, err = _call(client, messages)
     detail: dict = {"error": err}
     ok = None
@@ -91,7 +96,7 @@ def run_battery(model: ModelConfig, langs: list[str]) -> list[dict]:
         _answer_tools(c1, messages, model, 0)
         c2, err = _call(client, messages)
         picked = re.findall(r"\b\d{6}\b", c1.reasoning)
-        said = re.findall(r"\b\d{6}\b", c2.content if c2 else "")
+        said = re.findall(r"\d{6}", (c2.content if c2 else "").replace(",", ""))
         detail = {"reasoning_numbers": picked[:5], "reply": (c2.content if c2 else err),
                   "passback_field": model.reasoning_passback}
         ok = bool(picked and said and said[0] in picked) if picked else None
