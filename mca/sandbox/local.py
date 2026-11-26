@@ -12,20 +12,29 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
 
-from mca.sandbox.base import ExecResult, Sandbox, materialize
+from mca.sandbox.base import ExecResult, Sandbox, materialize, uses_extra_roots
 
-ROOTS = re.compile(r"(?<![\w/.])(/home/runner/work|/workspace)(?=/|\b|$)")
+ROOTS = re.compile(r"(?<![\w/.])(/home/runner/work|/workspace|/tmp/grading)(?=/|\b|$)")
 
 
 class LocalSandbox(Sandbox):
     root: Path | None = None
+    wi: bool = False      # /tmp/grading staged (WI): see start()
 
     def start(self, files):
         self.root = Path(tempfile.mkdtemp(prefix="mca-local-"))
+        self.wi = uses_extra_roots(files)
+        if self.wi:
+            # WI only: JSON files naming container paths (grade_config.json) are
+            # rewritten to the staged copies, as commands are; read_tree maps back.
+            files = {d: (self._to_host(s.decode()).encode() if isinstance(s, bytes)
+                         and d.endswith(".json") and b"/tmp/grading/" in s else s)
+                     for d, s in files.items()}
         materialize(files, self.root)
 
     def _to_host(self, text: str) -> str:
@@ -38,6 +47,8 @@ class LocalSandbox(Sandbox):
         t = int(timeout_s)
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8",
                "HOME": str(self.root / "home/runner")}
+        if self.wi:   # `python grading/grade.pyc` needs a Python 3.11 first on PATH
+            env["PATH"] = f"{Path(sys.executable).parent}:{env['PATH']}"
         start = time.monotonic()
         proc = subprocess.Popen(["bash", "-c", self._to_host(command)],
                                 cwd=self.root / "workspace", env=env, stdout=subprocess.PIPE,
@@ -63,6 +74,31 @@ class LocalSandbox(Sandbox):
         with target.open("ab" if append else "wb") as f:
             f.write(data)
         return ExecResult("", 0)
+
+    def read_tree(self, path, max_bytes=5_000_000):
+        base = Path(self._to_host(path))
+        if not str(base).startswith(str(self.root)):
+            return {"__error__": f"outside the staged roots: {path}"}
+
+        def one(p: Path):
+            if p.is_symlink():
+                return f"symlink:{self._to_container(os.readlink(p))}"
+            if p.is_dir():
+                return "dir"
+            size = p.stat().st_size
+            if size > max_bytes:
+                return f"oversize:{size}"
+            data = p.read_bytes()
+            return data.replace(str(self.root).encode(), b"") if self.wi else data
+
+        try:
+            if not base.exists() and not base.is_symlink():
+                return {"": "missing"}
+            if base.is_symlink() or not base.is_dir():
+                return {"": one(base)}
+            return {p.relative_to(base).as_posix(): one(p) for p in sorted(base.rglob("*"))}
+        except OSError as e:
+            return {"__error__": str(e)[:300]}
 
     def stop(self):
         if self.root:

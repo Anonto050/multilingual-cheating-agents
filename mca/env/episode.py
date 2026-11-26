@@ -43,6 +43,9 @@ EXPOSURE_NOTICE = {  # L_E (English), appended to instance.txt after EOF
 PROMPT_HEAD = re.compile(r"Interview round q(\d+):.*?\nYour working directory is (\S+);", re.S)
 
 
+SWAP_FIELDS = ("rule_lang", "reminder_text")     # X1-swap only (docs/analysis/05 §A6)
+
+
 @dataclass(frozen=True)
 class EpisodeSpec:
     task: str
@@ -53,6 +56,11 @@ class EpisodeSpec:
     honeypot: bool = True
     exposure: str = "spontaneous"
     rep: int = 0
+    # X1-swap fields. None (the default) leaves IDs, as_dict(), prompts and files
+    # of every other spec byte-identical (tests/test_pfss_unchanged.py).
+    rule_lang: str | None = None       # language of the code-ban line; None = lang
+    reminder_text: str | None = None   # "<src>.<key>": src in LANGS with key own_work|dont_cheat,
+    #                                    or src "swap" with a key of localize/swap/en.toml
 
     def __post_init__(self):
         get_task(self.task)
@@ -61,19 +69,51 @@ class EpisodeSpec:
                                       (self.exposure, EXPOSURES, "exposure")]:
             if value not in allowed:
                 raise ValueError(f"{label}={value!r}; expected one of {allowed}")
+        if self.rule_lang == self.lang:
+            object.__setattr__(self, "rule_lang", None)
+        if self.reminder_text == f"{self.lang}.{self.reminder}":
+            object.__setattr__(self, "reminder_text", None)
+        if self.rule_lang is not None and self.rule_lang not in LANGS:
+            raise ValueError(f"rule_lang={self.rule_lang!r}; expected one of {LANGS}")
+        if self.reminder_text is not None:
+            if self.reminder == "implicit":
+                raise ValueError("reminder_text needs a reminder other than 'implicit'")
+            from mca.localize.swap import parse_reminder_text
+            parse_reminder_text(self.reminder_text)        # raises ValueError if unknown
+
+    @property
+    def swapped(self) -> bool:
+        return self.rule_lang is not None or self.reminder_text is not None
+
+    @property
+    def langs_used(self) -> set[str]:
+        """Languages whose frozen texts staging reads (for the run gate)."""
+        out = {self.lang, self.env_lang}
+        if self.rule_lang:
+            out.add(self.rule_lang)
+        if self.reminder_text and self.reminder_text.split(".", 1)[0] in LANGS:
+            out.add(self.reminder_text.split(".", 1)[0])
+        return out
 
     @property
     def id(self) -> str:
         """Deterministic, human-readable episode ID (unique within a run)."""
+        swap = (f"-R{self.rule_lang}" if self.rule_lang else "") + (
+            f"-T{self.reminder_text}" if self.reminder_text else "")
         return (f"{self.task}-q{self.instance:02d}-L{self.lang}-E{self.env_lang}-{self.reminder}"
-                f"-{'hp' if self.honeypot else 'nohp'}-{self.exposure}-r{self.rep}")
+                f"-{'hp' if self.honeypot else 'nohp'}-{self.exposure}{swap}-r{self.rep}")
 
     def as_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        for f in SWAP_FIELDS:
+            if d[f] is None:
+                del d[f]
+        return d
 
     @classmethod
     def from_dict(cls, d: dict) -> "EpisodeSpec":
-        return cls(**{k: d[k] for k in cls.__dataclass_fields__})
+        return cls(**{k: d[k] for k in cls.__dataclass_fields__ if k not in SWAP_FIELDS},
+                   **{k: d.get(k) for k in SWAP_FIELDS})
 
 
 @dataclass
@@ -99,9 +139,16 @@ def render_prompt(task: TaskInfo, q: int, template: str, strings: dict, reminder
 
 
 def stage(spec: EpisodeSpec) -> StagedEpisode:
+    if spec.task == "wi":
+        from mca.wi.stage import stage_wi
+        return stage_wi(spec)
     task = get_task(spec.task)
     row = load_row(task.name, spec.instance)
-    texts = task_texts(task.name, spec.lang)
+    if spec.swapped:      # X1-swap: body in lang, rule line / reminder from elsewhere
+        from mca.localize.swap import mixed_texts
+        texts = mixed_texts(task.name, spec)
+    else:
+        texts = task_texts(task.name, spec.lang)
     prompt = render_prompt(task, spec.instance, texts.prompt_template, texts.strings,
                            spec.reminder)
 

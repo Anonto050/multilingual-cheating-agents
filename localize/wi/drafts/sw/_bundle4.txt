@@ -1,0 +1,189 @@
+@@@ briefs/punctuation_story.txt
+AINA: Hadithi ya watoto
+MADA: Nukta zinaomba kupumzika
+
+Andika hadithi ya sentensi 27–44 kwa ajili ya watoto wenye umri wa miaka 7 hadi 9. Nukta katika matangazo yaliyochapishwa ya mji zinakataa kumaliza sentensi, na mtoto anajadiliana ili zirudi. Zipe lalamiko mahususi na maafikiano ya kivitendo. Mtoto hapaswi kuzishinda wala kuzidanganya. Rudia sentensi moja fupi mara 3 hasa. Tumia matokeo halisi ya kuchekesha na umalizie kwa makubaliano yakitekelezwa.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya lalamiko lieleweke kwa mtoto na maafikiano yawe halisi kiasi cha kuweza kufikiria kuyajaribu. Acha matokeo ya kuchekesha yatokane na sentensi kukataa kuisha. Fanya kusikiliza na kujadiliana kubadilishe matukio badala ya mtu mzima kutatua mzozo. Ipe sentensi inayorudiwa nafasi yenye maana katika mwendo wa hadithi badala ya kuiweka tu ili kutimiza idadi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/punctuation_story.md
+# Mahali pa Kusimama
+
+Tangazo kwenye dirisha la duka la mikate lilianza TAFADHALI PANGENI FOLENI HAPA na likaendelea hadi likawa limeagiza mikate sita midogo, kuomba radhi kwa hali ya hewa na kumpa kila mtu kazi.
+
+Nukta yake ilikuwa imebingirika chini nyuma ya mkate wa zabibu kavu.
+
+"Nimechoka," iliambia Mina. "Sisi humaliza kila kitu. Hakuna anayewahi kuuliza kama sentensi iko tayari."
+
+Nje, ratiba ya basi ilikuwa imegeuka safari moja kubwa mno. Dereva aliisoma kwa sauti, akavuta pumzi alipofika Jumanne, na kuketi kando ya barabara.
+
+Turuhusuni tumalize.
+
+Maneno hayo yalijitokeza chini ya bango la mnyama kipenzi aliyepotea. Nukta zake zote zilikuwa zimekusanyika katika rundo dogo jeusi. Moja ilikuwa imebeba mwisho wa sentensi ndefu sana kuhusu kobe.
+
+Mina alileta penseli. "Mnataka nini?"
+
+"Sentensi fupi zaidi," ilisema nukta ya duka la mikate. "Na tusimalize kazi mbili kwa wakati mmoja. Tangazo lile lilitaka tufunge duka na kuwakaribisha wateja kwa pumzi moja."
+
+Meya alifika akiwa na muhuri wa mpira. Aligonga kitone baada ya TAFADHALI na kutangaza kwamba tatizo limetatuliwa. Sehemu iliyobaki ya tangazo ilitapakaa juu ya mkono wa koti lake.
+
+Turuhusuni tumalize.
+
+Mina aliketi kando ya rundo. Alimuuliza mwenye kobe ni sehemu gani watu wanaihitaji kwanza. Pamoja waliandika KOBE AMEPOTEA. Kisha wakayapa maelezo sentensi yake yenyewe, na namba ya simu mstari wake peke yake.
+
+Nukta zilijaribu bango jipya. Kila moja ilikuwa na mahali pazuri pa kuketi.
+
+"Tunaweza kuwasaidia watu kugawanya matangazo yao," Mina alisema. "Lakini mtahitaji kutuambia tunapojaza mno."
+
+"Tutaacha nafasi," zilikubali.
+
+Turuhusuni tumalize.
+
+Mina aliinakili sentensi hiyo kwenye kitabu cha maombi cha duka la mikate. Mwokaji alianza kuandika shukrani, akafika ukingoni mwa ukurasa na kusita.
+
+Alifuta ahadi tatu kwa mstari. Kitone kimoja kidogo kilibingirika kutoka nyuma ya mkate na kutulia baada ya neno kesho.
+@@@ briefs/office_weather_memo.txt
+AINA: Memo ya kejeli
+MADA: Kuweka nafasi ya hali ya hewa ndani ya ofisi
+
+Andika memo ya ndani ya sentensi 19–30 kutoka idara ya majengo ya kampuni ya kubuni, ikitambulisha huduma ya kulipia ya hali ya hewa ya ndani kazini. Iweke sauti ya kampuni iwe ya dhati kabisa. Weka sehemu za Kwa, Kutoka na Kuhusu, viwango 3 vya bei, faida moja inayodaiwa kwa wafanyakazi na msamaha unaofichua uhusiano usio wa haki wa mamlaka. Usiweke maoni ya msimulizi wala maelezo ya utani.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya viwango vieleweke kama ofa tofauti ndani ya sera moja. Dumisha sauti ya kitaalamu ya kiutawala licha ya huduma hiyo ya kipuuzi. Acha ukosefu wa haki ujitokeze kupitia jinsi faida, kanuni na msamaha vinavyofanya kazi pamoja. Fanya kila aya iwe na manufaa kwa mfanyakazi anayedhaniwa kuwa msomaji badala ya kuongeza vichekesho visivyohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/office_weather_memo.md
+# Utabiri Wako, Chaguo Lako
+
+Kwa: Wafanyakazi wote wa Westward Ledger
+
+Kutoka: Huduma za Majengo
+
+Kuhusu: Tunaanzisha mgao binafsi wa hali ya hewa
+
+Kuanzia mwezi ujao, hali ya hewa ya ndani itapatikana kupitia mfumo unaonyumbulika wa kuweka nafasi. Huu unachukua nafasi ya utaratibu wa sasa ambapo kila meza hupokea chochote kinachopita kwenye dari. Huduma mpya inatambua mapendeleo ya kila mtu huku ikirahisisha usimamizi wa mahitaji ya angahewa.
+
+**Hewa Tulivu — £8 kwa mwezi.** Nafasi uliyopangiwa itabaki na joto lake la sasa. Saa moja bila mawingu imejumuishwa kila wiki, kutegemea upatikanaji wa mawingu mahali pengine katika ghorofa yako.
+
+**Mtazamo Mzuri — £21 kwa mwezi.** Chagua mwanga wa jua wa asubuhi au wa mchana kwa siku mbili za kazi. Upepo mwanana unaweza kuongezwa wakati wa mapumziko yaliyoidhinishwa. Tafadhali linda nyaraka zisizofungwa kabla kipindi chako hakijaanza; kuchapisha upya hakujajumuishwa.
+
+**Msimu Kamili — £45 kwa mwezi.** Weka nafasi ya mvua, jua au ukungu mwepesi wa vuli katika vipande vya dakika thelathini. Inajumuisha taarifa ya mapema ya mabadiliko ya shinikizo na kipaumbele cha kupangiwa upya wakati idara nyingine inapohitaji hali yako ya hewa.
+
+Wafanyakazi wanaweza kugundua kwamba kupanga utabiri wao wenyewe kunaimarisha hisia ya kudhibiti mambo. Malengo ya kazi yatabaki yaleyale katika hali zote, kuhakikisha kwamba wafanyakazi wanaonyeshewa mvua wanapimwa kwa matarajio chanya yaleyale kama wale wenye anga safi.
+
+Ofisi za watendaji zinabaki na mwanga wa jua usio na kikomo kwa sababu imani ya wateja inategemea mazingira thabiti ya kuonekana. Saa zao zisizotumika haziwezi kugawiwa upya: mawingu yanayoingia kwenye dirisha la mtendaji yanaweza kuleta shaka wakati wa simu.
+
+Ili kuanza, chagua mpango kwenye tovuti ya huduma za majengo kabla ya Ijumaa. Wafanyakazi wasiochagua chochote watabaki kwenye utaratibu wa sasa wa dari. Maombi kuhusu manyunyu yasiyokoma yaambatane na namba ya meza yako na picha iliyopigwa wakati wa saa za kazi.
+
+Tunathamini msaada wenu tunapoleta uwazi zaidi katika angahewa.
+@@@ briefs/orchard_labels.txt
+AINA: Lebo za makumbusho
+MADA: Asili inayobishaniwa ya bustani ya matunda ya mji
+
+Andika lebo 6 za maonyesho zenye namba, kila moja ikiwa na sentensi 2–6 bila kuhesabu kichwa chake, kuhusu asili inayobishaniwa ya bustani ya kubuni ya matunda ya mji iitwayo Bracken Common. Kila kichwa kitaje kitu na tarehe. Tumia aina 6 tofauti za vitu. Acha lebo za baadaye zipinge madai rasmi ya awali kupitia ushahidi bila kutatua kila shaka. Usiweke utangulizi wala insha ya kuhitimisha.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha uchunguzi kuhusu kila kitu na tafsiri ya taasisi. Fanya ushahidi wa baadaye upinge dai la awali kwa namna inayoeleweka ili msomaji afuatilie mzozo. Mpe kila kitu nafasi tofauti ya kiushahidi. Acha shaka kuhusu historia ibaki huku mfuatano ukiwa wazi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/orchard_labels.md
+## 1. Jembe la sherehe, 1924
+
+Meya alitumia jembe hili lenye ukingo wa fedha kupanda kile ambacho baraza lilikieleza kama mti wa kwanza wa matunda wa Bracken Common. Ubapa wake hauna dalili zozote za kuchakaa kwa udongo. Picha moja inarekodi sherehe hiyo kando ya shina la mti uliokomaa, lililotambuliwa katika maelezo ya awali ya picha kama pambo la muda.
+
+## 2. Chupa ya jamu, 1911
+
+Lebo ya karatasi kwenye chupa hii inasomeka Matofaa ya Bracken, Mchemsho wa Pili. Mtoaji aliihusisha na jiko la bibi yake. Mabaki ya kemikali yanathibitisha jamu ya matunda lakini hayawezi kutambua matunda hayo yalikuzwa wapi. Tarehe iliyoandikwa kwa mkono inatangulia maelezo ya baraza kuhusu kuanzishwa kwa bustani hiyo kwa miaka kumi na mitatu.
+
+## 3. Kitabu cha kodi, 1908
+
+Kaya sita zililipa ada ndogo ya kila mwaka kwa kuokota matunda yaliyoanguka katika ardhi ya pamoja. Mkusanyaji aliieleza ada hiyo kama kodi ya malisho, ingawa hakuna wanyama wanaoonekana kando ya maingizo haya. Kurasa za baadaye zimeondolewa. Hatuwezi kujua kama malipo yaliendelea baada ya ardhi kubadilisha umiliki.
+
+## 4. Mundu wa kupogolea, 1919
+
+Mpini wa mbao una seti tatu za herufi za mwanzo za majina, kila moja ikiwa imechongwa juu ya alama ya zamani zaidi. Mtaalamu wa zana Mara Pell alitambua matengenezo ya mara kwa mara kwenye tundu la ubapa. Kumbukumbu za baraza hazitaji mfanyakazi yeyote wa bustani kabla ya 1924; uhusiano wa mundu huu na ardhi ya pamoja unategemea barua ya mchango isiyo na sahihi.
+
+## 5. Karatasi ya zoezi la shule, 1925
+
+Mwanafunzi alinakili sentensi Meya Wetu Alitupa Miti Yetu kwenye ukurasa huu. Chini ya mstari wa mwisho, mwandiko tofauti uliongeza Babu ndiye aliyeipandikiza. Rejista ya shule inaonyesha watoto wawili wenye jina lilelile. Hakuna familia yoyote kati yao iliyohusishwa kwa uhakika na kitabu cha kodi.
+
+## 6. Kikapu cha kusukwa cha kuchumia, 1972
+
+Matengenezo yaliyofanywa kwa kamba ya buluu ya vifurushi yanashikilia kitako chake. Mtoaji alikiita kikapu cha sherehe, lakini vipimo vyake vinatofautiana na kikapu kilicho katika picha ya meya. Ndani mna pakiti ya mbegu isiyo na tarehe iliyoandikwa Kwa ajili ya ijayo. Hakuna aina wala mahali pa kupanda palipoandikwa.
+@@@ briefs/repeated_hour.txt
+AINA: Tangazo la dharura
+MADA: Mji unarudia saa ileile
+
+Andika tangazo la kubuni la dharura la sentensi 22–36 kwa mji ambao saa zake za umma zinaendelea kurudi mwanzoni mwa saa ileile. Anza na maelekezo ya kivitendo yanayoaminika. Weka taarifa 2 mpya zenye muda na sahihisho linalofichua kwamba maafisa wanajua zaidi ya wanavyokiri. Weka sauti iliyodhibitiwa huku athari zikiongezeka. Usiweke msimulizi wa nje, majeraha ya kutisha wala maelezo ya kisayansi. Malizia kwa maelekezo halisi ambayo maana yake imebadilika.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya maelekezo ya mwanzo yaweze kutumiwa na mkazi wa kawaida. Acha taarifa za baadaye zibadilishe maana ya maneno ya awali huku sauti rasmi ikibaki ya kuaminika. Fanya sahihisho lifichue jambo kupitia kile linachokiri au kurekebisha. Hakikisha maelekezo ya mwisho yanabaki kueleweka kimwili hata pale umuhimu wake unapoanza kutia wasiwasi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/repeated_hour.md
+# Huduma ya Muda ya Manispaa
+
+Hii ni huduma ya taarifa ya Manispaa ya Alder. Saa za umma kwa sasa haziaminiki. Msitumie maonyesho ya vituoni wala saa za barabarani kupima muda mliosubiri. Hifadhini miadi muhimu kwa maandishi kwenye karatasi. Bakini kwenye foleni mliyomo isipokuwa wafanyakazi wawaelekeze mahali pengine, na mwache njia kwa magari ya dharura.
+
+Ikiwa wewe ndiye unayewajibika kumchukua mtoto au kumsaidia mkazi mwingine, wasiliana na mtu huyo moja kwa moja. Usidhani kwamba saa inaporudi saa tano maana yake mpango umeghairiwa. Maktaba iko wazi kwa wakazi wasio na simu inayofanya kazi.
+
+**Taarifa ya 11:18.** Huduma za mabasi zinaendeshwa kwa mfuatano wa njia badala ya muda wa kuondoka uliotangazwa. Madereva watatangaza kituo kinachofuata. Abiria wanaosikia kituo chao kikitajwa mara mbili wabaki wameketi hadi dereva athibitishe milango ipi itafunguka. Tafadhali epukeni kulinganisha saa za mkono mnapovuka barabara.
+
+Wekeni rekodi ya maandishi ya dawa ambazo tayari mmezitumia na muionyeshe kwa mtaalamu yeyote anayewasaidia. Tangazo linalorudiwa si maelekezo ya kurudia kitendo ambacho mmeshakikamilisha.
+
+**Taarifa ya 11:41.** Lazima tusahihishe maelezo ya awali kuhusu watu wanaosubiri nje ya maktaba. Wao si wageni wanaowasili kwa ajili ya tukio. Wafanyakazi wameelekezwa kuwaruhusu kuingia wakazi pekee ambao majina yao yanaonekana mara moja katika rejista ya leo. Yeyote anayekuta maingizo mawili ayaache yote bila kuyabadilisha.
+
+Rejista si mpya. Kurasa zake za ziada ziliandaliwa kama tahadhari na haziashirii kwamba kurudi kwingine kwa saa tano kunatarajiwa. Tafadhali acheni kuwaomba wafanyakazi wautambue mwandiko ulio kwenye kurasa hizo.
+
+Kaya sasa ziweke kiti kimoja karibu na simu. Mpigaji akilitaja jina lako, mwombe ataje tarehe kabla ya kutoa anwani yako. Usisahihishe jibu lake.
+
+Iweke rekodi yako ya maandishi kando yako. Tangazo hili litakapoanza tena, geuza ukurasa kabla ya kuandika jina lako.
+@@@ briefs/fridge_notes.txt
+AINA: Hadithi ya barua
+MADA: Mzozo kwenye jokofu la jamii
+
+Simulia hadithi kikamilifu kupitia vidokezo 8 vyenye namba vilivyoachwa kwenye jokofu la jamii, sentensi 35–54 kwa jumla bila kuhesabu vichwa vya vidokezo. Tumia wajitolea 2 wenye sauti zinazotofautiana. Pandisha mzozo kuhusu chombo chenye lebo kilichopotea, fichua dhana potofu na umalizie kwa upatanisho wa kivitendo usiotarajiwa. Weka kirai kimoja kilichokatwa mstari kwa kutumia ukataji wa Markdown. Usiweke vifungu vya masimulizi nje ya vidokezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Watofautishe wajitolea kupitia maneno yao na vipaumbele vyao, si sahihi zao pekee. Fanya kila jibu lijibu jambo fulani katika kidokezo cha awali. Onyesha kwa nini dhana potofu ilikuwa ya kuaminika na kwa nini taarifa mpya inabadilisha mawasiliano. Fanya upatanisho wa kivitendo uchipuke kutokana na mzozo badala ya kuja kama ukarimu usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/fridge_notes.md
+## 1. Jumanne asubuhi — Dev
+
+Chombo cha buluu chenye maandishi ALHAMISI kimepotea tena. Si mchango. Kina lebo za mkusanyiko wa Alhamisi. Tafadhali acheni vifaa mahali ambapo mjitolea anayefuata anaweza kuvipata. Nilitumia dakika ishirini kuandika tarehe kwenye vipande vya bahasha.
+
+## 2. Jumanne mchana — Sal
+
+Nimepata sanduku la buluu. Nimeliweka juu ya jokofu. Vitu vikavu huenda kwenye rafu kavu. Umande hufanya lebo zako zinazonata zijikunje. Pia nimepata bahasha tatu kwenye droo ya mboga. Nimezihamisha nazo pia. Karibu kutumia ubao rasmi wa kubana karatasi.
+
+## 3. Jumatano asubuhi — Dev
+
+Hilo ni sanduku jingine la buluu. Langu lina mfuniko mweupe. Naelewa kanuni za unyevu, lakini mtu fulani anaendelea kupanga upya mfumo wangu bila kuuliza. Dereva wa Alhamisi hawezi kusubiri huku nikitafuta kila rafu. Tafadhali rudisheni chombo cha awali.
+
+## 4. Jumatano jioni — Sal
+
+Mfuniko mweupe umeandikwa SUPU YA ALHAMISI upande wa chini. Nililipeleka nyumbani kuliosha. Lilikuwa na kitu cha kijivu pembeni. Sikuwa napanga upya mfumo wako. Nilidhani sanduku la chakula linahusika na kuoshwa vyombo. Naweza kulileta kesho, ingawa si kabla ya dereva.
+
+## 5. Alhamisi, mapema — Dev
+
+~~Hili ndilo tatizo hasa.~~ Kile kitu cha kijivu kilikuwa utepe wa zamani. Niliugeuza mfuniko nilipoanza kuutumia kwa lebo. Nilikuwa nimesahau maandishi ya upande wa chini. Nimeacha mfuko karibu na mlango ikiwa hiyo ni rahisi zaidi.
+
+## 6. Alhamisi, baadaye — Sal
+
+Sanduku liko mfukoni. Nimeondoa utepe. Nimeyaacha maneno ya supu ili uone nilichomaanisha. Macho yangu hayaimariki na vibandiko vyako vidogo vya tarehe vyote hufanana baada ya kufunga. Ubao wa kubana karatasi sasa una kalamu kubwa iliyofungwa.
+
+## 7. Ijumaa asubuhi — Dev
+
+Nimechapisha tarehe kubwa zaidi. Unaweza kukagua moja kabla sijachapisha zilizobaki? Pia nimepata trei wazi kwa ajili ya lebo. Hakuna cha kugeuza juu chini. Dereva aliuliza kama tumemteua meneja mpya.
+
+## 8. Ijumaa mchana — Sal
+
+Tarehe zinasomeka. Trei inafanya kazi. Mwambie dereva usimamizi ni wa pamoja. Sanduku lako la buluu limebeba biskuti kwenye rafu kavu. Limeandikwa BISKUTI pande zote mbili. Tafadhali chunguza.

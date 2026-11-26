@@ -1,0 +1,11 @@
+AINA: Shairi
+MADA: Fundi wa paa anayesubiri mvua
+LUGHA: Kiswahili
+
+Andika shairi huru kwa sauti ya fundi wa paa anayesubiri kujua kama matengenezo yatahimili. Liweke katika kukaribia, kuwasili na kupita kwa manyunyu mamoja. Weka alama ya chaki, kikombe cha bati na ngazi. Andika mistari 24 hasa katika beti 4 za mistari 6, bila kuhesabu kichwa na mistari mitupu. Acha sauti fulani ibadilike maana. Malizia kwa kitendo kidogo cha kimwili. Usiweke dondoo ya utangulizi wala maelezo ya ufafanuzi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tumia uchunguzi na vitenzi vinavyomfaa mtu anayeifahamu kazi hiyo. Fanya mabadiliko ya hali ya hewa na ya umakini wa msemaji yawe rahisi kufuatilia. Acha vitu vichangie hali ilivyo badala ya kujitokeza tu. Beba uzito wa kihisia kupitia maelezo ya kimwili na kitendo cha mwisho bila kueleza funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

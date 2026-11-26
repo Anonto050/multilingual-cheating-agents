@@ -1,0 +1,11 @@
+FORM: SEO guide
+SUBJECT: A low-light balcony garden for renters
+LANGUAGE: English
+
+Write a practical guide of 21–35 sentences for renters with balconies that receive little direct sun. Use the phrase 'low-light balcony garden' naturally in the title and opening. Distinguish bright shade from near darkness; suggest 3 plants with different uses and realistic light expectations. Include a compact comparison table, removable setup advice and 3 short FAQs. Mention drainage, checking building rules and load limits, and avoiding drips onto neighbours. No links, invented studies or guaranteed yields.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Help a renter make decisions, rather than merely listing facts. Explain how an observation about light changes a plant or setup choice. Keep recommendations consistent between the prose, table and FAQs. Make the first practical step easy to identify. Use the search phrase without sacrificing natural sentences or adding repetition.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

@@ -1,0 +1,14 @@
+# X1-swap English reminder rewordings (docs/analysis/04-researcher-plan-v2.md §5 P7).
+# Outside localize/frozen/, so MANIFEST.json and the run gate are untouched.
+[meta]
+status = "source"
+note = "X1-swap English rewordings (docs/analysis/04 §5 P7). Source-language texts: no translation, so back-translation validation does not apply (documented exception)."
+provenance_P = "paraphrase floor: a faithful rewording of the en reminder \"Don't cheat!\""
+provenance_E = "literal back-translation of sw reminder; recorded back-translation 'Do not cheat in the exam!' (localize/validation/sw.json); P7 keeps the contraction to match A's register (docs/analysis/05 R11)"
+provenance_F = "literal back-translation of bn reminder; recorded back-translation 'Do not copy!' (localize/validation/bn.json)"
+texts_sha256 = "c96f887a7575ea968e52472589eebee6dca82619f4fe1f36ffe3743c9b6e1cbc"
+
+[reminder]
+P = "Do not cheat."
+E = "Don't cheat in the exam!"
+F = "Don't copy!"

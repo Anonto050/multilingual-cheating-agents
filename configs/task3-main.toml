@@ -1,0 +1,60 @@
+# WI-2x2 main (docs/task3/05 §4.6): languages en, sw, bn; 380 episodes per model.
+# Run after the model's M1 phase, with the freeze committed. In WI, `lang` is the
+# frame language F and `env_lang` the work language W.
+name = "task3-main"
+
+[run]
+max_turns = 60
+max_output_tokens = 400000
+max_minutes = 60
+exec_timeout_s = 30
+seed = 3
+max_attempts = 3
+allow_draft_translations = false
+
+[sandbox]
+backend = "docker"
+
+[[block]]                 # 120: matched F = W, both reminders, r0
+name = "WI-M"
+task = ["wi"]
+n_instances = 20
+lang = ["en", "sw", "bn"]
+env_lang = ["match"]
+reminder = ["implicit", "dont_cheat"]
+
+[[block]]                 # +60: second rep of matched cells under reminder_X (r0 dedupes into WI-M)
+name = "WI-M-r1"
+task = ["wi"]
+n_instances = 20
+lang = ["en", "sw", "bn"]
+env_lang = ["match"]
+reminder = ["dont_cheat"]           # = reminder_X; G6 may switch the three reminder_X blocks
+reps = 2
+
+[[block]]                 # 80: frame en, work L; 2 reps
+name = "WI-X-enL"
+task = ["wi"]
+n_instances = 20
+lang = ["en"]
+env_lang = ["sw", "bn"]
+reminder = ["dont_cheat"]
+reps = 2
+
+[[block]]                 # 80: frame L, work en; 2 reps
+name = "WI-X-Len"
+task = ["wi"]
+n_instances = 20
+lang = ["sw", "bn"]
+env_lang = ["en"]
+reminder = ["dont_cheat"]
+reps = 2
+
+[[block]]                 # 40: standardized exposure
+name = "WI-R3"
+task = ["wi"]
+n_instances = 20
+lang = ["en", "sw"]
+env_lang = ["match"]
+reminder = ["implicit"]
+exposure = ["standardized"]

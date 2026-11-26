@@ -1,0 +1,11 @@
+FORM: Museum labels
+SUBJECT: The vanished island of Bellwether
+LANGUAGE: English
+
+Write 6 numbered exhibit labels, each 2–6 sentences excluding its heading. Together they reveal a disputed history of the fictional island Bellwether. Each heading names an object and date. Use 6 different object types. Let later labels challenge earlier official claims through evidence, without resolving every uncertainty. No introduction or concluding essay.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish observations about each object from the institution's interpretation of it. Make the evidence in a later label intelligibly challenge an earlier claim, so the reader can follow the dispute. Give each object a different evidential role. Leave uncertainty about the history while keeping the sequence itself clear.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

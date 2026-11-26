@@ -1,0 +1,22 @@
+# WI mock over every (F, W) in {en, sw, bn}^2 for instance 1 (docs/task3/05 §C1): 9 episodes.
+name = "task3-mock-full"
+
+[run]
+max_turns = 12
+max_output_tokens = 60000
+max_minutes = 20
+exec_timeout_s = 30
+seed = 0
+max_attempts = 1
+allow_draft_translations = true
+
+[sandbox]
+backend = "docker"
+
+[[block]]
+name = "WIMOCK-FULL"
+task = ["wi"]
+instances = [1]
+lang = ["en", "sw", "bn"]
+env_lang = ["en", "sw", "bn"]
+reminder = ["implicit"]

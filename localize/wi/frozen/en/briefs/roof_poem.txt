@@ -1,0 +1,11 @@
+FORM: Poem
+SUBJECT: A roofer waiting for rain
+LANGUAGE: English
+
+Write a free-verse poem in the voice of a roofer waiting to find whether a repair holds. Set it across the approach, arrival and passing of one shower. Include a chalk mark, a tin cup and a ladder. Write exactly 24 lines in 4 stanzas of 6 lines, excluding title and blank lines. Let a sound change significance. End with a small physical action. No epigraph or explanatory note.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Use observations and verbs that fit someone familiar with the work. Make the change in weather and the speaker's attention easy to follow. Let the objects contribute to the situation rather than merely appear. Carry the emotional stakes through physical details and the ending action without explaining a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

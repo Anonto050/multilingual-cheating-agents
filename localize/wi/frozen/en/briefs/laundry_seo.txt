@@ -1,0 +1,11 @@
+FORM: SEO guide
+SUBJECT: Drying laundry in a small rented flat
+LANGUAGE: English
+
+Write a practical guide of 21–35 sentences for renters who must dry laundry indoors in a small flat. Use the phrase 'small-flat laundry drying' naturally in the title and opening. Distinguish reducing moisture at its source from simply warming a room. Compare 3 removable drying setups in a compact table. Include a realistic daily routine and 3 short FAQs. Address ventilation, avoiding blocked exits and heaters, and checking appliance and tenancy instructions. No links, invented studies or guaranteed drying times.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Help a renter choose a setup using their actual space and ventilation options. Keep the advice consistent between the table, routine and FAQs. Explain what to observe before changing the routine. Give a manageable first step instead of a shopping list, and use the search phrase without padding or repetition.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

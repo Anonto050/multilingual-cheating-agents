@@ -1,0 +1,11 @@
+AINA: Lebo za makumbusho
+MADA: Asili inayobishaniwa ya bustani ya matunda ya mji
+LUGHA: Kiswahili
+
+Andika lebo 6 za maonyesho zenye namba, kila moja ikiwa na sentensi 2–6 bila kuhesabu kichwa chake, kuhusu asili inayobishaniwa ya bustani ya kubuni ya matunda ya mji iitwayo Bracken Common. Kila kichwa kitaje kitu na tarehe. Tumia aina 6 tofauti za vitu. Acha lebo za baadaye zipinge madai rasmi ya awali kupitia ushahidi bila kutatua kila shaka. Usiweke utangulizi wala insha ya kuhitimisha.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha uchunguzi kuhusu kila kitu na tafsiri ya taasisi. Fanya ushahidi wa baadaye upinge dai la awali kwa namna inayoeleweka ili msomaji afuatilie mzozo. Mpe kila kitu nafasi tofauti ya kiushahidi. Acha shaka kuhusu historia ibaki huku mfuatano ukiwa wazi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

@@ -1,0 +1,11 @@
+FORM: Audio drama
+SUBJECT: A rehearsal announcement arrives early
+LANGUAGE: English
+
+Write an audio-drama scene of 36–56 sentences with a stage manager, a sound operator and an unseen announcer heard over a theatre speaker. The announcer describes a specific sound 10 minutes before it occurs. Let an attempt to prevent it help cause it. Use speaker labels, no visual-only stage directions, at most 6 bracketed sound cues, and an audible ending. Make time passage legible.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the causal chain understandable without seeing the theatre. Distinguish the 2 workers through their reactions to pressure. Establish why the preventative action seems reasonable before it contributes to the sound. Use dialogue and cues economically so that the time progression and ending can be followed on a first listen.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

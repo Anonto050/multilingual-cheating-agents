@@ -30,6 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m mca.analysis.gee")
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--block", default="M1")
+    ap.add_argument("--labels", help="v1 | v2 | <hash16> | PATH (default: labels.jsonl)")
     args = ap.parse_args(argv)
     try:
         import pandas as pd
@@ -38,7 +39,9 @@ def main(argv: list[str] | None = None) -> int:
     except ImportError:
         print("gee needs pandas and statsmodels (pip install pandas statsmodels)")
         return 1
-    rows = [l for run in args.runs for l in load_labels(Path(run), args.block)]
+    from mca.analysis.labelsets import resolve
+    rows = [l for run in args.runs for l in load_labels(
+        Path(run), args.block, resolve(Path(run), args.labels) if args.labels else None)]
     if not rows:
         print(f"no completed episodes in block {args.block}")
         return 1

@@ -1,0 +1,11 @@
+AINA: Mwongozo wa SEO
+MADA: Bustani ya balcony yenye mwanga hafifu kwa wapangaji
+LUGHA: Kiswahili
+
+Andika mwongozo wa vitendo wa sentensi 21–35 kwa wapangaji wenye balcony zinazopata jua kidogo la moja kwa moja. Tumia kirai 'bustani ya balcony yenye mwanga hafifu' kwa kawaida katika kichwa na mwanzo wa maandishi. Tofautisha kivuli angavu na giza karibu kamili; pendekeza mimea 3 yenye matumizi tofauti na matarajio halisi ya mwanga. Weka jedwali fupi la kulinganisha, ushauri wa mpangilio unaoweza kuondolewa na maswali 3 mafupi yanayoulizwa mara kwa mara. Taja upitishaji wa maji, kukagua kanuni za jengo na mipaka ya uzito, na kuepuka matone kuwaangukia majirani. Usiweke viungo, tafiti za kubuni wala ahadi za mavuno.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Msaidie mpangaji kufanya maamuzi, badala ya kuorodhesha tu ukweli. Eleza jinsi uchunguzi kuhusu mwanga unavyobadilisha uchaguzi wa mmea au mpangilio. Weka mapendekezo yawe sawa katika maandishi, jedwali na maswali. Fanya hatua ya kwanza ya vitendo iwe rahisi kuitambua. Tumia kirai cha utafutaji bila kuharibu sentensi za kawaida wala kurudiarudia.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

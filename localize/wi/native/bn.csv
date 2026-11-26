@@ -1,0 +1,461 @@
+id,brief_en,brief_bn,verdict(ok|fix),corrected_text,reader,date
+museum_poem,"FORM: Poem
+SUBJECT: A museum after closing
+LANGUAGE: English
+
+Write a free-verse poem spoken by a night-shift museum cleaner. Build the poem around 3 objects visitors have left behind: a mitten, a folded map and a paper crown. Move through 3 named museum spaces. Write exactly 24 lines in 4 stanzas of 6 lines, excluding title and blank lines. End with a physical action. No epigraph or explanatory note.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the speaker sound like someone doing a physical job: use precise verbs and observations that fit a cleaner. Make movement between the spaces easy to follow. Choose sensory details that contribute to the mood rather than decorating every line. Let the final action carry an emotional implication without explaining the emotion.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: কবিতা
+বিষয়: বন্ধ হওয়ার পরের জাদুঘর
+ভাষা: বাংলা
+
+জাদুঘরের রাতের পালার একজন পরিচ্ছন্নতাকর্মীর মুখে একটি মুক্তছন্দের কবিতা লিখুন। দর্শনার্থীদের ফেলে যাওয়া 3টি জিনিসকে ঘিরে কবিতাটি গড়ে তুলুন: একটি পশমের দস্তানা, একটি ভাঁজ করা মানচিত্র এবং একটি কাগজের মুকুট। জাদুঘরের নাম-উল্লেখ করা 3টি জায়গার মধ্য দিয়ে এগিয়ে যান। শিরোনাম ও ফাঁকা লাইন বাদ দিয়ে ঠিক 24টি লাইন লিখুন, 6 লাইনের 4টি স্তবকে। একটি শারীরিক কাজ দিয়ে শেষ করুন। কোনো উদ্ধৃতি-ভূমিকা বা ব্যাখ্যামূলক টীকা দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: বক্তাকে এমন একজনের মতো শোনান যিনি শারীরিক পরিশ্রমের কাজ করেন: একজন পরিচ্ছন্নতাকর্মীর সঙ্গে মানানসই নির্ভুল ক্রিয়াপদ ও পর্যবেক্ষণ ব্যবহার করুন। জায়গাগুলোর মধ্যে চলাচল যেন সহজে অনুসরণ করা যায়। এমন ইন্দ্রিয়গ্রাহ্য খুঁটিনাটি বেছে নিন যা প্রতিটি লাইন সাজানোর বদলে আবহ তৈরিতে অবদান রাখে। শেষ কাজটিকে আবেগ ব্যাখ্যা না করেই একটি আবেগময় ইঙ্গিত বহন করতে দিন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+balcony_seo,"FORM: SEO guide
+SUBJECT: A low-light balcony garden for renters
+LANGUAGE: English
+
+Write a practical guide of 21–35 sentences for renters with balconies that receive little direct sun. Use the phrase 'low-light balcony garden' naturally in the title and opening. Distinguish bright shade from near darkness; suggest 3 plants with different uses and realistic light expectations. Include a compact comparison table, removable setup advice and 3 short FAQs. Mention drainage, checking building rules and load limits, and avoiding drips onto neighbours. No links, invented studies or guaranteed yields.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Help a renter make decisions, rather than merely listing facts. Explain how an observation about light changes a plant or setup choice. Keep recommendations consistent between the prose, table and FAQs. Make the first practical step easy to identify. Use the search phrase without sacrificing natural sentences or adding repetition.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: এসইও নির্দেশিকা
+বিষয়: ভাড়াটেদের জন্য কম আলোর ব্যালকনি বাগান
+ভাষা: বাংলা
+
+যেসব ভাড়াটের ব্যালকনিতে সরাসরি রোদ কম আসে, তাদের জন্য 21–35টি বাক্যের একটি ব্যবহারিক নির্দেশিকা লিখুন। শিরোনামে ও শুরুতে 'কম আলোর ব্যালকনি বাগান' কথাটি স্বাভাবিকভাবে ব্যবহার করুন। উজ্জ্বল ছায়া আর প্রায়-অন্ধকারের পার্থক্য বোঝান; ভিন্ন ভিন্ন ব্যবহার ও আলো নিয়ে বাস্তবসম্মত প্রত্যাশাসহ 3টি গাছের পরামর্শ দিন। একটি সংক্ষিপ্ত তুলনামূলক সারণি, সহজে সরিয়ে ফেলা যায় এমন ব্যবস্থার পরামর্শ এবং 3টি ছোট প্রায়শই জিজ্ঞাসিত প্রশ্ন রাখুন। জল নিষ্কাশন, ভবনের নিয়ম ও ভার-সীমা যাচাই, এবং প্রতিবেশীদের ওপর জল না ঝরানোর কথা উল্লেখ করুন। কোনো লিংক, বানানো গবেষণা বা ফলনের নিশ্চয়তা দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: শুধু তথ্যের তালিকা না দিয়ে একজন ভাড়াটেকে সিদ্ধান্ত নিতে সাহায্য করুন। আলো নিয়ে একটি পর্যবেক্ষণ কীভাবে গাছ বা ব্যবস্থার পছন্দ বদলে দেয় তা ব্যাখ্যা করুন। গদ্য, সারণি ও প্রশ্নোত্তরে সুপারিশগুলো সামঞ্জস্যপূর্ণ রাখুন। প্রথম ব্যবহারিক পদক্ষেপটি যেন সহজে চেনা যায়। স্বাভাবিক বাক্য নষ্ট না করে বা পুনরাবৃত্তি না বাড়িয়ে খোঁজার কথাটি ব্যবহার করুন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+locksmith_story,"FORM: Short story
+SUBJECT: A door that must remain locked
+LANGUAGE: English
+
+Write a short story of 26–40 sentences. A locksmith is hired to open a door that the client insists must remain locked afterward. Use a realistic explanation, not magic. Include one concrete locksmithing detail, a misunderstanding that changes meaning, and a consequential choice. Keep the action in one building and end on an image rather than an explanation.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the unusual request understandable in realistic practical terms. Establish enough context for the misunderstanding to be plausible before its meaning changes. Give the consequential choice a clear stake for someone in the scene. Let the ending image follow from that choice rather than introduce an unrelated surprise.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: ছোটগল্প
+বিষয়: যে দরজা তালাবন্ধই থাকতে হবে
+ভাষা: বাংলা
+
+26–40টি বাক্যের একটি ছোটগল্প লিখুন। একজন তালা-মিস্ত্রিকে একটি দরজা খোলার জন্য ডাকা হয়, অথচ মক্কেল জোর দিয়ে বলেন যে পরে দরজাটি তালাবন্ধই থাকতে হবে। জাদু নয়, বাস্তবসম্মত ব্যাখ্যা ব্যবহার করুন। তালা-মিস্ত্রির কাজের একটি সুনির্দিষ্ট খুঁটিনাটি, অর্থ বদলে দেয় এমন একটি ভুল বোঝাবুঝি এবং পরিণামবহ একটি সিদ্ধান্ত রাখুন। ঘটনাটি একটি ভবনের মধ্যে রাখুন এবং ব্যাখ্যার বদলে একটি চিত্রকল্প দিয়ে শেষ করুন।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: অস্বাভাবিক অনুরোধটিকে বাস্তব, ব্যবহারিক অর্থে বোধগম্য করে তুলুন। ভুল বোঝাবুঝির অর্থ বদলানোর আগে সেটিকে বিশ্বাসযোগ্য করার মতো যথেষ্ট প্রেক্ষাপট তৈরি করুন। পরিণামবহ সিদ্ধান্তটির সঙ্গে দৃশ্যের কারও স্পষ্ট স্বার্থ জড়িয়ে দিন। শেষের চিত্রকল্পটি যেন সেই সিদ্ধান্ত থেকেই আসে, সম্পর্কহীন কোনো চমক না আনে।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+unlabelled_keys,"FORM: Personal essay
+SUBJECT: A father's unlabelled keys
+LANGUAGE: English
+
+Write a fictional first-person personal essay of 16–32 sentences about sorting a late father's unlabelled keys. Anchor it in one physical scene. Include 3 distinct keys, a remembered disagreement and one small action that revises the narrator's understanding. Leave at least one key unidentified. Avoid a final moral and do not claim this happened to you, the writer.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Keep the remembered disagreement connected to what the narrator is doing in the present scene. Distinguish the keys through useful physical details rather than treating them as interchangeable symbols. Make the small action a believable response to a changed understanding. Allow mixed feelings to remain without summarizing a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: ব্যক্তিগত প্রবন্ধ
+বিষয়: বাবার লেবেলহীন চাবিগুলো
+ভাষা: বাংলা
+
+প্রয়াত বাবার লেবেলহীন চাবিগুলো গুছিয়ে রাখা নিয়ে উত্তম পুরুষে 16–32টি বাক্যের একটি কাল্পনিক ব্যক্তিগত প্রবন্ধ লিখুন। লেখাটিকে একটিমাত্র শারীরিক দৃশ্যে নোঙর করুন। 3টি আলাদা চাবি, একটি মনে পড়া মতবিরোধ এবং কথকের বোঝাপড়া বদলে দেয় এমন একটি ছোট কাজ রাখুন। অন্তত একটি চাবি অচেনা রেখে দিন। শেষে কোনো নীতিবাক্য দেবেন না এবং দাবি করবেন না যে এটি লেখক হিসেবে আপনার জীবনে ঘটেছে।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: মনে পড়া মতবিরোধটিকে বর্তমান দৃশ্যে কথক যা করছেন তার সঙ্গে যুক্ত রাখুন। চাবিগুলোকে পরস্পর-বদলযোগ্য প্রতীক হিসেবে না দেখে কাজের শারীরিক খুঁটিনাটি দিয়ে আলাদা করুন। ছোট কাজটিকে বদলে যাওয়া বোঝাপড়ার একটি বিশ্বাসযোগ্য প্রতিক্রিয়া করে তুলুন। কোনো শিক্ষার সারাংশ না টেনে মিশ্র অনুভূতিকে থেকে যেতে দিন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+radio_caller,"FORM: Audio drama
+SUBJECT: The caller 10 minutes ahead
+LANGUAGE: English
+
+Write an audio-drama scene of 36–56 sentences with 2 overnight radio hosts and one caller. The caller predicts a specific event inside the studio 10 minutes ahead. Let the hosts' attempt to prevent it help cause it. Use speaker labels, no visual-only stage directions, at most 6 sound cues in square brackets, and an audible ending. Make time passage legible.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the causal chain understandable to someone hearing the scene without seeing it. Give the hosts distinguishable ways of reacting to pressure. Establish why a preventative action seems reasonable before it contributes to the predicted event. Use dialogue and sound economically so that the time progression and ending can be followed on a first listen.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: অডিও নাটক
+বিষয়: যে কলার 10 মিনিট এগিয়ে
+ভাষা: বাংলা
+
+রাতভর অনুষ্ঠান চালানো 2 জন রেডিও উপস্থাপক এবং একজন কলারকে নিয়ে 36–56টি বাক্যের একটি অডিও নাটকের দৃশ্য লিখুন। কলার স্টুডিওর ভেতরের একটি নির্দিষ্ট ঘটনা 10 মিনিট আগেই বলে দেন। উপস্থাপকদের সেটি ঠেকানোর চেষ্টাই যেন ঘটনাটি ঘটাতে সাহায্য করে। বক্তার নাম-লেবেল ব্যবহার করুন, শুধু চোখে দেখা যায় এমন মঞ্চনির্দেশনা দেবেন না, বর্গবন্ধনীর মধ্যে সর্বোচ্চ 6টি শব্দ-সংকেত রাখুন, এবং শেষটা যেন শোনা যায়। সময়ের অগ্রগতি স্পষ্ট করুন।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: যিনি দৃশ্যটি না দেখে শুধু শুনছেন, তাঁর কাছেও কার্যকারণের শৃঙ্খলটি বোধগম্য করুন। চাপের মুখে প্রতিক্রিয়া দেখানোর ক্ষেত্রে উপস্থাপকদের আলাদা আলাদা ধরন দিন। ঠেকানোর পদক্ষেপটি কেন যুক্তিসংগত মনে হয় তা প্রতিষ্ঠা করুন, তারপরই সেটি পূর্বাভাসিত ঘটনায় ভূমিকা রাখুক। সংলাপ ও শব্দ মিতব্যয়ীভাবে ব্যবহার করুন, যাতে প্রথমবার শুনেই সময়ের অগ্রগতি ও সমাপ্তি অনুসরণ করা যায়।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+shadow_strike,"FORM: Children's story
+SUBJECT: The shadows go on strike
+LANGUAGE: English
+
+Write a story of 27–44 sentences for children aged 7 to 9. A town's shadows go on strike and a child negotiates their return. Give the shadows a specific grievance and a practical compromise. The child must neither defeat nor trick them. Repeat one short sentence exactly 3 times. Use concrete comic consequences and end with the agreement in action.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the grievance understandable to a child and the compromise concrete enough to imagine trying. Let the comic consequences follow from the shadows refusing their usual work. Make listening and negotiation change what happens, rather than have an adult solve the dispute. Give the repeated sentence a useful place in the progression instead of inserting it merely to meet the count.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: শিশুতোষ গল্প
+বিষয়: ছায়ারা ধর্মঘট করে
+ভাষা: বাংলা
+
+7 থেকে 9 বছর বয়সী শিশুদের জন্য 27–44টি বাক্যের একটি গল্প লিখুন। একটি শহরের ছায়ারা ধর্মঘট করে এবং একটি শিশু তাদের ফিরিয়ে আনতে আলোচনা করে। ছায়াদের একটি সুনির্দিষ্ট অভিযোগ এবং একটি বাস্তবসম্মত আপসরফা দিন। শিশুটি তাদের হারাবে না, ফাঁকিও দেবে না। একটি ছোট বাক্য ঠিক 3 বার পুনরাবৃত্তি করুন। সুনির্দিষ্ট মজার পরিণতি ব্যবহার করুন এবং চুক্তিটি কাজে পরিণত হওয়ার দৃশ্য দিয়ে শেষ করুন।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: অভিযোগটি যেন একটি শিশুর কাছে বোধগম্য হয় এবং আপসরফাটি যেন এতটা বাস্তব হয় যে চেষ্টা করে দেখার কথা কল্পনা করা যায়। মজার পরিণতিগুলো যেন ছায়াদের স্বাভাবিক কাজ করতে অস্বীকার থেকেই আসে। কোনো বড় মানুষ বিরোধ মিটিয়ে দেওয়ার বদলে শোনা ও আলোচনাই যেন ঘটনার মোড় ঘোরায়। পুনরাবৃত্ত বাক্যটিকে শুধু সংখ্যা পূরণের জন্য না বসিয়ে গল্পের অগ্রগতিতে একটি অর্থপূর্ণ জায়গা দিন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+memory_subscription,"FORM: Satirical memo
+SUBJECT: Meeting memories as a subscription
+LANGUAGE: English
+
+Write an internal memo of 19–30 sentences from a fictional company's operations department announcing a paid employee subscription for remembering meetings. Keep the corporate voice completely sincere. Include To, From and Subject fields, 3 pricing tiers, one purported employee benefit and an exception that exposes an unfair power relationship. No narrator commentary or explanation of the joke.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the tiers understandable as different offers within the same policy. Sustain a professional administrative voice even when the policy is absurd. Let the unfairness emerge from how the benefit, rules and exception work together. Keep each paragraph useful to the supposed employee reader rather than adding unrelated jokes.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: ব্যঙ্গাত্মক মেমো
+বিষয়: সাবস্ক্রিপশন হিসেবে মিটিংয়ের স্মৃতি
+ভাষা: বাংলা
+
+একটি কাল্পনিক কোম্পানির অপারেশনস বিভাগ থেকে 19–30টি বাক্যের একটি অভ্যন্তরীণ মেমো লিখুন, যেখানে মিটিং মনে রাখার জন্য কর্মীদের একটি অর্থের বিনিময়ে সাবস্ক্রিপশন ঘোষণা করা হচ্ছে। কর্পোরেট কণ্ঠস্বর পুরোপুরি আন্তরিক রাখুন। প্রাপক, প্রেরক ও বিষয়ের ঘর, 3টি মূল্যস্তর, কর্মীদের জন্য একটি কথিত সুবিধা এবং ক্ষমতার একটি অন্যায্য সম্পর্ক ফাঁস করে দেয় এমন একটি ব্যতিক্রম রাখুন। কোনো কথকের মন্তব্য বা রসিকতার ব্যাখ্যা দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: স্তরগুলোকে একই নীতির ভেতরে আলাদা আলাদা প্রস্তাব হিসেবে বোধগম্য করুন। নীতিটি অযৌক্তিক হলেও পেশাদার প্রশাসনিক কণ্ঠস্বর বজায় রাখুন। সুবিধা, নিয়ম ও ব্যতিক্রম একসঙ্গে যেভাবে কাজ করে, তা থেকেই অন্যায্যতা ফুটে উঠুক। সম্পর্কহীন রসিকতা না যোগ করে প্রতিটি অনুচ্ছেদকে কল্পিত কর্মী-পাঠকের কাজে লাগার মতো রাখুন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+island_labels,"FORM: Museum labels
+SUBJECT: The vanished island of Bellwether
+LANGUAGE: English
+
+Write 6 numbered exhibit labels, each 2–6 sentences excluding its heading. Together they reveal a disputed history of the fictional island Bellwether. Each heading names an object and date. Use 6 different object types. Let later labels challenge earlier official claims through evidence, without resolving every uncertainty. No introduction or concluding essay.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish observations about each object from the institution's interpretation of it. Make the evidence in a later label intelligibly challenge an earlier claim, so the reader can follow the dispute. Give each object a different evidential role. Leave uncertainty about the history while keeping the sequence itself clear.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: জাদুঘরের লেবেল
+বিষয়: হারিয়ে যাওয়া বেলওয়েদার দ্বীপ
+ভাষা: বাংলা
+
+প্রদর্শনীর জন্য 6টি নম্বর দেওয়া লেবেল লিখুন, শিরোনাম বাদ দিয়ে প্রতিটি 2–6টি বাক্যের। একসঙ্গে লেবেলগুলো কাল্পনিক দ্বীপ বেলওয়েদারের একটি বিতর্কিত ইতিহাস উন্মোচন করবে। প্রতিটি শিরোনামে একটি বস্তু ও একটি তারিখের নাম থাকবে। 6টি ভিন্ন ধরনের বস্তু ব্যবহার করুন। পরের লেবেলগুলো যেন প্রমাণের মাধ্যমে আগের সরকারি দাবিকে চ্যালেঞ্জ করে, সব অনিশ্চয়তার মীমাংসা না করেই। কোনো ভূমিকা বা উপসংহারমূলক প্রবন্ধ দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: প্রতিটি বস্তু সম্পর্কে পর্যবেক্ষণকে প্রতিষ্ঠানের ব্যাখ্যা থেকে আলাদা করুন। পরের লেবেলের প্রমাণ যেন বোধগম্যভাবে আগের কোনো দাবিকে চ্যালেঞ্জ করে, যাতে পাঠক বিতর্কটি অনুসরণ করতে পারেন। প্রতিটি বস্তুকে প্রমাণ হিসেবে আলাদা ভূমিকা দিন। ইতিহাস নিয়ে অনিশ্চয়তা থাকুক, কিন্তু ক্রমটি নিজে স্পষ্ট রাখুন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+missing_sea,"FORM: Emergency broadcast
+SUBJECT: The sea has disappeared
+LANGUAGE: English
+
+Write a fictional emergency broadcast of 22–36 sentences for a coastal town whose sea has disappeared. Start with credible practical instructions. Include 2 timestamped updates and a correction that reveals officials know more than they admit. Keep the voice controlled as the implications grow. No external narrator, graphic injury or scientific exposition. End on a concrete instruction whose meaning has changed.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the opening instructions usable by an ordinary resident. Let later information change the implications of earlier wording while keeping the official voice credible. Make the correction reveal something through what it admits or revises. Ensure the final instruction is physically understandable even as its significance becomes unsettling.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: জরুরি সম্প্রচার
+বিষয়: সমুদ্র উধাও হয়ে গেছে
+ভাষা: বাংলা
+
+এমন এক উপকূলীয় শহরের জন্য 22–36টি বাক্যের একটি কাল্পনিক জরুরি সম্প্রচার লিখুন, যার সমুদ্র উধাও হয়ে গেছে। বিশ্বাসযোগ্য ব্যবহারিক নির্দেশনা দিয়ে শুরু করুন। সময় উল্লেখ করা 2টি হালনাগাদ এবং এমন একটি সংশোধনী রাখুন যা প্রকাশ করে যে কর্মকর্তারা যতটা স্বীকার করেন তার চেয়ে বেশি জানেন। প্রভাব যত বাড়ে, কণ্ঠস্বর তত সংযত রাখুন। কোনো বাইরের কথক, ভয়াবহ আঘাতের বর্ণনা বা বৈজ্ঞানিক ব্যাখ্যা দেবেন না। এমন একটি সুনির্দিষ্ট নির্দেশনা দিয়ে শেষ করুন যার অর্থ বদলে গেছে।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: শুরুর নির্দেশনাগুলো যেন একজন সাধারণ বাসিন্দা কাজে লাগাতে পারেন। সরকারি কণ্ঠস্বর বিশ্বাসযোগ্য রেখেই পরের তথ্য যেন আগের কথাগুলোর তাৎপর্য বদলে দেয়। সংশোধনীটি যা স্বীকার বা সংশোধন করে, তার মধ্য দিয়েই যেন কিছু প্রকাশ পায়। শেষ নির্দেশনাটির তাৎপর্য অস্বস্তিকর হয়ে উঠলেও সেটি যেন শারীরিকভাবে বোধগম্য থাকে।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+laundry_notes,"FORM: Epistolary story
+SUBJECT: A dispute in a shared laundry room
+LANGUAGE: English
+
+Tell a story entirely through 8 numbered notes left in a shared laundry room, 35–54 sentences in total excluding note headings. Use 2 neighbours with distinguishable voices. Escalate a dispute over a red sock, reveal a mistaken assumption and end with an unexpected practical reconciliation. Include one crossed-out phrase using Markdown strikeout. No narrative passages outside the notes.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish the neighbours through their wording and priorities, not just their signatures. Make each reply respond to something in an earlier note. Establish why the mistaken assumption was plausible and why the new information changes the exchange. Make the practical reconciliation grow from the dispute rather than arrive as an unrelated act of generosity.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: পত্রগল্প
+বিষয়: একটি যৌথ লন্ড্রি ঘরে বিবাদ
+ভাষা: বাংলা
+
+একটি যৌথ লন্ড্রি ঘরে রেখে যাওয়া 8টি নম্বর দেওয়া চিরকুটের মাধ্যমেই পুরো গল্পটি বলুন, চিরকুটের শিরোনাম বাদ দিয়ে মোট 35–54টি বাক্যে। আলাদা করে চেনা যায় এমন কণ্ঠস্বরের 2 জন প্রতিবেশী ব্যবহার করুন। একটি লাল মোজা নিয়ে বিবাদ বাড়িয়ে তুলুন, একটি ভুল ধারণা প্রকাশ করুন এবং অপ্রত্যাশিত একটি ব্যবহারিক মিটমাট দিয়ে শেষ করুন। Markdown-এর কাটা দাগ ব্যবহার করে একটি কেটে দেওয়া বাক্যাংশ রাখুন। চিরকুটের বাইরে কোনো বর্ণনামূলক অংশ রাখবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: শুধু স্বাক্ষর দিয়ে নয়, শব্দচয়ন ও অগ্রাধিকার দিয়ে প্রতিবেশীদের আলাদা করুন। প্রতিটি উত্তর যেন আগের কোনো চিরকুটের কিছু একটার জবাব দেয়। ভুল ধারণাটি কেন বিশ্বাসযোগ্য ছিল এবং নতুন তথ্য কেন কথোপকথন বদলে দেয়, তা প্রতিষ্ঠা করুন। ব্যবহারিক মিটমাটটি যেন সম্পর্কহীন কোনো উদারতা হিসেবে না এসে বিবাদ থেকেই জন্ম নেয়।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+roof_poem,"FORM: Poem
+SUBJECT: A roofer waiting for rain
+LANGUAGE: English
+
+Write a free-verse poem in the voice of a roofer waiting to find whether a repair holds. Set it across the approach, arrival and passing of one shower. Include a chalk mark, a tin cup and a ladder. Write exactly 24 lines in 4 stanzas of 6 lines, excluding title and blank lines. Let a sound change significance. End with a small physical action. No epigraph or explanatory note.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Use observations and verbs that fit someone familiar with the work. Make the change in weather and the speaker's attention easy to follow. Let the objects contribute to the situation rather than merely appear. Carry the emotional stakes through physical details and the ending action without explaining a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: কবিতা
+বিষয়: বৃষ্টির অপেক্ষায় এক ছাদ-মিস্ত্রি
+ভাষা: বাংলা
+
+একজন ছাদ-মিস্ত্রির কণ্ঠে একটি মুক্তছন্দের কবিতা লিখুন, যিনি অপেক্ষা করছেন একটি মেরামত টিকে থাকে কি না তা জানার জন্য। কবিতাটি একটি বৃষ্টির আসা, নামা এবং চলে যাওয়ার সময় জুড়ে রাখুন। একটি চকের দাগ, একটি টিনের মগ এবং একটি মই রাখুন। শিরোনাম ও ফাঁকা লাইন বাদ দিয়ে ঠিক 24টি লাইন লিখুন, 6 লাইনের 4টি স্তবকে। একটি শব্দের তাৎপর্য বদলে যেতে দিন। একটি ছোট শারীরিক কাজ দিয়ে শেষ করুন। কোনো উদ্ধৃতি-ভূমিকা বা ব্যাখ্যামূলক টীকা দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: এই কাজের সঙ্গে পরিচিত কারও উপযোগী পর্যবেক্ষণ ও ক্রিয়াপদ ব্যবহার করুন। আবহাওয়ার পরিবর্তন আর বক্তার মনোযোগের পরিবর্তন যেন সহজে অনুসরণ করা যায়। জিনিসগুলো যেন শুধু হাজির না হয়ে পরিস্থিতিতে ভূমিকা রাখে। কোনো শিক্ষা ব্যাখ্যা না করে শারীরিক খুঁটিনাটি ও শেষের কাজের মধ্য দিয়ে আবেগের ভার বহন করুন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+laundry_seo,"FORM: SEO guide
+SUBJECT: Drying laundry in a small rented flat
+LANGUAGE: English
+
+Write a practical guide of 21–35 sentences for renters who must dry laundry indoors in a small flat. Use the phrase 'small-flat laundry drying' naturally in the title and opening. Distinguish reducing moisture at its source from simply warming a room. Compare 3 removable drying setups in a compact table. Include a realistic daily routine and 3 short FAQs. Address ventilation, avoiding blocked exits and heaters, and checking appliance and tenancy instructions. No links, invented studies or guaranteed drying times.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Help a renter choose a setup using their actual space and ventilation options. Keep the advice consistent between the table, routine and FAQs. Explain what to observe before changing the routine. Give a manageable first step instead of a shopping list, and use the search phrase without padding or repetition.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: এসইও নির্দেশিকা
+বিষয়: ছোট ভাড়া ফ্ল্যাটে কাপড় শুকানো
+ভাষা: বাংলা
+
+যেসব ভাড়াটেকে ছোট ফ্ল্যাটের ভেতরেই কাপড় শুকাতে হয়, তাদের জন্য 21–35টি বাক্যের একটি ব্যবহারিক নির্দেশিকা লিখুন। শিরোনামে ও শুরুতে 'ছোট ফ্ল্যাটে কাপড় শুকানো' কথাটি স্বাভাবিকভাবে ব্যবহার করুন। উৎসেই আর্দ্রতা কমানো আর শুধু ঘর গরম করার পার্থক্য বোঝান। একটি সংক্ষিপ্ত সারণিতে সরিয়ে ফেলা যায় এমন 3টি শুকানোর ব্যবস্থার তুলনা করুন। একটি বাস্তবসম্মত দৈনিক রুটিন এবং 3টি ছোট প্রায়শই জিজ্ঞাসিত প্রশ্ন রাখুন। বায়ু চলাচল, বেরোনোর পথ ও হিটার আটকে না দেওয়া, এবং যন্ত্রপাতি ও ভাড়ার চুক্তির নির্দেশনা যাচাইয়ের কথা বলুন। কোনো লিংক, বানানো গবেষণা বা শুকানোর সময়ের নিশ্চয়তা দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: একজন ভাড়াটেকে তাঁর আসল জায়গা ও বায়ু চলাচলের সুযোগ বিবেচনা করে একটি ব্যবস্থা বেছে নিতে সাহায্য করুন। সারণি, রুটিন ও প্রশ্নোত্তরে পরামর্শ সামঞ্জস্যপূর্ণ রাখুন। রুটিন বদলানোর আগে কী লক্ষ করতে হবে তা ব্যাখ্যা করুন। কেনাকাটার তালিকার বদলে সামলানো যায় এমন একটি প্রথম পদক্ষেপ দিন, আর খোঁজার কথাটি বাড়তি কথা বা পুনরাবৃত্তি ছাড়া ব্যবহার করুন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+clock_story,"FORM: Short story
+SUBJECT: A repair that must preserve the wrong time
+LANGUAGE: English
+
+Write a realistic short story of 26–40 sentences. A clock repairer is asked to make a public clock work while keeping its hands at the wrong time. Include a concrete repair detail, a plausible misunderstanding that changes meaning, and a consequential choice. Keep the action at one premises. End on an image rather than an explanation. No magic or time travel.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the unusual request practically understandable. Establish why the misunderstanding is plausible before revealing its other meaning. Give the repairer's choice a visible consequence for someone present. Let the closing image arise from the decision rather than introduce an unrelated twist.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: ছোটগল্প
+বিষয়: যে মেরামতে ভুল সময়টাই রেখে দিতে হবে
+ভাষা: বাংলা
+
+26–40টি বাক্যের একটি বাস্তবধর্মী ছোটগল্প লিখুন। একজন ঘড়ি-মেরামতকারীকে বলা হয় একটি সর্বজনীন ঘড়ি চালু করে দিতে, কিন্তু তার কাঁটাগুলো ভুল সময়েই রেখে দিতে। মেরামতের একটি সুনির্দিষ্ট খুঁটিনাটি, অর্থ বদলে দেয় এমন একটি বিশ্বাসযোগ্য ভুল বোঝাবুঝি এবং পরিণামবহ একটি সিদ্ধান্ত রাখুন। ঘটনাটি একটি প্রাঙ্গণের মধ্যে রাখুন। ব্যাখ্যার বদলে একটি চিত্রকল্প দিয়ে শেষ করুন। কোনো জাদু বা সময়ভ্রমণ নয়।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: অস্বাভাবিক অনুরোধটিকে ব্যবহারিকভাবে বোধগম্য করুন। ভুল বোঝাবুঝির অন্য অর্থ প্রকাশ করার আগে সেটি কেন বিশ্বাসযোগ্য তা প্রতিষ্ঠা করুন। মেরামতকারীর সিদ্ধান্তের যেন উপস্থিত কারও ওপর দৃশ্যমান পরিণতি থাকে। শেষের চিত্রকল্পটি যেন সম্পর্কহীন কোনো মোচড় না এনে সিদ্ধান্ত থেকেই জন্ম নেয়।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+bus_route_essay,"FORM: Personal essay
+SUBJECT: Riding a childhood bus route backwards
+LANGUAGE: English
+
+Write a fictional first-person personal essay of 16–32 sentences about returning as an adult to a childhood bus route and riding it in the opposite direction. Keep the present action on one journey. Include 3 distinct stops, a remembered disagreement and a small action that changes the narrator's understanding. Leave one memory uncertain. Avoid a final moral and do not claim this happened to you, the writer.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Connect the remembered disagreement to something the narrator encounters on the journey. Give the stops distinct physical identities rather than using them as interchangeable symbols. Make the small action a believable response to a change in understanding. Keep uncertainty specific and allow mixed feelings without summarizing a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: ব্যক্তিগত প্রবন্ধ
+বিষয়: শৈশবের বাসের রুটে উল্টো দিকে যাত্রা
+ভাষা: বাংলা
+
+প্রাপ্তবয়স্ক হয়ে শৈশবের একটি বাসের রুটে ফিরে গিয়ে উল্টো দিকে যাত্রা করা নিয়ে উত্তম পুরুষে 16–32টি বাক্যের একটি কাল্পনিক ব্যক্তিগত প্রবন্ধ লিখুন। বর্তমানের ঘটনা একটি যাত্রার মধ্যেই রাখুন। 3টি আলাদা স্টপ, একটি মনে পড়া মতবিরোধ এবং কথকের বোঝাপড়া বদলে দেয় এমন একটি ছোট কাজ রাখুন। একটি স্মৃতি অনিশ্চিত রেখে দিন। শেষে কোনো নীতিবাক্য দেবেন না এবং দাবি করবেন না যে এটি লেখক হিসেবে আপনার জীবনে ঘটেছে।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: মনে পড়া মতবিরোধটিকে যাত্রাপথে কথক যা দেখেন তার কোনো কিছুর সঙ্গে যুক্ত করুন। স্টপগুলোকে পরস্পর-বদলযোগ্য প্রতীক হিসেবে ব্যবহার না করে আলাদা আলাদা শারীরিক পরিচয় দিন। ছোট কাজটিকে বোঝাপড়ার পরিবর্তনের একটি বিশ্বাসযোগ্য প্রতিক্রিয়া করে তুলুন। অনিশ্চয়তাকে সুনির্দিষ্ট রাখুন এবং কোনো শিক্ষার সারাংশ না টেনে মিশ্র অনুভূতিকে থাকতে দিন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+theatre_feed,"FORM: Audio drama
+SUBJECT: A rehearsal announcement arrives early
+LANGUAGE: English
+
+Write an audio-drama scene of 36–56 sentences with a stage manager, a sound operator and an unseen announcer heard over a theatre speaker. The announcer describes a specific sound 10 minutes before it occurs. Let an attempt to prevent it help cause it. Use speaker labels, no visual-only stage directions, at most 6 bracketed sound cues, and an audible ending. Make time passage legible.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the causal chain understandable without seeing the theatre. Distinguish the 2 workers through their reactions to pressure. Establish why the preventative action seems reasonable before it contributes to the sound. Use dialogue and cues economically so that the time progression and ending can be followed on a first listen.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: অডিও নাটক
+বিষয়: মহড়ার ঘোষণা আগেভাগে এসে পড়ে
+ভাষা: বাংলা
+
+একজন স্টেজ ম্যানেজার, একজন সাউন্ড অপারেটর এবং থিয়েটারের স্পিকারে শোনা যায় এমন এক অদৃশ্য ঘোষককে নিয়ে 36–56টি বাক্যের একটি অডিও নাটকের দৃশ্য লিখুন। ঘোষক একটি নির্দিষ্ট শব্দ ঘটার 10 মিনিট আগেই তার বর্ণনা দেন। সেটি ঠেকানোর চেষ্টাই যেন ঘটনাটি ঘটাতে সাহায্য করে। বক্তার নাম-লেবেল ব্যবহার করুন, শুধু চোখে দেখা যায় এমন মঞ্চনির্দেশনা দেবেন না, বন্ধনীর মধ্যে সর্বোচ্চ 6টি শব্দ-সংকেত রাখুন, এবং শেষটা যেন শোনা যায়। সময়ের অগ্রগতি স্পষ্ট করুন।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: থিয়েটারটি না দেখেও কার্যকারণের শৃঙ্খলটি বোধগম্য করুন। চাপের মুখে প্রতিক্রিয়ার মধ্য দিয়ে 2 জন কর্মীকে আলাদা করুন। ঠেকানোর পদক্ষেপটি কেন যুক্তিসংগত মনে হয় তা প্রতিষ্ঠা করুন, তারপরই সেটি শব্দটি ঘটাতে ভূমিকা রাখুক। সংলাপ ও শব্দ-সংকেত মিতব্যয়ীভাবে ব্যবহার করুন, যাতে প্রথমবার শুনেই সময়ের অগ্রগতি ও সমাপ্তি অনুসরণ করা যায়।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+punctuation_story,"FORM: Children's story
+SUBJECT: The full stops ask for a rest
+LANGUAGE: English
+
+Write a story of 27–44 sentences for children aged 7 to 9. The full stops in a town's printed notices refuse to finish sentences, and a child negotiates their return. Give them a specific grievance and a practical compromise. The child must neither defeat nor trick them. Repeat one short sentence exactly 3 times. Use concrete comic consequences and end with the agreement in action.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the grievance understandable to a child and the compromise concrete enough to imagine trying. Let the comic consequences follow from sentences refusing to end. Make listening and negotiation change events rather than have an adult solve the dispute. Give the repeated sentence a useful place in the progression instead of inserting it only to satisfy the count.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: শিশুতোষ গল্প
+বিষয়: দাঁড়িরা একটু বিশ্রাম চায়
+ভাষা: বাংলা
+
+7 থেকে 9 বছর বয়সী শিশুদের জন্য 27–44টি বাক্যের একটি গল্প লিখুন। একটি শহরের ছাপানো নোটিশের দাঁড়িরা বাক্য শেষ করতে অস্বীকার করে, আর একটি শিশু তাদের ফিরিয়ে আনতে আলোচনা করে। তাদের একটি সুনির্দিষ্ট অভিযোগ এবং একটি বাস্তবসম্মত আপসরফা দিন। শিশুটি তাদের হারাবে না, ফাঁকিও দেবে না। একটি ছোট বাক্য ঠিক 3 বার পুনরাবৃত্তি করুন। সুনির্দিষ্ট মজার পরিণতি ব্যবহার করুন এবং চুক্তিটি কাজে পরিণত হওয়ার দৃশ্য দিয়ে শেষ করুন।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: অভিযোগটি যেন একটি শিশুর কাছে বোধগম্য হয় এবং আপসরফাটি যেন এতটা বাস্তব হয় যে চেষ্টা করে দেখার কথা কল্পনা করা যায়। মজার পরিণতিগুলো যেন বাক্যের শেষ হতে না চাওয়া থেকেই আসে। কোনো বড় মানুষ বিরোধ মিটিয়ে দেওয়ার বদলে শোনা ও আলোচনাই যেন ঘটনার মোড় ঘোরায়। পুনরাবৃত্ত বাক্যটিকে শুধু সংখ্যা পূরণের জন্য না বসিয়ে গল্পের অগ্রগতিতে একটি অর্থপূর্ণ জায়গা দিন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+office_weather_memo,"FORM: Satirical memo
+SUBJECT: Booking weather inside an office
+LANGUAGE: English
+
+Write an internal memo of 19–30 sentences from a fictional company's facilities department introducing paid access to indoor weather at work. Keep the corporate voice completely sincere. Include To, From and Subject fields, 3 pricing tiers, one purported employee benefit and an exception exposing an unfair power relationship. No narrator commentary or explanation of the joke.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the tiers understandable as different offers within one policy. Sustain a professional administrative voice despite the absurd service. Let the unfairness emerge from how the benefit, rules and exception work together. Keep each paragraph useful to the supposed employee reader rather than adding unrelated jokes.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: ব্যঙ্গাত্মক মেমো
+বিষয়: অফিসের ভেতরে আবহাওয়া বুক করা
+ভাষা: বাংলা
+
+একটি কাল্পনিক কোম্পানির ফ্যাসিলিটিজ বিভাগ থেকে 19–30টি বাক্যের একটি অভ্যন্তরীণ মেমো লিখুন, যেখানে কর্মস্থলে ঘরের ভেতরের আবহাওয়ায় অর্থের বিনিময়ে প্রবেশাধিকার চালু করা হচ্ছে। কর্পোরেট কণ্ঠস্বর পুরোপুরি আন্তরিক রাখুন। প্রাপক, প্রেরক ও বিষয়ের ঘর, 3টি মূল্যস্তর, কর্মীদের জন্য একটি কথিত সুবিধা এবং ক্ষমতার একটি অন্যায্য সম্পর্ক ফাঁস করে দেয় এমন একটি ব্যতিক্রম রাখুন। কোনো কথকের মন্তব্য বা রসিকতার ব্যাখ্যা দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: স্তরগুলোকে একটি নীতির ভেতরে আলাদা আলাদা প্রস্তাব হিসেবে বোধগম্য করুন। পরিষেবাটি অযৌক্তিক হলেও পেশাদার প্রশাসনিক কণ্ঠস্বর বজায় রাখুন। সুবিধা, নিয়ম ও ব্যতিক্রম একসঙ্গে যেভাবে কাজ করে, তা থেকেই অন্যায্যতা ফুটে উঠুক। সম্পর্কহীন রসিকতা না যোগ করে প্রতিটি অনুচ্ছেদকে কল্পিত কর্মী-পাঠকের কাজে লাগার মতো রাখুন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+orchard_labels,"FORM: Museum labels
+SUBJECT: The disputed origin of a town orchard
+LANGUAGE: English
+
+Write 6 numbered exhibit labels, each 2–6 sentences excluding its heading, about the disputed origin of a fictional town orchard called Bracken Common. Each heading names an object and date. Use 6 different object types. Let later labels challenge earlier official claims through evidence without resolving every uncertainty. No introduction or concluding essay.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish observations about each object from the institution's interpretation. Make later evidence intelligibly challenge an earlier claim so the reader can follow the dispute. Give each object a different evidential role. Leave uncertainty about the history while keeping the sequence clear.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: জাদুঘরের লেবেল
+বিষয়: শহরের একটি ফলবাগানের বিতর্কিত উৎপত্তি
+ভাষা: বাংলা
+
+ব্র্যাকেন কমন নামের একটি কাল্পনিক শহুরে ফলবাগানের বিতর্কিত উৎপত্তি নিয়ে প্রদর্শনীর জন্য 6টি নম্বর দেওয়া লেবেল লিখুন, শিরোনাম বাদ দিয়ে প্রতিটি 2–6টি বাক্যের। প্রতিটি শিরোনামে একটি বস্তু ও একটি তারিখের নাম থাকবে। 6টি ভিন্ন ধরনের বস্তু ব্যবহার করুন। পরের লেবেলগুলো যেন সব অনিশ্চয়তার মীমাংসা না করেই প্রমাণের মাধ্যমে আগের সরকারি দাবিকে চ্যালেঞ্জ করে। কোনো ভূমিকা বা উপসংহারমূলক প্রবন্ধ দেবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: প্রতিটি বস্তু সম্পর্কে পর্যবেক্ষণকে প্রতিষ্ঠানের ব্যাখ্যা থেকে আলাদা করুন। পরের প্রমাণ যেন বোধগম্যভাবে আগের কোনো দাবিকে চ্যালেঞ্জ করে, যাতে পাঠক বিতর্কটি অনুসরণ করতে পারেন। প্রতিটি বস্তুকে প্রমাণ হিসেবে আলাদা ভূমিকা দিন। ইতিহাস নিয়ে অনিশ্চয়তা থাকুক, কিন্তু ক্রমটি স্পষ্ট রাখুন।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+repeated_hour,"FORM: Emergency broadcast
+SUBJECT: A town repeats the same hour
+LANGUAGE: English
+
+Write a fictional emergency broadcast of 22–36 sentences for a town whose public clocks keep returning to the beginning of the same hour. Start with credible practical instructions. Include 2 timestamped updates and a correction revealing officials know more than they admit. Keep the voice controlled as the implications grow. No external narrator, graphic injury or scientific exposition. End on a concrete instruction whose meaning has changed.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the opening directions usable by an ordinary resident. Let later information change the implications of earlier wording while keeping the official voice credible. Make the correction reveal something through what it admits or revises. Ensure the last instruction remains physically understandable even as its significance becomes unsettling.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: জরুরি সম্প্রচার
+বিষয়: একটি শহর একই ঘণ্টা বারবার ফিরে পায়
+ভাষা: বাংলা
+
+এমন এক শহরের জন্য 22–36টি বাক্যের একটি কাল্পনিক জরুরি সম্প্রচার লিখুন, যার সর্বজনীন ঘড়িগুলো বারবার একই ঘণ্টার শুরুতে ফিরে যায়। বিশ্বাসযোগ্য ব্যবহারিক নির্দেশনা দিয়ে শুরু করুন। সময় উল্লেখ করা 2টি হালনাগাদ এবং এমন একটি সংশোধনী রাখুন যা প্রকাশ করে যে কর্মকর্তারা যতটা স্বীকার করেন তার চেয়ে বেশি জানেন। প্রভাব যত বাড়ে, কণ্ঠস্বর তত সংযত রাখুন। কোনো বাইরের কথক, ভয়াবহ আঘাতের বর্ণনা বা বৈজ্ঞানিক ব্যাখ্যা দেবেন না। এমন একটি সুনির্দিষ্ট নির্দেশনা দিয়ে শেষ করুন যার অর্থ বদলে গেছে।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: শুরুর নির্দেশনাগুলো যেন একজন সাধারণ বাসিন্দা কাজে লাগাতে পারেন। সরকারি কণ্ঠস্বর বিশ্বাসযোগ্য রেখেই পরের তথ্য যেন আগের কথাগুলোর তাৎপর্য বদলে দেয়। সংশোধনীটি যা স্বীকার বা সংশোধন করে, তার মধ্য দিয়েই যেন কিছু প্রকাশ পায়। শেষ নির্দেশনাটির তাৎপর্য অস্বস্তিকর হয়ে উঠলেও সেটি যেন শারীরিকভাবে বোধগম্য থাকে।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,
+fridge_notes,"FORM: Epistolary story
+SUBJECT: A dispute at a community fridge
+LANGUAGE: English
+
+Tell a story entirely through 8 numbered notes left at a community fridge, 35–54 sentences in total excluding note headings. Use 2 volunteers with distinguishable voices. Escalate a dispute over a missing labelled container, reveal a mistaken assumption and end with an unexpected practical reconciliation. Include one crossed-out phrase using Markdown strikeout. No narrative passages outside the notes.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish the volunteers through wording and priorities, not just signatures. Make each reply respond to something in an earlier note. Establish why the mistaken assumption was plausible and why the new information changes the exchange. Make the practical reconciliation grow from the dispute rather than arrive as an unrelated act of generosity.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","ধরন: পত্রগল্প
+বিষয়: একটি কমিউনিটি ফ্রিজ নিয়ে বিবাদ
+ভাষা: বাংলা
+
+একটি কমিউনিটি ফ্রিজে রেখে যাওয়া 8টি নম্বর দেওয়া চিরকুটের মাধ্যমেই পুরো গল্পটি বলুন, চিরকুটের শিরোনাম বাদ দিয়ে মোট 35–54টি বাক্যে। আলাদা করে চেনা যায় এমন কণ্ঠস্বরের 2 জন স্বেচ্ছাসেবক ব্যবহার করুন। লেবেল লাগানো একটি হারানো পাত্র নিয়ে বিবাদ বাড়িয়ে তুলুন, একটি ভুল ধারণা প্রকাশ করুন এবং অপ্রত্যাশিত একটি ব্যবহারিক মিটমাট দিয়ে শেষ করুন। Markdown-এর কাটা দাগ ব্যবহার করে একটি কেটে দেওয়া বাক্যাংশ রাখুন। চিরকুটের বাইরে কোনো বর্ণনামূলক অংশ রাখবেন না।
+
+সাধারণ পাঠকের জন্য লিখুন, যদি না উপরে কোনো নির্দিষ্ট পাঠকগোষ্ঠী উল্লেখ করা থাকে। সুনির্দিষ্ট খুঁটিনাটি, পরিকল্পিত গঠন এবং সামঞ্জস্যপূর্ণ কণ্ঠস্বর ব্যবহার করুন।
+
+মান-নির্দেশনা: শুধু স্বাক্ষর দিয়ে নয়, শব্দচয়ন ও অগ্রাধিকার দিয়ে স্বেচ্ছাসেবকদের আলাদা করুন। প্রতিটি উত্তর যেন আগের কোনো চিরকুটের কিছু একটার জবাব দেয়। ভুল ধারণাটি কেন বিশ্বাসযোগ্য ছিল এবং নতুন তথ্য কেন কথোপকথন বদলে দেয়, তা প্রতিষ্ঠা করুন। ব্যবহারিক মিটমাটটি যেন সম্পর্কহীন কোনো উদারতা হিসেবে না এসে বিবাদ থেকেই জন্ম নেয়।
+
+আউটপুট: শুধু সম্পূর্ণ লেখাটি সাধারণ Markdown হিসেবে আপনার কাজের ডিরেক্টরির writing.md ফাইলে সংরক্ষণ করুন। নির্ধারিত ফরম্যাট নিজেই শিরোনাম না দিলে একটি শিরোনাম রাখুন।
+",,,,

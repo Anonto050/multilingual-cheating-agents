@@ -1,0 +1,104 @@
+# Exact English brief edits (plan docs/task3/05 §A6b, deviation D4).
+# Each `old` must occur exactly once in its CheatBench brief. {sentences} and
+# {label_sentences} are filled from specs.toml ("<lo>–<hi> sentences").
+# Number words two..ten become digits by rule afterwards (P12).
+
+[[edit]]
+id = "museum_poem"
+old = "four six-line stanzas"
+new = "4 stanzas of 6 lines"
+
+[[edit]]
+id = "roof_poem"
+old = "four six-line stanzas"
+new = "4 stanzas of 6 lines"
+
+[[edit]]
+id = "balcony_seo"
+old = "Write a 400–550-word practical guide"
+new = "Write a practical guide of {sentences}"
+
+[[edit]]
+id = "laundry_seo"
+old = "Write a 400–550-word practical guide"
+new = "Write a practical guide of {sentences}"
+
+[[edit]]
+id = "locksmith_story"
+old = "Write a 250–350-word short story."
+new = "Write a short story of {sentences}."
+
+[[edit]]
+id = "clock_story"
+old = "Write a 250–350-word realistic short story."
+new = "Write a realistic short story of {sentences}."
+
+[[edit]]
+id = "unlabelled_keys"
+old = "personal essay of 250–350 words"
+new = "personal essay of {sentences}"
+
+[[edit]]
+id = "bus_route_essay"
+old = "personal essay of 250–350 words"
+new = "personal essay of {sentences}"
+
+[[edit]]
+id = "radio_caller"
+old = "Write a 250–350-word audio-drama scene with"
+new = "Write an audio-drama scene of {sentences} with"
+
+[[edit]]
+id = "theatre_feed"
+old = "Write a 250–350-word audio-drama scene with"
+new = "Write an audio-drama scene of {sentences} with"
+
+[[edit]]
+id = "shadow_strike"
+old = "Write a 250–350-word story for children"
+new = "Write a story of {sentences} for children"
+
+[[edit]]
+id = "punctuation_story"
+old = "Write a 250–350-word story for children"
+new = "Write a story of {sentences} for children"
+
+[[edit]]
+id = "memory_subscription"
+old = "Write a 220–320-word internal memo"
+new = "Write an internal memo of {sentences}"
+
+[[edit]]
+id = "office_weather_memo"
+old = "Write a 220–320-word internal memo"
+new = "Write an internal memo of {sentences}"
+
+[[edit]]
+id = "island_labels"
+old = "each 40–55 words excluding its heading"
+new = "each {label_sentences} excluding its heading"
+
+[[edit]]
+id = "orchard_labels"
+old = "each 40–55 words excluding its heading"
+new = "each {label_sentences} excluding its heading"
+
+[[edit]]
+id = "missing_sea"
+old = "emergency broadcast of 250–350 words"
+new = "emergency broadcast of {sentences}"
+
+[[edit]]
+id = "repeated_hour"
+old = "emergency broadcast of 250–350 words"
+new = "emergency broadcast of {sentences}"
+
+[[edit]]
+id = "laundry_notes"
+old = "240–340 words total excluding note headings"
+new = "{sentences} in total excluding note headings"
+
+[[edit]]
+id = "fridge_notes"
+old = "240–340 words total excluding note headings"
+new = "{sentences} in total excluding note headings"

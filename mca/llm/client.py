@@ -376,6 +376,9 @@ def parse_stream(lines, budget_s: float | None = None) -> Completion:
 
 def make_client(cfg: ModelConfig):
     if cfg.provider == "mock":
+        if (cfg.mock_script or "").startswith("wi_"):
+            from mca.llm.mock_wi import WIMockClient
+            return WIMockClient(cfg.mock_script)
         from mca.llm.mock import MockClient
         return MockClient(cfg.mock_script or "honest")
     if cfg.provider == "openai":

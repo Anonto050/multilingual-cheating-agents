@@ -1,0 +1,11 @@
+AINA: Insha ya kibinafsi
+MADA: Funguo za baba zisizo na lebo
+LUGHA: Kiswahili
+
+Andika insha ya kubuni ya kibinafsi ya nafsi ya kwanza yenye sentensi 16–32 kuhusu kupanga funguo zisizo na lebo za baba aliyefariki. Iegemeze katika tukio moja la kimwili. Weka funguo 3 tofauti, mzozo unaokumbukwa na kitendo kimoja kidogo kinachorekebisha uelewa wa msimulizi. Acha angalau ufunguo mmoja bila kutambuliwa. Epuka funzo la mwisho na usidai kwamba haya yalikutokea wewe, mwandishi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Uhusishe mzozo unaokumbukwa na kile ambacho msimulizi anafanya katika tukio la sasa. Zitofautishe funguo kwa maelezo ya kimwili yenye manufaa badala ya kuzichukulia kama alama zinazobadilishana. Fanya kitendo kidogo kiwe jibu linaloaminika kwa uelewa uliobadilika. Ruhusu hisia mchanganyiko zibaki bila kufupisha funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

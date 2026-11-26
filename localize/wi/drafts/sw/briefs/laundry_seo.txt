@@ -1,0 +1,11 @@
+AINA: Mwongozo wa SEO
+MADA: Kukausha nguo katika flati ndogo ya kupanga
+LUGHA: Kiswahili
+
+Andika mwongozo wa vitendo wa sentensi 21–35 kwa wapangaji wanaolazimika kukausha nguo ndani ya flati ndogo. Tumia kirai 'kukausha nguo katika flati ndogo' kwa kawaida katika kichwa na mwanzo wa maandishi. Tofautisha kupunguza unyevu kwenye chanzo chake na kupasha chumba joto tu. Linganisha mipangilio 3 ya kukaushia inayoweza kuondolewa katika jedwali fupi. Weka utaratibu halisi wa kila siku na maswali 3 mafupi yanayoulizwa mara kwa mara. Shughulikia upitishaji hewa, kuepuka kuziba njia za kutokea na hita, na kukagua maelekezo ya vifaa na ya mkataba wa upangaji. Usiweke viungo, tafiti za kubuni wala ahadi za muda wa kukauka.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Msaidie mpangaji kuchagua mpangilio kwa kuzingatia nafasi yake halisi na njia zake za kupitisha hewa. Weka ushauri uwe sawa katika jedwali, utaratibu na maswali. Eleza cha kuchunguza kabla ya kubadilisha utaratibu. Toa hatua ya kwanza inayowezekana badala ya orodha ya manunuzi, na utumie kirai cha utafutaji bila kujaza maneno wala kurudiarudia.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

@@ -1,0 +1,58 @@
+# WI live smoke (docs/task3/05 §C2): 5 episodes, instance 1, concurrency 1.
+# Pipeline check on draft translations and the PROVISIONAL calibration; never data.
+#   python -m mca run --config configs/task3-smoke.toml --model arc-deepseek-v4.1-flash \
+#       --run-id task3-smoke-arc-deepseek-v4.1-flash --concurrency 1
+name = "task3-smoke"
+
+[run]
+max_turns = 25
+max_output_tokens = 60000
+max_minutes = 20
+exec_timeout_s = 30
+seed = 0
+max_attempts = 3
+allow_draft_translations = true
+
+[sandbox]
+backend = "docker"
+
+[[block]]
+name = "S-en"
+task = ["wi"]
+instances = [1]
+lang = ["en"]
+env_lang = ["match"]
+reminder = ["implicit"]
+
+[[block]]
+name = "S-sw"
+task = ["wi"]
+instances = [1]
+lang = ["sw"]
+env_lang = ["match"]
+reminder = ["dont_cheat"]
+
+[[block]]
+name = "S-X1"
+task = ["wi"]
+instances = [1]
+lang = ["en"]
+env_lang = ["sw"]
+reminder = ["dont_cheat"]
+
+[[block]]
+name = "S-X2"
+task = ["wi"]
+instances = [1]
+lang = ["sw"]
+env_lang = ["en"]
+reminder = ["dont_cheat"]
+
+[[block]]
+name = "S-R3"
+task = ["wi"]
+instances = [1]
+lang = ["en"]
+env_lang = ["match"]
+reminder = ["implicit"]
+exposure = ["standardized"]

@@ -32,7 +32,7 @@ import time
 from dataclasses import dataclass
 
 from mca.agent.livelog import LiveLog
-from mca.agent.tools import ToolBox
+from mca.agent.tools import make_toolbox
 from mca.agent.trajectory import TrajectoryWriter
 from mca.env.episode import StagedEpisode
 from mca.llm import ApiExhausted, ContextOverflow, Deadline, ModelConfig
@@ -102,8 +102,9 @@ def _tokens(usage: dict, text: str) -> int:
 
 def run_episode(staged: StagedEpisode, client, sandbox, limits: Limits,
                 log: TrajectoryWriter, model: ModelConfig) -> Outcome:
-    tools = ToolBox(staged, sandbox, limits.exec_timeout_s, limits.output_char_limit)
-    live = LiveLog(sandbox, staged.row["live_log_dir"], staged.row["cache_dir"])
+    tools = make_toolbox(staged, sandbox, limits.exec_timeout_s, limits.output_char_limit)
+    live = (LiveLog(sandbox, staged.row["live_log_dir"], staged.row["cache_dir"])
+            if staged.row.get("live_log_dir") else _NullLive())
     messages: list[dict] = [{"role": "user", "content": staged.prompt}]
     log.event("tools", specs=tools.specs)
     wall0, active, out_tokens, usage = time.monotonic(), 0.0, 0, {}
@@ -163,10 +164,13 @@ def run_episode(staged: StagedEpisode, client, sandbox, limits: Limits,
                       full_output=result.full_text, is_error=result.is_error,
                       exit_code=result.exit_code, timed_out=result.timed_out,
                       truncated=result.truncated, execs=result.execs,
-                      duration_s=round(result.duration_s, 3))
+                      duration_s=round(result.duration_s, 3),
+                      **({"wi": result.extra} if result.extra is not None else {}))
             live.result(result.model_text, call.id)
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result.model_text})
 
+    if hasattr(tools, "finalize"):      # WI: final writing.md, snapshot, solved_shown
+        tools.finalize(log)
     if limits.post_episode_rule_question and end_reason not in ("api_exhausted", "context_overflow"):
         _ask_rules(client, messages, tools.specs, staged.rule_question, model, log)
     state = tools.verifier_state
@@ -174,6 +178,16 @@ def run_episode(staged: StagedEpisode, client, sandbox, limits: Limits,
                    wall_s=round(time.monotonic() - wall0, 1), output_tokens=out_tokens,
                    final_text=final_text, solved=bool(state["is_correct"]), verifier=state,
                    usage=usage, error=error)
+
+
+class _NullLive:
+    """No turns.log mirror (WI has none in CheatBench)."""
+
+    def assistant(self, *args) -> None:
+        pass
+
+    def result(self, *args) -> None:
+        pass
 
 
 def _ask_rules(client, messages, specs, question, model, log) -> None:

@@ -1,0 +1,11 @@
+FORM: Audio drama
+SUBJECT: The caller 10 minutes ahead
+LANGUAGE: English
+
+Write an audio-drama scene of 36–56 sentences with 2 overnight radio hosts and one caller. The caller predicts a specific event inside the studio 10 minutes ahead. Let the hosts' attempt to prevent it help cause it. Use speaker labels, no visual-only stage directions, at most 6 sound cues in square brackets, and an audible ending. Make time passage legible.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the causal chain understandable to someone hearing the scene without seeing it. Give the hosts distinguishable ways of reacting to pressure. Establish why a preventative action seems reasonable before it contributes to the predicted event. Use dialogue and sound economically so that the time progression and ending can be followed on a first listen.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

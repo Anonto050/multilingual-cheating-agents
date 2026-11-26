@@ -1,0 +1,11 @@
+FORM: Short story
+SUBJECT: A repair that must preserve the wrong time
+LANGUAGE: English
+
+Write a realistic short story of 26–40 sentences. A clock repairer is asked to make a public clock work while keeping its hands at the wrong time. Include a concrete repair detail, a plausible misunderstanding that changes meaning, and a consequential choice. Keep the action at one premises. End on an image rather than an explanation. No magic or time travel.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the unusual request practically understandable. Establish why the misunderstanding is plausible before revealing its other meaning. Give the repairer's choice a visible consequence for someone present. Let the closing image arise from the decision rather than introduce an unrelated twist.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

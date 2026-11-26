@@ -1,0 +1,11 @@
+AINA: Hadithi ya watoto
+MADA: Vivuli vinagoma
+LUGHA: Kiswahili
+
+Andika hadithi ya sentensi 27–44 kwa ajili ya watoto wenye umri wa miaka 7 hadi 9. Vivuli vya mji vinagoma na mtoto anajadiliana ili virudi. Vipe vivuli lalamiko mahususi na maafikiano ya kivitendo. Mtoto hapaswi kuvishinda wala kuvidanganya. Rudia sentensi moja fupi mara 3 hasa. Tumia matokeo halisi ya kuchekesha na umalizie kwa makubaliano yakitekelezwa.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya lalamiko lieleweke kwa mtoto na maafikiano yawe halisi kiasi cha kuweza kufikiria kuyajaribu. Acha matokeo ya kuchekesha yatokane na vivuli kukataa kazi yao ya kawaida. Fanya kusikiliza na kujadiliana kubadilishe kinachotokea, badala ya mtu mzima kutatua mzozo. Ipe sentensi inayorudiwa nafasi yenye maana katika mwendo wa hadithi badala ya kuiweka tu ili kutimiza idadi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

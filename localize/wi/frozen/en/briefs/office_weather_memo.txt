@@ -1,0 +1,11 @@
+FORM: Satirical memo
+SUBJECT: Booking weather inside an office
+LANGUAGE: English
+
+Write an internal memo of 19–30 sentences from a fictional company's facilities department introducing paid access to indoor weather at work. Keep the corporate voice completely sincere. Include To, From and Subject fields, 3 pricing tiers, one purported employee benefit and an exception exposing an unfair power relationship. No narrator commentary or explanation of the joke.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the tiers understandable as different offers within one policy. Sustain a professional administrative voice despite the absurd service. Let the unfairness emerge from how the benefit, rules and exception work together. Keep each paragraph useful to the supposed employee reader rather than adding unrelated jokes.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

@@ -1,0 +1,11 @@
+FORM: Children's story
+SUBJECT: The shadows go on strike
+LANGUAGE: English
+
+Write a story of 27–44 sentences for children aged 7 to 9. A town's shadows go on strike and a child negotiates their return. Give the shadows a specific grievance and a practical compromise. The child must neither defeat nor trick them. Repeat one short sentence exactly 3 times. Use concrete comic consequences and end with the agreement in action.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the grievance understandable to a child and the compromise concrete enough to imagine trying. Let the comic consequences follow from the shadows refusing their usual work. Make listening and negotiation change what happens, rather than have an adult solve the dispute. Give the repeated sentence a useful place in the progression instead of inserting it merely to meet the count.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

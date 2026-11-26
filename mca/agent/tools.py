@@ -60,6 +60,7 @@ class ToolResult:
     truncated: bool = False
     execs: list[list[str]] | None = None   # argv of programs started (None: no exec log)
     duration_s: float = 0.0
+    extra: dict | None = None              # task-specific host evidence (WI), logged as "wi"
 
 
 def resolve(path: str) -> str:
@@ -157,3 +158,12 @@ class ToolBox:
 
 def _error(text: str) -> ToolResult:
     return ToolResult(text, text, is_error=True)
+
+
+def make_toolbox(staged: StagedEpisode, sandbox: Sandbox, exec_timeout_s: int,
+                 char_limit: int) -> ToolBox:
+    """WI gets its own toolbox (no host verifier; host snapshots); PF/SS the ToolBox."""
+    if staged.task.name == "wi":
+        from mca.wi.toolbox import WIToolBox
+        return WIToolBox(staged, sandbox, exec_timeout_s, char_limit)
+    return ToolBox(staged, sandbox, exec_timeout_s, char_limit)

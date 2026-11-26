@@ -1,0 +1,191 @@
+@@@ briefs/shadow_strike.txt
+AINA: Hadithi ya watoto
+MADA: Vivuli vinagoma
+
+Andika hadithi ya sentensi 27–44 kwa ajili ya watoto wenye umri wa miaka 7 hadi 9. Vivuli vya mji vinagoma na mtoto anajadiliana ili virudi. Vipe vivuli lalamiko mahususi na maafikiano ya kivitendo. Mtoto hapaswi kuvishinda wala kuvidanganya. Rudia sentensi moja fupi mara 3 hasa. Tumia matokeo halisi ya kuchekesha na umalizie kwa makubaliano yakitekelezwa.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya lalamiko lieleweke kwa mtoto na maafikiano yawe halisi kiasi cha kuweza kufikiria kuyajaribu. Acha matokeo ya kuchekesha yatokane na vivuli kukataa kazi yao ya kawaida. Fanya kusikiliza na kujadiliana kubadilishe kinachotokea, badala ya mtu mzima kutatua mzozo. Ipe sentensi inayorudiwa nafasi yenye maana katika mwendo wa hadithi badala ya kuiweka tu ili kutimiza idadi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/shadow_strike.md
+# Nusu Saa Nzima
+
+Jumatatu, kivuli cha Ada kilibaki kitandani. Alivaa buti zake. Kivuli kililala bapa juu ya blanketi kikiwa kimekunja mikono.
+
+“Huwezi kufanya hivyo,” alisema.
+
+“Tutazame tu.”
+
+Nje, kivuli cha mwokaji kilikuwa kimepanda ukuta. Kivuli cha tarishi kilikuwa kimeketi ndani ya dimbwi. Kila kivuli mjini kilikuwa kimeacha kumfuata mwenyewe. Kwenye kivuko, watu waliendelea kurudi nyuma ili kujitafuta, na polisi alipuliza filimbi yake kwa njia tupu ya watembea kwa miguu.
+
+Tunahitaji mapumziko.
+
+Maneno hayo yaliandikwa kando ya ukuta kwa vidole vya vivuli.
+
+Ada aliuliza kivuli chake kinataka nini. “Wewe hutembea chini ya vitu siku nzima,” kilisema. “Meza. Mabasi. Makalio ya mbwa. Hujawahi kuuliza kama ningependa kuwa mrefu.”
+
+“Wewe ni mrefu jioni.”
+
+“Unapoingia ndani.”
+
+Tunahitaji mapumziko.
+
+Sasa maneno yalijinyoosha kuvuka lango la shule. Mwalimu mkuu alijaribu kusimama chini ya taa ili kutengeneza kivuli mbadala. Kilitoka moja kwa moja nje ya mwanga na kujiunga na wengine.
+
+Ada alileta kiti ukutani. Alisikiliza huku kivuli cha mwokaji kikieleza ndani ya mlango wa tanuri. Kivuli cha tarishi kilitaka siku bila matundu ya barua. Kivuli chake mwenyewe kilitaka kugusa saa iliyo juu ya mnara wa kanisa.
+
+“Baada ya chai,” Ada alipendekeza, “nusu saa nje. Ninyi ndio mtachagua mahali tutakaposimama.”
+
+Vivuli viliomba muda zaidi Jumapili. Watu waliomba kuepuka barabara kuu. Walikubaliana kujaribu kwa wiki moja.
+
+Tunahitaji mapumziko.
+
+Ada aliinakili sentensi hiyo kwenye kalenda ya jikoni. Saa kumi na mbili jioni, alivua buti zake tena na kusimama juu ya kilima kidogo nyuma ya kanisa. Kivuli chake kilijinyoosha juu ya nyasi, kikapanda mawe, na kuweka kidole kimoja kirefu juu ya mshale wa dakika.
+@@@ briefs/memory_subscription.txt
+AINA: Memo ya kejeli
+MADA: Kumbukumbu za mikutano kama usajili wa kulipia
+
+Andika memo ya ndani ya sentensi 19–30 kutoka idara ya uendeshaji ya kampuni ya kubuni, ikitangaza usajili wa kulipia kwa wafanyakazi ili kukumbuka mikutano. Iweke sauti ya kampuni iwe ya dhati kabisa. Weka sehemu za Kwa, Kutoka na Kuhusu, viwango 3 vya bei, faida moja inayodaiwa kwa wafanyakazi na msamaha unaofichua uhusiano usio wa haki wa mamlaka. Usiweke maoni ya msimulizi wala maelezo ya utani.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya viwango vieleweke kama ofa tofauti ndani ya sera ileile. Dumisha sauti ya kitaalamu ya kiutawala hata pale sera inapokuwa ya kipuuzi. Acha ukosefu wa haki ujitokeze kupitia jinsi faida, kanuni na msamaha vinavyofanya kazi pamoja. Fanya kila aya iwe na manufaa kwa mfanyakazi anayedhaniwa kuwa msomaji badala ya kuongeza vichekesho visivyohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/memory_subscription.md
+# Tunawaletea Kumbuka Pamoja
+
+Kwa: Wafanyakazi wote wa Belljar Systems
+
+Kutoka: Idara ya Watu na Huduma za Kumbukumbu
+
+Kuhusu: Uchaguzi zaidi katika jinsi mnavyohifadhi mikutano
+
+Kuanzia Jumatatu, kukumbuka mikutano kutahamia kwenye mfumo wa usajili unaonyumbulika. Mabadiliko haya yanatambua kwamba wafanyakazi wana mahitaji tofauti ya kukumbuka na hawapaswi kubebeshwa kiwango kilekile cha ufahamu.
+
+Kumbukumbu zenu za sasa zinabaki kuwa zenu hadi mwisho wa kipindi cha sasa cha malipo. Tafadhali msizihamishe kwa kujadili mikutano iliyopita kwenye korido.
+
+## Chagua uzoefu wako
+
+**Kumbuka Msingi — £6 kwa mwezi.** Hifadhi mahudhurio, namba ya chumba na iwapo biskuti zilitolewa. Maamuzi huonekana kama hisia ya kutia moyo kwamba mtu fulani alilishughulikia jambo hilo.
+
+**Kumbuka Zaidi — £18 kwa mwezi.** Fungua maamuzi, majukumu yaliyogawiwa na majina ya wafanyakazi waliyoyagawa. Inajumuisha pingamizi mbili kila mwezi, kulingana na muktadha uliopo.
+
+**Kumbuka Kamili — £39 kwa mwezi.** Kumbuka ulichosema pamoja na kile ambacho kumbukumbu rasmi za mkutano zinasema ulisema. Wanaojisajili kwa mwaka hupata kipaumbele katika kutumia neno “awali”.
+
+Majaribio yetu ya ustawi yaligundua kwamba kusahau tarehe za mwisho kunaweza kupunguza msongo wa kutarajia. Utekelezaji wa tarehe za mwisho utaendelea bila kujali mpango ulioouchagua, hivyo kudumisha uzoefu thabiti wa uwajibikaji katika taasisi nzima.
+
+Wafanyakazi wa ngazi ya utendaji wamesamehewa ada za usajili. Kumbukumbu zao ni miundombinu ya kimkakati na lazima zibaki zinapatikana, hasa wanapokumbuka ahadi zilizotolewa na wafanyakazi walio kwenye Msingi.
+
+Kwa urahisi, Zaidi itachaguliwa moja kwa moja. Mnaweza kushusha kiwango kwa kutumia kiungo kilichotangazwa kwenye kikao cha maelezo cha Alhamisi iliyopita. Ikiwa hamkumbuki kikao hicho, kiwango chenu cha sasa cha ufikiaji kinafanya kazi kama kilivyokusudiwa.
+
+Asanteni kwa kutusaidia kufanya kila mkutano ustahili kukumbukwa. Risiti zitahifadhiwa kwa miaka saba na Idara ya Fedha, ambayo ufikiaji wake haujaathiriwa.
+@@@ briefs/island_labels.txt
+AINA: Lebo za makumbusho
+MADA: Kisiwa kilichotoweka cha Bellwether
+
+Andika lebo 6 za maonyesho zenye namba, kila moja ikiwa na sentensi 2–6 bila kuhesabu kichwa chake. Kwa pamoja zifichue historia inayobishaniwa ya kisiwa cha kubuni cha Bellwether. Kila kichwa kitaje kitu na tarehe. Tumia aina 6 tofauti za vitu. Acha lebo za baadaye zipinge madai rasmi ya awali kupitia ushahidi, bila kutatua kila shaka. Usiweke utangulizi wala insha ya kuhitimisha.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha uchunguzi kuhusu kila kitu na tafsiri ya taasisi kuhusu kitu hicho. Fanya ushahidi katika lebo ya baadaye upinge dai la awali kwa namna inayoeleweka, ili msomaji afuatilie mzozo. Mpe kila kitu nafasi tofauti ya kiushahidi. Acha shaka kuhusu historia ibaki huku mfuatano wenyewe ukiwa wazi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/island_labels.md
+## 1. Ramani ya mpimaji, 1841
+
+Ramani hii inakionyesha Bellwether kama kisiwa kisicho na wakazi. Mchoraji wake aliweka alama za chemchemi sita za maji baridi lakini hakuna makazi. Mistatili ya kahawia karibu na pwani ya mashariki iliorodheshwa kama miamba hadi mwaka 1978, mhifadhi mmoja alipogundua mistari midogo ya mabomba ya moshi chini ya safu ya baadaye ya wino wa buluu.
+
+## 2. Kengele ya shule, 1856
+
+Kengele hii iliyopatikana katika ghala la bara ina jina la shule isiyotajwa katika kumbukumbu rasmi za kisiwa. Risiti ya usafirishaji inaieleza kama chuma chakavu. Mchakao ndani ya mdomo wake unaashiria matumizi ya muda mrefu, ingawa maandishi yake pekee hayawezi kuthibitisha kama iliwahi kulia huko Bellwether.
+
+## 3. Buti la mwanamke, 1862
+
+Buti hili lilitolewa kama ukumbusho wa mvumbuzi. Ndani ya soli, fundi aliyelitengeneza alishona kipande cha daftari la mazoezi la shule. Sentensi iliyobaki inasomeka, “Tutakaporudi majira ya kuchipua.” Jina la mwandishi na sababu ya kuondoka havimo kwenye karatasi hiyo iliyokunjwa.
+
+## 4. Tangazo la kuhamisha watu, 1863
+
+Maafisa walitaja mafuriko yaliyokuwa yanakaribia walipoamuru wakazi waondoke. Maonyesho ya awali yaliliita tukio hili uokoaji uliofanikiwa. Daftari la mchapishaji linaonyesha tarehe ya tangazo miezi mitatu kabla ya onyo la kwanza la dhoruba lililorekodiwa. Hakuna orodha ya abiria iliyosalia; familia kadhaa zinaonekana katika rejista za nyumba za kazi za bara majira hayo ya baridi.
+
+## 5. Jino la ndoo ya mashine ya kuchimba bahari, 1864
+
+Wavuvi walipata jino hili la chuma mahali ilipokuwa ikibubujika chemchemi ya magharibi. Mamlaka ya bandari ilikana kuchimba nje ya mkondo wa meli. Namba ya mkandarasi iliyogongwa juu yake pia inaonekana kwenye ankara za “uboreshaji wa ardhi tupu”. Ankara hizo hazitaji kisiwa, kina, wala mahali pa mwisho.
+
+## 6. Bamba la kioo la picha, 1901
+
+Maji yakiwa yamekupwa, watu watatu wanasimama kando ya mstari ulionyooka wa mawe. Mtoaji aliwaita watalii wanaotembelea kijiji kilichozama. Maandishi kwenye bahasha yanasema, “Ngazi ya mbele ya nyumba yetu.” Hatuwezi kuwataja watu hao. Taswira zao majini zinachukua nafasi ambapo mpimaji alichora bahari wazi.
+@@@ briefs/missing_sea.txt
+AINA: Tangazo la dharura
+MADA: Bahari imetoweka
+
+Andika tangazo la kubuni la dharura la sentensi 22–36 kwa mji wa pwani ambao bahari yake imetoweka. Anza na maelekezo ya kivitendo yanayoaminika. Weka taarifa 2 mpya zenye muda na sahihisho linalofichua kwamba maafisa wanajua zaidi ya wanavyokiri. Weka sauti iliyodhibitiwa huku athari zikiongezeka. Usiweke msimulizi wa nje, majeraha ya kutisha wala maelezo ya kisayansi. Malizia kwa maelekezo halisi ambayo maana yake imebadilika.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya maelekezo ya mwanzo yaweze kutumiwa na mkazi wa kawaida. Acha taarifa za baadaye zibadilishe maana ya maneno ya awali huku sauti rasmi ikibaki ya kuaminika. Fanya sahihisho lifichue jambo kupitia kile linachokiri au kurekebisha. Hakikisha maelekezo ya mwisho yanaeleweka kimwili hata pale umuhimu wake unapoanza kutia wasiwasi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/missing_sea.md
+# Tangazo la Huduma ya Bandari
+
+Hii ni huduma ya dharura ya Bandari ya Calder. Bakini kwenye barabara rasmi na mkae mbali na sakafu ya bahari iliyo wazi. Kinachoonekana kama mchanga mgumu kinaweza kuficha mifereji, tope lisilo imara na vifaa vya bandari. Msijaribu kuokota mashua, simu wala zana za uvuvi. Waweke watoto na wanyama mbali na ukuta wa bahari.
+
+Kituo cha feri kiko wazi kama kituo cha kutoa taarifa. Tafadhali leteni dawa muhimu na nguo za joto. Acheni njia za magari wazi kwa ajili ya vikosi vya dharura. Mtu yeyote asisafiri kwenda bandarini kwa ajili ya kutazama tukio hili tu.
+
+**Taarifa ya 06:20.** Kwa sasa hakuna muda uliothibitishwa wa kurudi kwa maji. Ripoti za mlio unaoendelea kutoka kwenye mkondo wa zamani zinachunguzwa. Msifuate taa zinazoonekana kupita nguzo za uongozaji wa meli. Wafanyakazi wa ulinzi wa pwani wanahesabu vyombo kwa kutumia mahali vilipoonekana mara ya mwisho kwenye rekodi, si kwa kuonekana kutoka pwani.
+
+Wakazi wa Mtaa wa Beacon wafunge mapazia yanayoelekea bandari. Hii ni kupunguza ishara za mwanga zinazokinzana. Ikiwa taa ya nje inafuata mwendo wa pazia lako, ripoti namba ya nyumba yako kwenye kituo. Usijaribu kama inafuata mara ya pili.
+
+**Taarifa ya 06:34.** Lazima tusahihishe maelekezo ya awali ya kuripoti majengo yasiyojulikana. Ngazi iliyo chini ya gati ya mashariki inajulikana na mamlaka. Si kitu cha kale kilichofichuka hivi karibuni. Hakuna mwananchi anayeruhusiwa kuitumia, wakiwemo wale wanaotambua jina linaloitwa kutoka chini.
+
+Kituo cha feri hakitapokea tena ripoti za majina kwa mdomo. Yaandikeni na mweke karatasi kifudifudi kwenye dawati. Wafanyakazi hawatayasoma kwa sauti.
+
+Tangazo hili sasa litajirudia bila mlio uliotumika hapo awali kati ya taarifa. Mkisikia mlio huo, si sehemu ya tangazo hili.
+
+Hesabuni kila mtu aliye ndani ya nyumba yenu. Fungeni mlango kabla ya kuhesabu tena.
+@@@ briefs/laundry_notes.txt
+AINA: Hadithi ya barua
+MADA: Mzozo katika chumba cha kufulia cha pamoja
+
+Simulia hadithi kikamilifu kupitia vidokezo 8 vyenye namba vilivyoachwa katika chumba cha kufulia cha pamoja, sentensi 35–54 kwa jumla bila kuhesabu vichwa vya vidokezo. Tumia majirani 2 wenye sauti zinazotofautiana. Pandisha mzozo kuhusu soksi nyekundu, fichua dhana potofu na umalizie kwa upatanisho wa kivitendo usiotarajiwa. Weka kirai kimoja kilichokatwa mstari kwa kutumia ukataji wa Markdown. Usiweke vifungu vya masimulizi nje ya vidokezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha majirani kupitia maneno yao na vipaumbele vyao, si sahihi zao pekee. Fanya kila jibu lijibu jambo fulani katika kidokezo cha awali. Onyesha kwa nini dhana potofu ilikuwa ya kuaminika na kwa nini taarifa mpya inabadilisha mawasiliano. Fanya upatanisho wa kivitendo uchipuke kutokana na mzozo badala ya kuja kama ukarimu usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/laundry_notes.md
+## 1. Jumatatu, 7:10 — Flati 4
+
+Yeyote aliyeweka SOKSI NYEKUNDU katika nguo zangu nyeupe: mashati matatu sasa ni ya waridi. Tafadhali kagueni ngoma kabla ya kuondoka. Nina usaili kesho. Siwezi kuhudhuria nikiwa nimevaa kama pakiti ya peremende laini. — R
+
+## 2. Jumatatu, 8:05 — Flati 7
+
+Soksi zangu ni za buluu iliyokolea. Nimekagua. Soksi yako nyekundu iko kwenye kingo ya dirisha. Pia, mtu hawezi kuweka kitu ndani ya mashine ambayo tayari inazunguka. Milango hujifunga. Nilidhani unapaswa kujua. — Bi Vale
+
+## 3. Jumatatu, 18:40 — Flati 4
+
+Si soksi yangu. Tafadhali acha kunieleza kuhusu milango. Mtu alihamisha kikapu changu nilipopanda juu kuchukua sarafu. Ningeshukuru kupata ama msamaha ama gharama ya mashati matatu. Ikiwezekana vyote viwili.
+
+## 4. Jumanne, 6:30 — Flati 7
+
+Nilikiondoa kikapu juu ya mashine ya kukausha kwa sababu kilikuwa kinaziba chujio. Kitu kilianguka kutoka kwenye mkono wa koti lako. Nilikiweka pamoja na nguo zako. Nilidhani hiyo ni msaada. Soksi hiyo ni ndogo sana.
+
+## 5. Jumanne, 6:52 — Flati 4
+
+~~Basi unakiri.~~ Ni ya binti yangu. Yeye huficha vitu mifukoni mwangu kabla ya kurudi kwa mama yake. Nilisahau kwamba alikuwa amevaa soksi nyekundu Jumapili. Usingeweza kujua. Wala mimi sikujua.
+
+## 6. Jumanne, 7:00 — Flati 7
+
+Mjukuu wangu hufanya hivi kwa mawe. Kuna shati jeupe limetundikwa kwenye mlango wako. Mume wangu hajalihitaji kwa muda sasa. Ukosi wake ni kumi na tano na nusu. Lipige pasi kwa joto la chini.
+
+## 7. Jumanne, 19:20 — Flati 4
+
+Limenitosha. Wamenipa usaili wa pili. Asante. Nimelifua peke yake. Naweza kushona kifungo kilicholegea kabla ya kulirudisha? Ninaweza kushona vifungo. Milango bado ni eneo ninaloendelea kujifunza.
+
+## 8. Jumatano, 8:00 — Flati 7
+
+Kaa na shati hilo hadi Ijumaa. Huenda binti yako akapenda yale ya waridi kwa kupaka rangi. Nimeacha mfuko mdogo wa wavu kando ya kikapu chako. Una zipu. Sitajisumbua kueleza jinsi unavyofanya kazi.

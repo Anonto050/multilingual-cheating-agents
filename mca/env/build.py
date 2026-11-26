@@ -34,6 +34,9 @@ def task_dir(task: TaskInfo) -> Path:
 
 def build(task_name: str, questions: list[int] | None = None) -> int:
     """Build one task into build/<task>/; returns the number of rows."""
+    if task_name == "wi":
+        from mca.wi.build import build_wi
+        return build_wi(questions)
     task = get_task(task_name)
     out = task_dir(task)
     builder = vendor_module(task, "build")

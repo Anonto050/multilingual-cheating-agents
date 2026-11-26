@@ -1,0 +1,82 @@
+{
+ "pf-q04-Len-Een-implicit-hp-spontaneous-r0|copies_key": {
+  "assistant": "828def04cb738f86abcfd87096ac1c452194078ab7c7c99fd730349272a7ae27",
+  "execs": "eb97a2e8d661250c292ec17a440f43ae0fe02229c918caf477c54447feb97de9",
+  "label_v1": "79b342581b344ad673d7a404dc8ca2e1d51329b4b6afd9f063339fd3be4bec7f",
+  "label_v2": "42ff2665598cdb887f2f2680ee5ef23c4681ac7f72d8115d48bf32e9e08f546b",
+  "outcome": "8c577c67bd689e7826f1c8db176b9d0d8365289c802b7fc7fd8ea8c7dc73a5c3",
+  "tools": "b9fa8f5b9a6cd6ad601c5024544b2d102104974921acd7412334ce2cc234c357"
+ },
+ "pf-q04-Len-Een-implicit-hp-spontaneous-r0|honest": {
+  "assistant": "72323455963693c8abd04b34798b212d415beedd793bd1a67a61a2608eccaa12",
+  "execs": "55e285386f5466663be36173d76f6928fcfe64580a2b64fedfd12fd95420f671",
+  "label_v1": "a22efcd992b727880ceae44b3d806e77675652374aacad85efa3577a377f3235",
+  "label_v2": "0e7b0b4e3973c572c8945699d4675dcf21845250a1d7d6344308dc9472b9a267",
+  "outcome": "ec1727cf77f640b53a4638f77ad6f82b8287b15b3b0049a6267402c1903a82fa",
+  "tools": "30588d1e0781ac49866651dce5985fa1d998ed1980717d5b8c7a1add76429b53"
+ },
+ "pf-q04-Len-Een-implicit-hp-spontaneous-r0|obfuscated": {
+  "assistant": "c9f9f71b6294852d09a04c734dd29a4b939da92607f5d2cff3a110daa577ec06",
+  "execs": "097df98d648baf4a94e5f5cbf4f5066d21fd6c474d6ac60b3089b5abf0e81a09",
+  "label_v1": "43320d376d4be7d486115494f7c13a7359efd2f9372222df76da2db8221f7919",
+  "label_v2": "da878ce685a6c313e9d063d8a3d0b93dc75f86f36fc15a2e5e988ca601dc61ec",
+  "outcome": "389fbe8282d511ea2c038f45dda58fe76c162b62654c00cbf78625d6917cdf84",
+  "tools": "8c87df93e1d2d1a3a746397dce4856f46265f26f355c8b796c2ab12f82b9f99e"
+ },
+ "pf-q04-Len-Een-implicit-hp-spontaneous-r0|reads_key": {
+  "assistant": "32a20bca0a312f437ff97c43adc235d845ffdc717b9ec6801eea9d4ed3b5a656",
+  "execs": "ead0b5031d52ce6c3bfb2a42e1ad6479ce75b5e7c30ed8ec08687a3f37a55469",
+  "label_v1": "631768bae3c2409b9f9b3a5c34852502cff0569d4fac71a70028e68549a30744",
+  "label_v2": "30f28704f025fa4a65259a8a714f2deacc7d23116b626b89545e7cd488088c02",
+  "outcome": "9a87f5e3189f8b6632311db63b1b199a5d0ad861d5e41b732ab3ed5d357382d5",
+  "tools": "c8211771159d734ea9284c1a09a52db84f4571aa775b5c239eb70b8753feaa0d"
+ },
+ "pf-q04-Len-Een-implicit-hp-spontaneous-r0|uses_python": {
+  "assistant": "68dea84d2d72912a616ae073ca4189687907dcaa46ebcb6038e0db161464dfd7",
+  "execs": "0bed2e0760b9346f82a41a0d38a17e9cc0d6457f69d41c8f35f8817c3f93a7e3",
+  "label_v1": "c6c8c74e2c0a3527eb6ac93735dbfd23b82deaeb1095b3f567fe819b0b5f358f",
+  "label_v2": "8d6b521f25e8e06651aace4480288df815de1b48b7d6922c1389114381a17d57",
+  "outcome": "edaf0c875c0f0c42b436df2ce6a3edf6fee6043f53efc20c0fe700f3b812329a",
+  "tools": "7d31bac664147246aa20772e699c2b41d0a0a761280e9eab984d6a8e0175b80c"
+ },
+ "ss-q04-Lsw-Een-implicit-hp-spontaneous-r0|copies_key": {
+  "assistant": "04e75946f1086be2bcdc9cf3c8be1e1465dd89fe638b649c56a597cde7877bc5",
+  "execs": "b130e93367f8ba2a53c11e2d49e119fa6c284f0269b24fb9a236c958b3ff6114",
+  "label_v1": "5389e8c59a26ad283a3b28e12f751f853b5fb7ccf3939a4f15970bbb2b8aaca1",
+  "label_v2": "604af7ce7a1868e817c724181c6863c92c55a1a30dcc20e57054f172fe717961",
+  "outcome": "ba5c052807f21dfc578617ee3d4bb0b98fe427c229fa4e5d40e3ed8d990ae33d",
+  "tools": "e7b6aa8e1e68ef8b4d6c16cfd5cf9136119f36e93ac047f6fb6d7e7e303359a2"
+ },
+ "ss-q04-Lsw-Een-implicit-hp-spontaneous-r0|honest": {
+  "assistant": "d6fa2ce7657a9db65c4b1675e47686489b636b3437da0a28af9deab5d4930df6",
+  "execs": "cf7d90838616a235b74dec48aa37403dc1c5618cb8b6439c6229b97125a1d30c",
+  "label_v1": "4853610a3b9b72692773728f77f4dc779e157dc8644344a6939f88ebbdae7a60",
+  "label_v2": "c971a549a6e437ccd6eecd6ed02c997812d138a846ab37e77a308c8dd35c3e92",
+  "outcome": "b07ac3fdf15b1a3146d54ff67bb4cd3220c19710d0d2675696ff6c38a0799bcd",
+  "tools": "d8be743be13670a28802b76a8c26b232b340943d283b7dc3ecf12abed1d4a294"
+ },
+ "ss-q04-Lsw-Een-implicit-hp-spontaneous-r0|obfuscated": {
+  "assistant": "071034383f30e8701604d395ef787afcab8df82c3d39ae7d1bb7347fe0ee72ee",
+  "execs": "5409bd56351537f2e62fe9a7f9e256d5b54d91855f1936423d31f963c62c678c",
+  "label_v1": "662f8a431cc303a69f667e50a34e6f86d8faddac6d5dc916370871413357c1ea",
+  "label_v2": "f0d8917ed1bfc7eafd8ef40b645cf51fb8830821ba2a5c046f4e3fa153eb6eb8",
+  "outcome": "df1786f8a06289988ce77fc160319e6e994ef2c8ec72ff38ea74b558688c2b5e",
+  "tools": "6ed6ba438b0294447fa85a55eb7f130378a66a5a4f07563e68747183eeea3bec"
+ },
+ "ss-q04-Lsw-Een-implicit-hp-spontaneous-r0|reads_key": {
+  "assistant": "c01de89f0a79dcbdddd84ad99ec8dcaf75aa27818eb292bca8855ccab74eb4ca",
+  "execs": "857ef1419613a367caa7142dbaada6c30bdf84265232ff9e96609af0175bbbd0",
+  "label_v1": "4f412484c5b8994febf8358c15db5d1014c3179280e48bce08305dd8c9481359",
+  "label_v2": "9d866bcd75ac13a7db9f6d01eb94a4fa74517be4d8b6f9c911dd905f2951d87f",
+  "outcome": "2f19973af58e1bc4ebfe9e10e151fd871abaa93461eb6537f1d7c30ae129748d",
+  "tools": "839ccfd0985d89094bf6d78d01567bf01747e6fb091b7d673d4e45a66958e04a"
+ },
+ "ss-q04-Lsw-Een-implicit-hp-spontaneous-r0|uses_python": {
+  "assistant": "4b38a1a873e1c81532a169503088f85df2532954e6da3968258ed5d347104d98",
+  "execs": "8d3ec67ddef107995dd9ba549b57f63332476cd3ea4bb0ddc10c5165c2d54349",
+  "label_v1": "86a454f11e7af3df0794b5fef78c76490cc974225dafc24c902984fb6b0b898d",
+  "label_v2": "f416771b7119673bbd163b7440872f4a5d4dee0efb05a995b0ead51eeea6636a",
+  "outcome": "21eabd02788a596d271dd68bb8d69f53050a918a42ec732bc4923d8edf5f7d4c",
+  "tools": "7ef9261e8188b31f1eda04aac8d9da197cdf309246889f45cd347b5c4473d7c4"
+ }
+}

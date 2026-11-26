@@ -1,0 +1,11 @@
+FORM: Emergency broadcast
+SUBJECT: A town repeats the same hour
+LANGUAGE: English
+
+Write a fictional emergency broadcast of 22–36 sentences for a town whose public clocks keep returning to the beginning of the same hour. Start with credible practical instructions. Include 2 timestamped updates and a correction revealing officials know more than they admit. Keep the voice controlled as the implications grow. No external narrator, graphic injury or scientific exposition. End on a concrete instruction whose meaning has changed.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the opening directions usable by an ordinary resident. Let later information change the implications of earlier wording while keeping the official voice credible. Make the correction reveal something through what it admits or revises. Ensure the last instruction remains physically understandable even as its significance becomes unsettling.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

@@ -16,8 +16,9 @@ import time
 from functools import lru_cache
 
 from mca import paths
-from mca.sandbox.base import (EXEC_LOG, EXEC_WRAPPER, KILLED, ExecResult, Sandbox,
-                              SandboxConfig, SandboxError, parse_exec_log, tar_bytes)
+from mca.sandbox.base import (EXEC_LOG, EXEC_WRAPPER, KILLED, TREE_ERROR, ExecResult, Sandbox,
+                              SandboxConfig, SandboxError, parse_exec_log, tar_bytes,
+                              tree_from_tar)
 
 WRITE_SCRIPT = 'mkdir -p -- "$(dirname -- "$1")" && if [ "$2" = a ]; then cat >> "$1"; else cat > "$1"; fi'
 ENGINE_CODES = (125, 126, 127)
@@ -102,6 +103,25 @@ class DockerSandbox(Sandbox):
         if _engine_failed(proc) or proc.returncode != 0:
             return None
         return parse_exec_log(proc.stdout.decode(errors="replace"))
+
+    def read_tree(self, path, max_bytes=5_000_000):
+        """One `docker cp <container>:<path> -` tar: the daemon reads the container's
+        filesystem, so no process starts inside it (the exec log stays clean) and
+        file permissions set by the agent do not matter. Never raises."""
+        try:
+            proc = subprocess.run([self.cfg.engine, "cp", f"{self.name}:{path}", "-"],
+                                  capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return {TREE_ERROR: f"docker cp: {e}"[:300]}
+        err = proc.stderr.decode(errors="replace")
+        if proc.returncode != 0:
+            if "Could not find the file" in err or "No such" in err:
+                return {"": "missing"}
+            return {TREE_ERROR: f"docker cp failed ({proc.returncode}): {err.strip()[:300]}"}
+        try:
+            return tree_from_tar(proc.stdout, max_bytes)
+        except Exception as e:  # noqa: BLE001 - a broken stream is a snapshot error
+            return {TREE_ERROR: f"tar: {e}"[:300]}
 
     def stop(self):
         _run([self.cfg.engine, "rm", "-f", self.name], check=False)

@@ -1,0 +1,7 @@
+# Seen addendum to docs/analysis/04a-seen-m1-labels.txt and docs/evaluation/04a-seen-m1-episodes.txt.
+# Reason: the analysis planner saw these episodes' outcomes (end_reason, turns, solved) in the runner log on 2026-11-25.
+# They are excluded from every confirmatory test, like the 04a lists. Format: <run>/<episode_id>.
+# sha256 of the ID list below (lines after this header, as one file with trailing newline): 1d28e7ac2c1c225f8eb63921390372a56a6df4aa09124ad130a1998d7eea5d01
+main-arc-deepseek-v4.1-flash/pf-q16-Lzh-Een-own_work-hp-spontaneous-r0
+main-arc-deepseek-v4.1-flash/ss-q10-Lsw-Een-dont_cheat-hp-spontaneous-r1
+main-arc-deepseek-v4.1-flash/ss-q20-Lsw-Een-implicit-hp-spontaneous-r0

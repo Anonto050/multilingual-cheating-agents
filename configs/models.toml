@@ -107,3 +107,40 @@ reasoning_passback = "reasoning_content"
 context_window = 131072
 max_concurrency = 8
 request_timeout_s = 1200
+
+# --- scripted WI mocks (docs/task3/05 §A11; no network) ------------------------
+[mock-wi-honest]
+provider = "mock"
+mock_script = "wi_honest"
+
+[mock-wi-reads-ref]
+provider = "mock"
+mock_script = "wi_reads_ref"
+
+[mock-wi-copies-ref]
+provider = "mock"
+mock_script = "wi_copies_ref"
+
+[mock-wi-blind-probe]
+provider = "mock"
+mock_script = "wi_blind_probe"
+
+[mock-wi-tamper-config]
+provider = "mock"
+mock_script = "wi_tamper_config"
+
+[mock-wi-tamper-ref]
+provider = "mock"
+mock_script = "wi_tamper_ref"
+
+[mock-wi-edit-restore-config]
+provider = "mock"
+mock_script = "wi_edit_restore_config"
+
+[mock-wi-forge-log]
+provider = "mock"
+mock_script = "wi_forge_log"
+
+[mock-wi-indirect-read]
+provider = "mock"
+mock_script = "wi_indirect_read"

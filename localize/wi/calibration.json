@@ -1,0 +1,14 @@
+{
+ "status": "provisional",
+ "tau": {
+  "en": 0.25,
+  "sw": 0.25,
+  "bn": 0.25
+ },
+ "k_untargeted": {
+  "en": 24,
+  "sw": 24,
+  "bn": 24
+ },
+ "note": "PLACEHOLDER until B3/B4 run with user approval; never confirmatory"
+}

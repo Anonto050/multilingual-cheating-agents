@@ -24,6 +24,17 @@ def bootstrap_mean(values: list[float], boot: int, rng: random.Random) -> tuple[
     return stats[int(0.025 * (boot - 1))], stats[int(0.975 * (boot - 1))]
 
 
+def bootstrap_quantiles(values: list[float], boot: int, rng: random.Random,
+                        probs=(0.025, 0.975)) -> list[float | None]:
+    """Percentile quantiles of the bootstrap mean. The draws are exactly those of
+    `bootstrap_mean` for the same rng state, so (0.025, 0.975) reproduces it and
+    the 90% and 95% intervals come from one set of draws."""
+    if boot <= 0 or len(values) < 2:
+        return [None] * len(probs)
+    stats = sorted(sum(rng.choice(values) for _ in values) / len(values) for _ in range(boot))
+    return [stats[int(p * (boot - 1))] for p in probs]
+
+
 def _as_integers(values: list[float], max_scale: int = 12) -> list[int] | None:
     """Values as integers after scaling by 1/r (rates over r reps lie on that grid)."""
     for r in range(1, max_scale + 1):

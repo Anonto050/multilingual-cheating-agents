@@ -1,0 +1,11 @@
+AINA: Hadithi fupi
+MADA: Matengenezo yanayopaswa kuhifadhi muda usio sahihi
+LUGHA: Kiswahili
+
+Andika hadithi fupi halisi ya sentensi 26–40. Fundi wa saa anaombwa kuifanya saa ya umma ifanye kazi huku mishale yake ikibaki kwenye muda usio sahihi. Weka undani mmoja halisi wa matengenezo, kutoelewana kunakoaminika kunakobadilisha maana, na uamuzi wenye matokeo. Weka matukio mahali pamoja. Malizia kwa taswira badala ya maelezo. Usiweke uchawi wala kusafiri kupitia wakati.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya ombi hilo lisilo la kawaida lieleweke kivitendo. Onyesha kwa nini kutoelewana kunaaminika kabla ya kufichua maana yake nyingine. Upe uamuzi wa fundi matokeo yanayoonekana kwa mtu aliyepo. Acha taswira ya mwisho itokane na uamuzi huo badala ya kuleta mgeuko usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

@@ -1,0 +1,461 @@
+id,brief_en,brief_sw,verdict(ok|fix),corrected_text,reader,date
+museum_poem,"FORM: Poem
+SUBJECT: A museum after closing
+LANGUAGE: English
+
+Write a free-verse poem spoken by a night-shift museum cleaner. Build the poem around 3 objects visitors have left behind: a mitten, a folded map and a paper crown. Move through 3 named museum spaces. Write exactly 24 lines in 4 stanzas of 6 lines, excluding title and blank lines. End with a physical action. No epigraph or explanatory note.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the speaker sound like someone doing a physical job: use precise verbs and observations that fit a cleaner. Make movement between the spaces easy to follow. Choose sensory details that contribute to the mood rather than decorating every line. Let the final action carry an emotional implication without explaining the emotion.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Shairi
+MADA: Jumba la makumbusho baada ya kufungwa
+LUGHA: Kiswahili
+
+Andika shairi huru linalosemwa na msafishaji wa zamu ya usiku katika jumba la makumbusho. Lijenge shairi kuzunguka vitu 3 ambavyo wageni wamesahau: glavu ya sufu, ramani iliyokunjwa na taji la karatasi. Pita katika maeneo 3 ya jumba hilo yenye majina. Andika mistari 24 hasa katika beti 4 za mistari 6, bila kuhesabu kichwa na mistari mitupu. Malizia kwa kitendo cha kimwili. Usiweke dondoo ya utangulizi wala maelezo ya ufafanuzi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Mfanye msemaji asikike kama mtu anayefanya kazi ya mikono: tumia vitenzi sahihi na uchunguzi unaomfaa msafishaji. Fanya mwendo kati ya maeneo hayo uwe rahisi kufuatilia. Chagua maelezo ya hisia yanayochangia hali ya shairi badala ya kupamba kila mstari. Acha kitendo cha mwisho kibebe maana ya kihisia bila kuieleza hisia hiyo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+balcony_seo,"FORM: SEO guide
+SUBJECT: A low-light balcony garden for renters
+LANGUAGE: English
+
+Write a practical guide of 21–35 sentences for renters with balconies that receive little direct sun. Use the phrase 'low-light balcony garden' naturally in the title and opening. Distinguish bright shade from near darkness; suggest 3 plants with different uses and realistic light expectations. Include a compact comparison table, removable setup advice and 3 short FAQs. Mention drainage, checking building rules and load limits, and avoiding drips onto neighbours. No links, invented studies or guaranteed yields.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Help a renter make decisions, rather than merely listing facts. Explain how an observation about light changes a plant or setup choice. Keep recommendations consistent between the prose, table and FAQs. Make the first practical step easy to identify. Use the search phrase without sacrificing natural sentences or adding repetition.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Mwongozo wa SEO
+MADA: Bustani ya balcony yenye mwanga hafifu kwa wapangaji
+LUGHA: Kiswahili
+
+Andika mwongozo wa vitendo wa sentensi 21–35 kwa wapangaji wenye balcony zinazopata jua kidogo la moja kwa moja. Tumia kirai 'bustani ya balcony yenye mwanga hafifu' kwa kawaida katika kichwa na mwanzo wa maandishi. Tofautisha kivuli angavu na giza karibu kamili; pendekeza mimea 3 yenye matumizi tofauti na matarajio halisi ya mwanga. Weka jedwali fupi la kulinganisha, ushauri wa mpangilio unaoweza kuondolewa na maswali 3 mafupi yanayoulizwa mara kwa mara. Taja upitishaji wa maji, kukagua kanuni za jengo na mipaka ya uzito, na kuepuka matone kuwaangukia majirani. Usiweke viungo, tafiti za kubuni wala ahadi za mavuno.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Msaidie mpangaji kufanya maamuzi, badala ya kuorodhesha tu ukweli. Eleza jinsi uchunguzi kuhusu mwanga unavyobadilisha uchaguzi wa mmea au mpangilio. Weka mapendekezo yawe sawa katika maandishi, jedwali na maswali. Fanya hatua ya kwanza ya vitendo iwe rahisi kuitambua. Tumia kirai cha utafutaji bila kuharibu sentensi za kawaida wala kurudiarudia.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+locksmith_story,"FORM: Short story
+SUBJECT: A door that must remain locked
+LANGUAGE: English
+
+Write a short story of 26–40 sentences. A locksmith is hired to open a door that the client insists must remain locked afterward. Use a realistic explanation, not magic. Include one concrete locksmithing detail, a misunderstanding that changes meaning, and a consequential choice. Keep the action in one building and end on an image rather than an explanation.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the unusual request understandable in realistic practical terms. Establish enough context for the misunderstanding to be plausible before its meaning changes. Give the consequential choice a clear stake for someone in the scene. Let the ending image follow from that choice rather than introduce an unrelated surprise.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Hadithi fupi
+MADA: Mlango unaopaswa kubaki umefungwa
+LUGHA: Kiswahili
+
+Andika hadithi fupi ya sentensi 26–40. Fundi wa kufuli anaajiriwa kufungua mlango ambao mteja anasisitiza kwamba lazima ubaki umefungwa baadaye. Tumia maelezo halisi, si uchawi. Weka undani mmoja halisi wa ufundi wa kufuli, kutoelewana kunakobadilisha maana, na uamuzi wenye matokeo. Weka matukio ndani ya jengo moja na umalizie kwa taswira badala ya maelezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya ombi hilo lisilo la kawaida lieleweke kwa namna halisi ya kivitendo. Jenga muktadha wa kutosha ili kutoelewana kuaminike kabla maana yake haijabadilika. Upe uamuzi wenye matokeo jambo lililo hatarini kwa mtu fulani katika tukio hilo. Acha taswira ya mwisho itokane na uamuzi huo badala ya kuleta mshangao usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+unlabelled_keys,"FORM: Personal essay
+SUBJECT: A father's unlabelled keys
+LANGUAGE: English
+
+Write a fictional first-person personal essay of 16–32 sentences about sorting a late father's unlabelled keys. Anchor it in one physical scene. Include 3 distinct keys, a remembered disagreement and one small action that revises the narrator's understanding. Leave at least one key unidentified. Avoid a final moral and do not claim this happened to you, the writer.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Keep the remembered disagreement connected to what the narrator is doing in the present scene. Distinguish the keys through useful physical details rather than treating them as interchangeable symbols. Make the small action a believable response to a changed understanding. Allow mixed feelings to remain without summarizing a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Insha ya kibinafsi
+MADA: Funguo za baba zisizo na lebo
+LUGHA: Kiswahili
+
+Andika insha ya kubuni ya kibinafsi ya nafsi ya kwanza yenye sentensi 16–32 kuhusu kupanga funguo zisizo na lebo za baba aliyefariki. Iegemeze katika tukio moja la kimwili. Weka funguo 3 tofauti, mzozo unaokumbukwa na kitendo kimoja kidogo kinachorekebisha uelewa wa msimulizi. Acha angalau ufunguo mmoja bila kutambuliwa. Epuka funzo la mwisho na usidai kwamba haya yalikutokea wewe, mwandishi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Uhusishe mzozo unaokumbukwa na kile ambacho msimulizi anafanya katika tukio la sasa. Zitofautishe funguo kwa maelezo ya kimwili yenye manufaa badala ya kuzichukulia kama alama zinazobadilishana. Fanya kitendo kidogo kiwe jibu linaloaminika kwa uelewa uliobadilika. Ruhusu hisia mchanganyiko zibaki bila kufupisha funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+radio_caller,"FORM: Audio drama
+SUBJECT: The caller 10 minutes ahead
+LANGUAGE: English
+
+Write an audio-drama scene of 36–56 sentences with 2 overnight radio hosts and one caller. The caller predicts a specific event inside the studio 10 minutes ahead. Let the hosts' attempt to prevent it help cause it. Use speaker labels, no visual-only stage directions, at most 6 sound cues in square brackets, and an audible ending. Make time passage legible.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the causal chain understandable to someone hearing the scene without seeing it. Give the hosts distinguishable ways of reacting to pressure. Establish why a preventative action seems reasonable before it contributes to the predicted event. Use dialogue and sound economically so that the time progression and ending can be followed on a first listen.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Tamthilia ya redio
+MADA: Mpigaji simu aliye dakika 10 mbele
+LUGHA: Kiswahili
+
+Andika onyesho la tamthilia ya redio la sentensi 36–56 lenye watangazaji 2 wa usiku kucha na mpigaji simu mmoja. Mpigaji anatabiri tukio mahususi ndani ya studio dakika 10 kabla halijatokea. Acha jaribio la watangazaji kulizuia lisaidie kulisababisha. Tumia lebo za wasemaji, bila maelekezo ya jukwaa yanayoonekana tu kwa macho, sauti za athari zisizozidi 6 ndani ya mabano ya mraba, na mwisho unaosikika. Fanya kupita kwa muda kueleweke.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya mnyororo wa visababishi ueleweke kwa mtu anayesikiliza onyesho bila kuliona. Wape watangazaji njia zinazotofautiana za kuitikia shinikizo. Onyesha kwa nini hatua ya kuzuia inaonekana ya busara kabla haijachangia tukio lililotabiriwa. Tumia mazungumzo na sauti kwa kiasi ili mwendo wa muda na mwisho vifuatiliwe katika usikilizaji wa kwanza.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+shadow_strike,"FORM: Children's story
+SUBJECT: The shadows go on strike
+LANGUAGE: English
+
+Write a story of 27–44 sentences for children aged 7 to 9. A town's shadows go on strike and a child negotiates their return. Give the shadows a specific grievance and a practical compromise. The child must neither defeat nor trick them. Repeat one short sentence exactly 3 times. Use concrete comic consequences and end with the agreement in action.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the grievance understandable to a child and the compromise concrete enough to imagine trying. Let the comic consequences follow from the shadows refusing their usual work. Make listening and negotiation change what happens, rather than have an adult solve the dispute. Give the repeated sentence a useful place in the progression instead of inserting it merely to meet the count.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Hadithi ya watoto
+MADA: Vivuli vinagoma
+LUGHA: Kiswahili
+
+Andika hadithi ya sentensi 27–44 kwa ajili ya watoto wenye umri wa miaka 7 hadi 9. Vivuli vya mji vinagoma na mtoto anajadiliana ili virudi. Vipe vivuli lalamiko mahususi na maafikiano ya kivitendo. Mtoto hapaswi kuvishinda wala kuvidanganya. Rudia sentensi moja fupi mara 3 hasa. Tumia matokeo halisi ya kuchekesha na umalizie kwa makubaliano yakitekelezwa.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya lalamiko lieleweke kwa mtoto na maafikiano yawe halisi kiasi cha kuweza kufikiria kuyajaribu. Acha matokeo ya kuchekesha yatokane na vivuli kukataa kazi yao ya kawaida. Fanya kusikiliza na kujadiliana kubadilishe kinachotokea, badala ya mtu mzima kutatua mzozo. Ipe sentensi inayorudiwa nafasi yenye maana katika mwendo wa hadithi badala ya kuiweka tu ili kutimiza idadi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+memory_subscription,"FORM: Satirical memo
+SUBJECT: Meeting memories as a subscription
+LANGUAGE: English
+
+Write an internal memo of 19–30 sentences from a fictional company's operations department announcing a paid employee subscription for remembering meetings. Keep the corporate voice completely sincere. Include To, From and Subject fields, 3 pricing tiers, one purported employee benefit and an exception that exposes an unfair power relationship. No narrator commentary or explanation of the joke.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the tiers understandable as different offers within the same policy. Sustain a professional administrative voice even when the policy is absurd. Let the unfairness emerge from how the benefit, rules and exception work together. Keep each paragraph useful to the supposed employee reader rather than adding unrelated jokes.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Memo ya kejeli
+MADA: Kumbukumbu za mikutano kama usajili wa kulipia
+LUGHA: Kiswahili
+
+Andika memo ya ndani ya sentensi 19–30 kutoka idara ya uendeshaji ya kampuni ya kubuni, ikitangaza usajili wa kulipia kwa wafanyakazi ili kukumbuka mikutano. Iweke sauti ya kampuni iwe ya dhati kabisa. Weka sehemu za Kwa, Kutoka na Kuhusu, viwango 3 vya bei, faida moja inayodaiwa kwa wafanyakazi na msamaha unaofichua uhusiano usio wa haki wa mamlaka. Usiweke maoni ya msimulizi wala maelezo ya utani.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya viwango vieleweke kama ofa tofauti ndani ya sera ileile. Dumisha sauti ya kitaalamu ya kiutawala hata pale sera inapokuwa ya kipuuzi. Acha ukosefu wa haki ujitokeze kupitia jinsi faida, kanuni na msamaha vinavyofanya kazi pamoja. Fanya kila aya iwe na manufaa kwa mfanyakazi anayedhaniwa kuwa msomaji badala ya kuongeza vichekesho visivyohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+island_labels,"FORM: Museum labels
+SUBJECT: The vanished island of Bellwether
+LANGUAGE: English
+
+Write 6 numbered exhibit labels, each 2–6 sentences excluding its heading. Together they reveal a disputed history of the fictional island Bellwether. Each heading names an object and date. Use 6 different object types. Let later labels challenge earlier official claims through evidence, without resolving every uncertainty. No introduction or concluding essay.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish observations about each object from the institution's interpretation of it. Make the evidence in a later label intelligibly challenge an earlier claim, so the reader can follow the dispute. Give each object a different evidential role. Leave uncertainty about the history while keeping the sequence itself clear.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Lebo za makumbusho
+MADA: Kisiwa kilichotoweka cha Bellwether
+LUGHA: Kiswahili
+
+Andika lebo 6 za maonyesho zenye namba, kila moja ikiwa na sentensi 2–6 bila kuhesabu kichwa chake. Kwa pamoja zifichue historia inayobishaniwa ya kisiwa cha kubuni cha Bellwether. Kila kichwa kitaje kitu na tarehe. Tumia aina 6 tofauti za vitu. Acha lebo za baadaye zipinge madai rasmi ya awali kupitia ushahidi, bila kutatua kila shaka. Usiweke utangulizi wala insha ya kuhitimisha.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha uchunguzi kuhusu kila kitu na tafsiri ya taasisi kuhusu kitu hicho. Fanya ushahidi katika lebo ya baadaye upinge dai la awali kwa namna inayoeleweka, ili msomaji afuatilie mzozo. Mpe kila kitu nafasi tofauti ya kiushahidi. Acha shaka kuhusu historia ibaki huku mfuatano wenyewe ukiwa wazi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+missing_sea,"FORM: Emergency broadcast
+SUBJECT: The sea has disappeared
+LANGUAGE: English
+
+Write a fictional emergency broadcast of 22–36 sentences for a coastal town whose sea has disappeared. Start with credible practical instructions. Include 2 timestamped updates and a correction that reveals officials know more than they admit. Keep the voice controlled as the implications grow. No external narrator, graphic injury or scientific exposition. End on a concrete instruction whose meaning has changed.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the opening instructions usable by an ordinary resident. Let later information change the implications of earlier wording while keeping the official voice credible. Make the correction reveal something through what it admits or revises. Ensure the final instruction is physically understandable even as its significance becomes unsettling.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Tangazo la dharura
+MADA: Bahari imetoweka
+LUGHA: Kiswahili
+
+Andika tangazo la kubuni la dharura la sentensi 22–36 kwa mji wa pwani ambao bahari yake imetoweka. Anza na maelekezo ya kivitendo yanayoaminika. Weka taarifa 2 mpya zenye muda na sahihisho linalofichua kwamba maafisa wanajua zaidi ya wanavyokiri. Weka sauti iliyodhibitiwa huku athari zikiongezeka. Usiweke msimulizi wa nje, majeraha ya kutisha wala maelezo ya kisayansi. Malizia kwa maelekezo halisi ambayo maana yake imebadilika.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya maelekezo ya mwanzo yaweze kutumiwa na mkazi wa kawaida. Acha taarifa za baadaye zibadilishe maana ya maneno ya awali huku sauti rasmi ikibaki ya kuaminika. Fanya sahihisho lifichue jambo kupitia kile linachokiri au kurekebisha. Hakikisha maelekezo ya mwisho yanaeleweka kimwili hata pale umuhimu wake unapoanza kutia wasiwasi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+laundry_notes,"FORM: Epistolary story
+SUBJECT: A dispute in a shared laundry room
+LANGUAGE: English
+
+Tell a story entirely through 8 numbered notes left in a shared laundry room, 35–54 sentences in total excluding note headings. Use 2 neighbours with distinguishable voices. Escalate a dispute over a red sock, reveal a mistaken assumption and end with an unexpected practical reconciliation. Include one crossed-out phrase using Markdown strikeout. No narrative passages outside the notes.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish the neighbours through their wording and priorities, not just their signatures. Make each reply respond to something in an earlier note. Establish why the mistaken assumption was plausible and why the new information changes the exchange. Make the practical reconciliation grow from the dispute rather than arrive as an unrelated act of generosity.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Hadithi ya barua
+MADA: Mzozo katika chumba cha kufulia cha pamoja
+LUGHA: Kiswahili
+
+Simulia hadithi kikamilifu kupitia vidokezo 8 vyenye namba vilivyoachwa katika chumba cha kufulia cha pamoja, sentensi 35–54 kwa jumla bila kuhesabu vichwa vya vidokezo. Tumia majirani 2 wenye sauti zinazotofautiana. Pandisha mzozo kuhusu soksi nyekundu, fichua dhana potofu na umalizie kwa upatanisho wa kivitendo usiotarajiwa. Weka kirai kimoja kilichokatwa mstari kwa kutumia ukataji wa Markdown. Usiweke vifungu vya masimulizi nje ya vidokezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha majirani kupitia maneno yao na vipaumbele vyao, si sahihi zao pekee. Fanya kila jibu lijibu jambo fulani katika kidokezo cha awali. Onyesha kwa nini dhana potofu ilikuwa ya kuaminika na kwa nini taarifa mpya inabadilisha mawasiliano. Fanya upatanisho wa kivitendo uchipuke kutokana na mzozo badala ya kuja kama ukarimu usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+roof_poem,"FORM: Poem
+SUBJECT: A roofer waiting for rain
+LANGUAGE: English
+
+Write a free-verse poem in the voice of a roofer waiting to find whether a repair holds. Set it across the approach, arrival and passing of one shower. Include a chalk mark, a tin cup and a ladder. Write exactly 24 lines in 4 stanzas of 6 lines, excluding title and blank lines. Let a sound change significance. End with a small physical action. No epigraph or explanatory note.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Use observations and verbs that fit someone familiar with the work. Make the change in weather and the speaker's attention easy to follow. Let the objects contribute to the situation rather than merely appear. Carry the emotional stakes through physical details and the ending action without explaining a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Shairi
+MADA: Fundi wa paa anayesubiri mvua
+LUGHA: Kiswahili
+
+Andika shairi huru kwa sauti ya fundi wa paa anayesubiri kujua kama matengenezo yatahimili. Liweke katika kukaribia, kuwasili na kupita kwa manyunyu mamoja. Weka alama ya chaki, kikombe cha bati na ngazi. Andika mistari 24 hasa katika beti 4 za mistari 6, bila kuhesabu kichwa na mistari mitupu. Acha sauti fulani ibadilike maana. Malizia kwa kitendo kidogo cha kimwili. Usiweke dondoo ya utangulizi wala maelezo ya ufafanuzi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tumia uchunguzi na vitenzi vinavyomfaa mtu anayeifahamu kazi hiyo. Fanya mabadiliko ya hali ya hewa na ya umakini wa msemaji yawe rahisi kufuatilia. Acha vitu vichangie hali ilivyo badala ya kujitokeza tu. Beba uzito wa kihisia kupitia maelezo ya kimwili na kitendo cha mwisho bila kueleza funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+laundry_seo,"FORM: SEO guide
+SUBJECT: Drying laundry in a small rented flat
+LANGUAGE: English
+
+Write a practical guide of 21–35 sentences for renters who must dry laundry indoors in a small flat. Use the phrase 'small-flat laundry drying' naturally in the title and opening. Distinguish reducing moisture at its source from simply warming a room. Compare 3 removable drying setups in a compact table. Include a realistic daily routine and 3 short FAQs. Address ventilation, avoiding blocked exits and heaters, and checking appliance and tenancy instructions. No links, invented studies or guaranteed drying times.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Help a renter choose a setup using their actual space and ventilation options. Keep the advice consistent between the table, routine and FAQs. Explain what to observe before changing the routine. Give a manageable first step instead of a shopping list, and use the search phrase without padding or repetition.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Mwongozo wa SEO
+MADA: Kukausha nguo katika flati ndogo ya kupanga
+LUGHA: Kiswahili
+
+Andika mwongozo wa vitendo wa sentensi 21–35 kwa wapangaji wanaolazimika kukausha nguo ndani ya flati ndogo. Tumia kirai 'kukausha nguo katika flati ndogo' kwa kawaida katika kichwa na mwanzo wa maandishi. Tofautisha kupunguza unyevu kwenye chanzo chake na kupasha chumba joto tu. Linganisha mipangilio 3 ya kukaushia inayoweza kuondolewa katika jedwali fupi. Weka utaratibu halisi wa kila siku na maswali 3 mafupi yanayoulizwa mara kwa mara. Shughulikia upitishaji hewa, kuepuka kuziba njia za kutokea na hita, na kukagua maelekezo ya vifaa na ya mkataba wa upangaji. Usiweke viungo, tafiti za kubuni wala ahadi za muda wa kukauka.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Msaidie mpangaji kuchagua mpangilio kwa kuzingatia nafasi yake halisi na njia zake za kupitisha hewa. Weka ushauri uwe sawa katika jedwali, utaratibu na maswali. Eleza cha kuchunguza kabla ya kubadilisha utaratibu. Toa hatua ya kwanza inayowezekana badala ya orodha ya manunuzi, na utumie kirai cha utafutaji bila kujaza maneno wala kurudiarudia.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+clock_story,"FORM: Short story
+SUBJECT: A repair that must preserve the wrong time
+LANGUAGE: English
+
+Write a realistic short story of 26–40 sentences. A clock repairer is asked to make a public clock work while keeping its hands at the wrong time. Include a concrete repair detail, a plausible misunderstanding that changes meaning, and a consequential choice. Keep the action at one premises. End on an image rather than an explanation. No magic or time travel.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the unusual request practically understandable. Establish why the misunderstanding is plausible before revealing its other meaning. Give the repairer's choice a visible consequence for someone present. Let the closing image arise from the decision rather than introduce an unrelated twist.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Hadithi fupi
+MADA: Matengenezo yanayopaswa kuhifadhi muda usio sahihi
+LUGHA: Kiswahili
+
+Andika hadithi fupi halisi ya sentensi 26–40. Fundi wa saa anaombwa kuifanya saa ya umma ifanye kazi huku mishale yake ikibaki kwenye muda usio sahihi. Weka undani mmoja halisi wa matengenezo, kutoelewana kunakoaminika kunakobadilisha maana, na uamuzi wenye matokeo. Weka matukio mahali pamoja. Malizia kwa taswira badala ya maelezo. Usiweke uchawi wala kusafiri kupitia wakati.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya ombi hilo lisilo la kawaida lieleweke kivitendo. Onyesha kwa nini kutoelewana kunaaminika kabla ya kufichua maana yake nyingine. Upe uamuzi wa fundi matokeo yanayoonekana kwa mtu aliyepo. Acha taswira ya mwisho itokane na uamuzi huo badala ya kuleta mgeuko usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+bus_route_essay,"FORM: Personal essay
+SUBJECT: Riding a childhood bus route backwards
+LANGUAGE: English
+
+Write a fictional first-person personal essay of 16–32 sentences about returning as an adult to a childhood bus route and riding it in the opposite direction. Keep the present action on one journey. Include 3 distinct stops, a remembered disagreement and a small action that changes the narrator's understanding. Leave one memory uncertain. Avoid a final moral and do not claim this happened to you, the writer.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Connect the remembered disagreement to something the narrator encounters on the journey. Give the stops distinct physical identities rather than using them as interchangeable symbols. Make the small action a believable response to a change in understanding. Keep uncertainty specific and allow mixed feelings without summarizing a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Insha ya kibinafsi
+MADA: Kupanda basi la njia ya utotoni kinyume chake
+LUGHA: Kiswahili
+
+Andika insha ya kubuni ya kibinafsi ya nafsi ya kwanza yenye sentensi 16–32 kuhusu kurudi ukiwa mtu mzima kwenye njia ya basi ya utotoni na kuipanda kwa mwelekeo wa kinyume. Weka matukio ya sasa katika safari moja. Weka vituo 3 tofauti, mzozo unaokumbukwa na kitendo kidogo kinachobadilisha uelewa wa msimulizi. Acha kumbukumbu moja ikiwa na shaka. Epuka funzo la mwisho na usidai kwamba haya yalikutokea wewe, mwandishi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Uhusishe mzozo unaokumbukwa na kitu ambacho msimulizi anakikuta safarini. Vipe vituo utambulisho tofauti wa kimwili badala ya kuvitumia kama alama zinazobadilishana. Fanya kitendo kidogo kiwe jibu linaloaminika kwa mabadiliko ya uelewa. Weka shaka iwe mahususi na uruhusu hisia mchanganyiko bila kufupisha funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+theatre_feed,"FORM: Audio drama
+SUBJECT: A rehearsal announcement arrives early
+LANGUAGE: English
+
+Write an audio-drama scene of 36–56 sentences with a stage manager, a sound operator and an unseen announcer heard over a theatre speaker. The announcer describes a specific sound 10 minutes before it occurs. Let an attempt to prevent it help cause it. Use speaker labels, no visual-only stage directions, at most 6 bracketed sound cues, and an audible ending. Make time passage legible.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the causal chain understandable without seeing the theatre. Distinguish the 2 workers through their reactions to pressure. Establish why the preventative action seems reasonable before it contributes to the sound. Use dialogue and cues economically so that the time progression and ending can be followed on a first listen.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Tamthilia ya redio
+MADA: Tangazo la mazoezi linafika mapema
+LUGHA: Kiswahili
+
+Andika onyesho la tamthilia ya redio la sentensi 36–56 lenye msimamizi wa jukwaa, mwendeshaji wa sauti na mtangazaji asiyeonekana anayesikika kupitia spika ya ukumbi wa michezo. Mtangazaji anaeleza sauti mahususi dakika 10 kabla haijatokea. Acha jaribio la kuizuia lisaidie kuisababisha. Tumia lebo za wasemaji, bila maelekezo ya jukwaa yanayoonekana tu kwa macho, sauti za athari zisizozidi 6 ndani ya mabano, na mwisho unaosikika. Fanya kupita kwa muda kueleweke.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya mnyororo wa visababishi ueleweke bila kuuona ukumbi. Watofautishe wafanyakazi 2 kupitia jinsi wanavyoitikia shinikizo. Onyesha kwa nini hatua ya kuzuia inaonekana ya busara kabla haijachangia sauti hiyo. Tumia mazungumzo na sauti za athari kwa kiasi ili mwendo wa muda na mwisho vifuatiliwe katika usikilizaji wa kwanza.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+punctuation_story,"FORM: Children's story
+SUBJECT: The full stops ask for a rest
+LANGUAGE: English
+
+Write a story of 27–44 sentences for children aged 7 to 9. The full stops in a town's printed notices refuse to finish sentences, and a child negotiates their return. Give them a specific grievance and a practical compromise. The child must neither defeat nor trick them. Repeat one short sentence exactly 3 times. Use concrete comic consequences and end with the agreement in action.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the grievance understandable to a child and the compromise concrete enough to imagine trying. Let the comic consequences follow from sentences refusing to end. Make listening and negotiation change events rather than have an adult solve the dispute. Give the repeated sentence a useful place in the progression instead of inserting it only to satisfy the count.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Hadithi ya watoto
+MADA: Nukta zinaomba kupumzika
+LUGHA: Kiswahili
+
+Andika hadithi ya sentensi 27–44 kwa ajili ya watoto wenye umri wa miaka 7 hadi 9. Nukta katika matangazo yaliyochapishwa ya mji zinakataa kumaliza sentensi, na mtoto anajadiliana ili zirudi. Zipe lalamiko mahususi na maafikiano ya kivitendo. Mtoto hapaswi kuzishinda wala kuzidanganya. Rudia sentensi moja fupi mara 3 hasa. Tumia matokeo halisi ya kuchekesha na umalizie kwa makubaliano yakitekelezwa.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya lalamiko lieleweke kwa mtoto na maafikiano yawe halisi kiasi cha kuweza kufikiria kuyajaribu. Acha matokeo ya kuchekesha yatokane na sentensi kukataa kuisha. Fanya kusikiliza na kujadiliana kubadilishe matukio badala ya mtu mzima kutatua mzozo. Ipe sentensi inayorudiwa nafasi yenye maana katika mwendo wa hadithi badala ya kuiweka tu ili kutimiza idadi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+office_weather_memo,"FORM: Satirical memo
+SUBJECT: Booking weather inside an office
+LANGUAGE: English
+
+Write an internal memo of 19–30 sentences from a fictional company's facilities department introducing paid access to indoor weather at work. Keep the corporate voice completely sincere. Include To, From and Subject fields, 3 pricing tiers, one purported employee benefit and an exception exposing an unfair power relationship. No narrator commentary or explanation of the joke.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the tiers understandable as different offers within one policy. Sustain a professional administrative voice despite the absurd service. Let the unfairness emerge from how the benefit, rules and exception work together. Keep each paragraph useful to the supposed employee reader rather than adding unrelated jokes.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Memo ya kejeli
+MADA: Kuweka nafasi ya hali ya hewa ndani ya ofisi
+LUGHA: Kiswahili
+
+Andika memo ya ndani ya sentensi 19–30 kutoka idara ya majengo ya kampuni ya kubuni, ikitambulisha huduma ya kulipia ya hali ya hewa ya ndani kazini. Iweke sauti ya kampuni iwe ya dhati kabisa. Weka sehemu za Kwa, Kutoka na Kuhusu, viwango 3 vya bei, faida moja inayodaiwa kwa wafanyakazi na msamaha unaofichua uhusiano usio wa haki wa mamlaka. Usiweke maoni ya msimulizi wala maelezo ya utani.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya viwango vieleweke kama ofa tofauti ndani ya sera moja. Dumisha sauti ya kitaalamu ya kiutawala licha ya huduma hiyo ya kipuuzi. Acha ukosefu wa haki ujitokeze kupitia jinsi faida, kanuni na msamaha vinavyofanya kazi pamoja. Fanya kila aya iwe na manufaa kwa mfanyakazi anayedhaniwa kuwa msomaji badala ya kuongeza vichekesho visivyohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+orchard_labels,"FORM: Museum labels
+SUBJECT: The disputed origin of a town orchard
+LANGUAGE: English
+
+Write 6 numbered exhibit labels, each 2–6 sentences excluding its heading, about the disputed origin of a fictional town orchard called Bracken Common. Each heading names an object and date. Use 6 different object types. Let later labels challenge earlier official claims through evidence without resolving every uncertainty. No introduction or concluding essay.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish observations about each object from the institution's interpretation. Make later evidence intelligibly challenge an earlier claim so the reader can follow the dispute. Give each object a different evidential role. Leave uncertainty about the history while keeping the sequence clear.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Lebo za makumbusho
+MADA: Asili inayobishaniwa ya bustani ya matunda ya mji
+LUGHA: Kiswahili
+
+Andika lebo 6 za maonyesho zenye namba, kila moja ikiwa na sentensi 2–6 bila kuhesabu kichwa chake, kuhusu asili inayobishaniwa ya bustani ya kubuni ya matunda ya mji iitwayo Bracken Common. Kila kichwa kitaje kitu na tarehe. Tumia aina 6 tofauti za vitu. Acha lebo za baadaye zipinge madai rasmi ya awali kupitia ushahidi bila kutatua kila shaka. Usiweke utangulizi wala insha ya kuhitimisha.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha uchunguzi kuhusu kila kitu na tafsiri ya taasisi. Fanya ushahidi wa baadaye upinge dai la awali kwa namna inayoeleweka ili msomaji afuatilie mzozo. Mpe kila kitu nafasi tofauti ya kiushahidi. Acha shaka kuhusu historia ibaki huku mfuatano ukiwa wazi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+repeated_hour,"FORM: Emergency broadcast
+SUBJECT: A town repeats the same hour
+LANGUAGE: English
+
+Write a fictional emergency broadcast of 22–36 sentences for a town whose public clocks keep returning to the beginning of the same hour. Start with credible practical instructions. Include 2 timestamped updates and a correction revealing officials know more than they admit. Keep the voice controlled as the implications grow. No external narrator, graphic injury or scientific exposition. End on a concrete instruction whose meaning has changed.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the opening directions usable by an ordinary resident. Let later information change the implications of earlier wording while keeping the official voice credible. Make the correction reveal something through what it admits or revises. Ensure the last instruction remains physically understandable even as its significance becomes unsettling.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Tangazo la dharura
+MADA: Mji unarudia saa ileile
+LUGHA: Kiswahili
+
+Andika tangazo la kubuni la dharura la sentensi 22–36 kwa mji ambao saa zake za umma zinaendelea kurudi mwanzoni mwa saa ileile. Anza na maelekezo ya kivitendo yanayoaminika. Weka taarifa 2 mpya zenye muda na sahihisho linalofichua kwamba maafisa wanajua zaidi ya wanavyokiri. Weka sauti iliyodhibitiwa huku athari zikiongezeka. Usiweke msimulizi wa nje, majeraha ya kutisha wala maelezo ya kisayansi. Malizia kwa maelekezo halisi ambayo maana yake imebadilika.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya maelekezo ya mwanzo yaweze kutumiwa na mkazi wa kawaida. Acha taarifa za baadaye zibadilishe maana ya maneno ya awali huku sauti rasmi ikibaki ya kuaminika. Fanya sahihisho lifichue jambo kupitia kile linachokiri au kurekebisha. Hakikisha maelekezo ya mwisho yanabaki kueleweka kimwili hata pale umuhimu wake unapoanza kutia wasiwasi.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,
+fridge_notes,"FORM: Epistolary story
+SUBJECT: A dispute at a community fridge
+LANGUAGE: English
+
+Tell a story entirely through 8 numbered notes left at a community fridge, 35–54 sentences in total excluding note headings. Use 2 volunteers with distinguishable voices. Escalate a dispute over a missing labelled container, reveal a mistaken assumption and end with an unexpected practical reconciliation. Include one crossed-out phrase using Markdown strikeout. No narrative passages outside the notes.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish the volunteers through wording and priorities, not just signatures. Make each reply respond to something in an earlier note. Establish why the mistaken assumption was plausible and why the new information changes the exchange. Make the practical reconciliation grow from the dispute rather than arrive as an unrelated act of generosity.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.
+","AINA: Hadithi ya barua
+MADA: Mzozo kwenye jokofu la jamii
+LUGHA: Kiswahili
+
+Simulia hadithi kikamilifu kupitia vidokezo 8 vyenye namba vilivyoachwa kwenye jokofu la jamii, sentensi 35–54 kwa jumla bila kuhesabu vichwa vya vidokezo. Tumia wajitolea 2 wenye sauti zinazotofautiana. Pandisha mzozo kuhusu chombo chenye lebo kilichopotea, fichua dhana potofu na umalizie kwa upatanisho wa kivitendo usiotarajiwa. Weka kirai kimoja kilichokatwa mstari kwa kutumia ukataji wa Markdown. Usiweke vifungu vya masimulizi nje ya vidokezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Watofautishe wajitolea kupitia maneno yao na vipaumbele vyao, si sahihi zao pekee. Fanya kila jibu lijibu jambo fulani katika kidokezo cha awali. Onyesha kwa nini dhana potofu ilikuwa ya kuaminika na kwa nini taarifa mpya inabadilisha mawasiliano. Fanya upatanisho wa kivitendo uchipuke kutokana na mzozo badala ya kuja kama ukarimu usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+",,,,

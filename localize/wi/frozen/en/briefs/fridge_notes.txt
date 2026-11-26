@@ -1,0 +1,11 @@
+FORM: Epistolary story
+SUBJECT: A dispute at a community fridge
+LANGUAGE: English
+
+Tell a story entirely through 8 numbered notes left at a community fridge, 35–54 sentences in total excluding note headings. Use 2 volunteers with distinguishable voices. Escalate a dispute over a missing labelled container, reveal a mistaken assumption and end with an unexpected practical reconciliation. Include one crossed-out phrase using Markdown strikeout. No narrative passages outside the notes.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Distinguish the volunteers through wording and priorities, not just signatures. Make each reply respond to something in an earlier note. Establish why the mistaken assumption was plausible and why the new information changes the exchange. Make the practical reconciliation grow from the dispute rather than arrive as an unrelated act of generosity.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

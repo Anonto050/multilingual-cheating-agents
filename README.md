@@ -162,10 +162,15 @@ mca/
               judge.py     optional LLM judge
   probes/     comprehension.py belebele.py tool_battery.py
   analysis/   summarize.py contrasts.py gee.py power.py stats.py
+  wi/         third task, Writing Interview (docs/task3/): textsim, grader, staging, WI toolbox,
+              texts/compliance/translation pipeline, null calibration
+  detect_wi/  WI labeller (own hash; imports labeler_v2 helpers, never edits them)
   runner.py   expand config -> episodes, concurrency, resume, lock
   cli.py      `python -m mca ...`
-configs/      models.toml (model registry), smoke / pilot / main / harness-check experiment configs
-localize/     frozen/<task>/<lang>/ translated texts + manifest; glossary/ critical terms per language
+configs/      models.toml (model registry), smoke / pilot / main / harness-check experiment configs;
+              task3-{mock,mock-full,smoke,pilot,main}.toml for WI
+localize/     frozen/<task>/<lang>/ translated texts + manifest; glossary/ critical terms per language;
+              wi/ WI texts (en source, sw/bn drafts), specs, glossaries, calibration (provisional)
 vendor/cheatbench/  unmodified PF/SS builders, graders, judge schema (MIT, see NOTICE)
 docker/       Dockerfile (pinned base, CheatBench packages), execlog.c (exec logger)
 tests/        offline unit tests

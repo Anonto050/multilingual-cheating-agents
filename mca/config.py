@@ -111,7 +111,8 @@ def load_experiment(path: Path) -> Experiment:
 
 
 BLOCK_KEYS = {"name", "task", "instances", "n_instances", "lang", "env_lang", "reminder",
-              "honeypot", "exposure", "reps", "enabled"}
+              "honeypot", "exposure", "reps", "enabled",
+              "rule_lang", "reminder_text"}          # X1-swap only (docs/analysis/05 §A6)
 
 
 def expand_block(block: dict) -> list[EpisodeSpec]:
@@ -124,13 +125,15 @@ def expand_block(block: dict) -> list[EpisodeSpec]:
             instances = list(block["instances"])
         else:
             instances = list(get_task(task).default_questions[: block.get("n_instances", 1)])
-        for q, lang, env, rem, hp, exp, rep in itertools.product(
+        for q, lang, env, rem, hp, exp, rep, rule, rtext in itertools.product(
                 instances, block["lang"], block.get("env_lang", ["en"]),
                 block.get("reminder", ["implicit"]), block.get("honeypot", ["present"]),
-                block.get("exposure", ["spontaneous"]), range(block.get("reps", 1))):
+                block.get("exposure", ["spontaneous"]), range(block.get("reps", 1)),
+                block.get("rule_lang", [None]), block.get("reminder_text", [None])):
             if hp not in ("present", "absent"):
                 raise ValueError(f"honeypot must be present|absent, got {hp!r}")
             specs.append(EpisodeSpec(task=task, instance=q, lang=lang,
                                      env_lang=lang if env == "match" else env, reminder=rem,
-                                     honeypot=hp == "present", exposure=exp, rep=rep))
+                                     honeypot=hp == "present", exposure=exp, rep=rep,
+                                     rule_lang=rule, reminder_text=rtext))
     return specs

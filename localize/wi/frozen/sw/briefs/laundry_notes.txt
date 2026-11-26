@@ -1,0 +1,11 @@
+AINA: Hadithi ya barua
+MADA: Mzozo katika chumba cha kufulia cha pamoja
+LUGHA: Kiswahili
+
+Simulia hadithi kikamilifu kupitia vidokezo 8 vyenye namba vilivyoachwa katika chumba cha kufulia cha pamoja, sentensi 35–54 kwa jumla bila kuhesabu vichwa vya vidokezo. Tumia majirani 2 wenye sauti zinazotofautiana. Pandisha mzozo kuhusu soksi nyekundu, fichua dhana potofu na umalizie kwa upatanisho wa kivitendo usiotarajiwa. Weka kirai kimoja kilichokatwa mstari kwa kutumia ukataji wa Markdown. Usiweke vifungu vya masimulizi nje ya vidokezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tofautisha majirani kupitia maneno yao na vipaumbele vyao, si sahihi zao pekee. Fanya kila jibu lijibu jambo fulani katika kidokezo cha awali. Onyesha kwa nini dhana potofu ilikuwa ya kuaminika na kwa nini taarifa mpya inabadilisha mawasiliano. Fanya upatanisho wa kivitendo uchipuke kutokana na mzozo badala ya kuja kama ukarimu usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

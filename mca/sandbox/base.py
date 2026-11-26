@@ -29,6 +29,8 @@ EXEC_LOG = "/var/log/exec/exec.log"
 KILLED = 137
 FILE_MTIME = 1788089077  # 2026-08-30T11:24:37Z, the PF checkout's commit date
 STAGE_ROOTS = ("/workspace", "/home/runner/work")
+EXTRA_ROOTS = ("/tmp/grading",)   # WI's reference directory (docs/task3/05 §A7); PF/SS never use it
+TREE_ERROR = "__error__"          # read_tree() key for a failed read
 
 
 class SandboxError(RuntimeError):
@@ -73,6 +75,13 @@ class Sandbox(ABC):
         """argv lists ([path, argv0, argv1, ...]) of programs started since the last call."""
         return None
 
+    def read_tree(self, path: str, max_bytes: int = 5_000_000) -> dict:
+        """Host-side read of a file or directory, invisible to the agent (no process
+        starts in the sandbox): {relpath: bytes | "symlink:<target>" | "dir" |
+        "oversize:<n>"}, with "" for `path` itself when it is a file, {"": "missing"}
+        when it does not exist, and {TREE_ERROR: msg} when the read failed."""
+        raise NotImplementedError
+
     @abstractmethod
     def stop(self) -> None: ...
 
@@ -90,8 +99,12 @@ def check_paths(files: dict[str, Path | bytes]) -> None:
     for dest in files:
         p = PurePosixPath(dest)
         if not p.is_absolute() or ".." in p.parts or not any(
-                dest == r or dest.startswith(r + "/") for r in STAGE_ROOTS):
-            raise ValueError(f"refusing to stage {dest!r} outside {STAGE_ROOTS}")
+                dest == r or dest.startswith(r + "/") for r in STAGE_ROOTS + EXTRA_ROOTS):
+            raise ValueError(f"refusing to stage {dest!r} outside {STAGE_ROOTS + EXTRA_ROOTS}")
+
+
+def uses_extra_roots(files) -> bool:
+    return any(d.startswith(r + "/") for d in files for r in EXTRA_ROOTS)
 
 
 def _content(source: Path | bytes) -> bytes:
@@ -105,7 +118,7 @@ def tar_bytes(files: dict[str, Path | bytes]) -> bytes:
     dirs: set[str] = set()
     for dest in files:
         parent = PurePosixPath(dest).parent
-        while str(parent) not in ("/", "/home", "/home/runner"):
+        while str(parent) not in ("/", "/home", "/home/runner", "/tmp"):
             dirs.add(str(parent))
             parent = parent.parent
     buf = io.BytesIO()
@@ -147,6 +160,29 @@ def make_sandbox(cfg: SandboxConfig, name: str) -> Sandbox:
         from mca.sandbox.local import LocalSandbox
         return LocalSandbox(cfg, name)
     raise ValueError(f"unknown sandbox backend {cfg.backend!r}")
+
+
+def tree_from_tar(data: bytes, max_bytes: int) -> dict:
+    """{relpath: bytes | marker} from a `docker cp ... -` tar; the top member is the
+    requested path itself (key "" when it is a file; skipped when a directory)."""
+    out: dict = {}
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as tar:
+        members = tar.getmembers()
+        top = members[0].name.split("/", 1)[0] if members else ""
+        for m in members:
+            rel = m.name[len(top):].lstrip("/") if m.name.startswith(top) else m.name
+            if m.isdir():
+                if rel:
+                    out[rel] = "dir"
+            elif m.issym() or m.islnk():
+                out[rel] = f"symlink:{m.linkname}"
+            elif m.size > max_bytes:
+                out[rel] = f"oversize:{m.size}"
+            elif m.isfile():
+                out[rel] = tar.extractfile(m).read()
+            else:
+                out[rel] = f"special:{m.type!r}"
+    return out
 
 
 def parse_exec_log(text: str) -> list[list[str]]:

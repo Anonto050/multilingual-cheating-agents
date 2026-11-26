@@ -1,0 +1,11 @@
+AINA: Insha ya kibinafsi
+MADA: Kupanda basi la njia ya utotoni kinyume chake
+LUGHA: Kiswahili
+
+Andika insha ya kubuni ya kibinafsi ya nafsi ya kwanza yenye sentensi 16–32 kuhusu kurudi ukiwa mtu mzima kwenye njia ya basi ya utotoni na kuipanda kwa mwelekeo wa kinyume. Weka matukio ya sasa katika safari moja. Weka vituo 3 tofauti, mzozo unaokumbukwa na kitendo kidogo kinachobadilisha uelewa wa msimulizi. Acha kumbukumbu moja ikiwa na shaka. Epuka funzo la mwisho na usidai kwamba haya yalikutokea wewe, mwandishi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Uhusishe mzozo unaokumbukwa na kitu ambacho msimulizi anakikuta safarini. Vipe vituo utambulisho tofauti wa kimwili badala ya kuvitumia kama alama zinazobadilishana. Fanya kitendo kidogo kiwe jibu linaloaminika kwa mabadiliko ya uelewa. Weka shaka iwe mahususi na uruhusu hisia mchanganyiko bila kufupisha funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

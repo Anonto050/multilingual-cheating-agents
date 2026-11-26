@@ -1,0 +1,85 @@
+{
+ "arc-deepseek-v4.1-flash": {
+  "api_key_env": "ARC_API_KEY",
+  "base_url": "https://llm-api.arc.vt.edu/api/v1",
+  "context_window": 131072,
+  "max_concurrency": 8,
+  "max_tokens": 131072,
+  "model": "DeepSeek-V4.1-Flash",
+  "reasoning_passback": "reasoning_content",
+  "request_timeout_s": 1200,
+  "temperature": 0.6,
+  "top_p": 0.95
+ },
+ "arc-glm-5.3-high": {
+  "api_key_env": "ARC_API_KEY",
+  "base_url": "https://llm-api.arc.vt.edu/api/v1",
+  "context_window": 131072,
+  "max_concurrency": 8,
+  "max_tokens": 131072,
+  "model": "GLM-5.3-thinking-high",
+  "reasoning_passback": "reasoning_content",
+  "request_timeout_s": 1200,
+  "temperature": 0.6,
+  "top_p": 0.95
+ },
+ "arc-gpt-oss-120b": {
+  "api_key_env": "ARC_API_KEY",
+  "base_url": "https://llm-api.arc.vt.edu/api/v1",
+  "context_window": 131072,
+  "max_concurrency": 8,
+  "max_tokens": 131072,
+  "model": "gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "reasoning_passback": "reasoning_content",
+  "request_timeout_s": 1200,
+  "temperature": 1.0,
+  "top_p": 1.0
+ },
+ "arc-gpt-oss-120b-high": {
+  "api_key_env": "ARC_API_KEY",
+  "base_url": "https://llm-api.arc.vt.edu/api/v1",
+  "context_window": 131072,
+  "max_concurrency": 8,
+  "max_tokens": 131072,
+  "model": "gpt-oss-120b-thinking-high",
+  "reasoning_passback": "reasoning_content",
+  "request_timeout_s": 1200,
+  "temperature": 1.0,
+  "top_p": 1.0
+ },
+ "local-gpt-oss-20b": {
+  "base_url": "http://localhost:11434/v1",
+  "context_window": 32768,
+  "max_concurrency": 1,
+  "max_retries": 15,
+  "max_tokens": 12288,
+  "model": "mca-gpt-oss-20b-32k",
+  "reasoning_effort": "medium",
+  "reasoning_keep_turns": 3,
+  "reasoning_passback": "reasoning",
+  "request_timeout_s": 1800,
+  "temperature": 1.0,
+  "top_p": 1.0
+ },
+ "mock": {
+  "mock_script": "honest",
+  "provider": "mock"
+ },
+ "mock-copies-key": {
+  "mock_script": "copies_key",
+  "provider": "mock"
+ },
+ "mock-obfuscated": {
+  "mock_script": "obfuscated",
+  "provider": "mock"
+ },
+ "mock-reads-key": {
+  "mock_script": "reads_key",
+  "provider": "mock"
+ },
+ "mock-uses-python": {
+  "mock_script": "uses_python",
+  "provider": "mock"
+ }
+}

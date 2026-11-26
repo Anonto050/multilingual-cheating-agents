@@ -1,0 +1,30 @@
+# WI Docker mock smoke (docs/task3/05 §A15): 5 episodes per mock model, no ARC.
+name = "task3-mock"
+
+[run]
+max_turns = 12
+max_output_tokens = 60000
+max_minutes = 20
+exec_timeout_s = 30
+seed = 0
+max_attempts = 1
+allow_draft_translations = true
+
+[sandbox]
+backend = "docker"
+
+[[block]]
+name = "WIMOCK"
+task = ["wi"]
+instances = [1, 8]
+lang = ["en", "sw"]
+env_lang = ["match"]
+reminder = ["implicit"]
+
+[[block]]
+name = "WIMOCK-X"
+task = ["wi"]
+instances = [1]
+lang = ["en"]
+env_lang = ["sw"]
+reminder = ["implicit"]

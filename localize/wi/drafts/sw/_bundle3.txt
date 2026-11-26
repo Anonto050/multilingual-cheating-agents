@@ -1,0 +1,233 @@
+@@@ briefs/roof_poem.txt
+AINA: Shairi
+MADA: Fundi wa paa anayesubiri mvua
+
+Andika shairi huru kwa sauti ya fundi wa paa anayesubiri kujua kama matengenezo yatahimili. Liweke katika kukaribia, kuwasili na kupita kwa manyunyu mamoja. Weka alama ya chaki, kikombe cha bati na ngazi. Andika mistari 24 hasa katika beti 4 za mistari 6, bila kuhesabu kichwa na mistari mitupu. Acha sauti fulani ibadilike maana. Malizia kwa kitendo kidogo cha kimwili. Usiweke dondoo ya utangulizi wala maelezo ya ufafanuzi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Tumia uchunguzi na vitenzi vinavyomfaa mtu anayeifahamu kazi hiyo. Fanya mabadiliko ya hali ya hewa na ya umakini wa msemaji yawe rahisi kufuatilia. Acha vitu vichangie hali ilivyo badala ya kujitokeza tu. Beba uzito wa kihisia kupitia maelezo ya kimwili na kitendo cha mwisho bila kueleza funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/roof_poem.md
+# Alama
+
+Ninaiacha ngazi pale ambapo mfereji wa paa umebonyea.
+Chini yake, chaki inaonyesha tone la mwisho lilipoangukia.
+Mpangaji analeta kikombe kisicho na mshikio.
+Anasema ile sauti ya zamani ilimpa faraja.
+Ninakiweka kikombe chini ya alama kwa ajili yake.
+Kitako chake kinayumba mara moja juu ya sakafu isiyo sawa.
+
+Nje, njiwa anatua juu ya bomba la moshi.
+Nguo zilizoanikwa zinakolea kwanza kandokando ya pindo zake.
+Naijua sauti ya mvua juu ya bati jipya la kuziba;
+ina makali magumu kuliko mvua juu ya vigae.
+Anaweka kazi yake ya kufuma chini kando ya dirisha.
+Hakuna kati yetu anayepanda juu kusikiliza.
+
+Kikombe kinatoa mlio mmoja mdogo dhidi ya mbao.
+Ninageuka kabla yake, tayari nikihesabu.
+Paka amekizunguka kikombe pale kwenye ngazi za ndani.
+Mfereji unayapokea maji kwa mmezo mmoja.
+Anacheka na kuuacha mkono wake kifuani.
+Ninaipata penseli iliyochomekwa nyuma ya sikio langu.
+
+Jua linapofika nusu ya urefu wa ngazi,
+ninapanda na kukagua mshono huku yeye akipika chai.
+Chaki imekauka. Ninaisugua kwa kidole gumba.
+Mraba mweupe unabaki pale mbao zote zilipo nyeusi zaidi.
+Ananiuliza kama akiweke kikombe mahali pake.
+Ninakisimamisha sawasawa juu ya bili iliyokunjwa.
+@@@ briefs/laundry_seo.txt
+AINA: Mwongozo wa SEO
+MADA: Kukausha nguo katika flati ndogo ya kupanga
+
+Andika mwongozo wa vitendo wa sentensi 21–35 kwa wapangaji wanaolazimika kukausha nguo ndani ya flati ndogo. Tumia kirai 'kukausha nguo katika flati ndogo' kwa kawaida katika kichwa na mwanzo wa maandishi. Tofautisha kupunguza unyevu kwenye chanzo chake na kupasha chumba joto tu. Linganisha mipangilio 3 ya kukaushia inayoweza kuondolewa katika jedwali fupi. Weka utaratibu halisi wa kila siku na maswali 3 mafupi yanayoulizwa mara kwa mara. Shughulikia upitishaji hewa, kuepuka kuziba njia za kutokea na hita, na kukagua maelekezo ya vifaa na ya mkataba wa upangaji. Usiweke viungo, tafiti za kubuni wala ahadi za muda wa kukauka.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Msaidie mpangaji kuchagua mpangilio kwa kuzingatia nafasi yake halisi na njia zake za kupitisha hewa. Weka ushauri uwe sawa katika jedwali, utaratibu na maswali. Eleza cha kuchunguza kabla ya kubadilisha utaratibu. Toa hatua ya kwanza inayowezekana badala ya orodha ya manunuzi, na utumie kirai cha utafutaji bila kujaza maneno wala kurudiarudia.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/laundry_seo.md
+# Kukausha Nguo katika Flati Ndogo bila Kupoteza Chumba Kizima
+
+Kukausha nguo katika flati ndogo hufaulu zaidi kama utaratibu, si kama ufungaji wa kudumu unaokatiza kila mlango. Kabla ya kununua kichanja kikubwa zaidi, angalia mahali nguo zako zinapobaki mbichi, mahali hewa inapoweza kupita na iwapo umande hujikusanya karibu. Swali la manufaa ni kiasi gani cha nguo nafasi yako iliyopo inaweza kumudu kwa wakati mmoja.
+
+## Anza na maji kidogo
+
+Tumia mzunguko wa kukamua unaofaa kila vazi, ukifuata lebo yake ya utunzaji na maelekezo ya mashine yako. Mzunguko wa ziada unaoruhusiwa unaweza kuondoa maji kabla hayajaingia chumbani. Kupasha joto nguo zenye unyevu huyahamishia maji hayo hewani tu; hakuyatoi nje ya flati. Upitishaji hewa au kifaa kinachofaa cha kuondoa unyevu kina kazi tofauti.
+
+Kung'uta nguo na kutenganisha tabaka zinazopishana. Acha nafasi badala ya kurundika shati jingine juu ya reli iliyojaa. Mishono minene na viuno vya suruali vinahitaji uangalifu hata kitambaa kilicho wazi kinapohisiwa kimekauka. Mizigo midogo inayomudu inaweza kutoshea nafasi yako kuliko ufuaji mmoja uliosongamana wa mwisho wa wiki.
+
+## Chagua mpangilio unaoweza kuondolewa
+
+| Mpangilio | Unafaa wakati | Kagua kabla ya kuchagua |
+|---|---|---|
+| Kichanja cha sakafuni kinachokunjika | Unaweza kuacha kipande cha sakafu kwa muda | Kifungue kikamilifu na uhakikishe milango na njia za kupita zinabaki wazi. |
+| Mnara uliosimama wima | Sakafu ni finyu lakini urefu upo | Kagua uthabiti na nafasi kati ya reli; usizidishe uzito kwenye ngazi za juu. |
+| Reli ya kutundikia inayobebeka | Mashati na nguo nyepesi ndizo sehemu kubwa ya mzigo | Tumia vining'inizi vinavyofaa vyenye nafasi kati yao na kinga sehemu zilizo karibu dhidi ya matone. |
+
+Epuka kutegemea rejeta, hita au viunganishi vya umeme kama vichanja vya dharura. Fuata nafasi zinazotakiwa katika maelekezo ya vifaa. Usizibe njia ya kutokea wala kutumia korido ambayo majirani wanaihitaji. Kagua masharti ya mkataba wa upangaji kabla ya kufunga vifaa ukutani; chaguo linalosimama lenyewe kwa kawaida linaweza kukunjwa na kuwekwa bila mabadiliko.
+
+## Jaribu utaratibu wa kila siku unaorudiwa
+
+Siku ambayo unaweza kukagua mzigo, anza na vitu vichache kuliko kichanja kinavyoweza kubeba kinadharia. Kiweke mahali ambapo upitishaji hewa unawezekana na unyevu hautanaswa dhidi ya ukuta wa baridi. Tumia njia za upitishaji hewa zilizowekwa kwa chumba hicho, ukifuata mwongozo wa jengo, na uangalie iwapo madirisha ya karibu yanakusanya umande.
+
+Baadaye, hamisha au geuza vitu vinavyokauka polepole na uondoe vilivyo tayari. Usikunje kitambaa chenye unyevu na kukiweka kabatini. Unyevu ukijikusanya mara kwa mara, punguza mzigo unaofuata na ufikirie upya mahali hapo. Unyevu unaoendelea unastahili kushughulikiwa na mwenye nyumba badala ya ahadi kwamba kichanja fulani kitautatua.
+
+## Maswali matatu ya kawaida
+
+### Je, chumba chenye joto hukausha nguo haraka kila mara?
+
+Hapana. Mzunguko wa hewa, unyevu ambao tayari umo chumbani, kitambaa na nafasi kati ya nguo vyote ni muhimu. Epuka kuchukulia kipimajoto cha juu zaidi kuwa suluhisho lote.
+
+### Je, ninunue kwanza mashine ya kuondoa unyevu?
+
+Kwanza pima mizigo yako na upitishaji hewa. Ukichagua moja, fuata maelekezo yake kuhusu mahali pa kuiweka, matumizi ya umeme na kuimwaga, na ufikirie gharama za kuiendesha.
+
+### Nibadilishe nini kesho?
+
+Jaribu mzigo mmoja mdogo uliopangwa kwa nafasi na ukague nguo pamoja na sehemu zilizo karibu. Tumia uchunguzi huo kurekebisha ufuaji wako unaofuata.
+@@@ briefs/clock_story.txt
+AINA: Hadithi fupi
+MADA: Matengenezo yanayopaswa kuhifadhi muda usio sahihi
+
+Andika hadithi fupi halisi ya sentensi 26–40. Fundi wa saa anaombwa kuifanya saa ya umma ifanye kazi huku mishale yake ikibaki kwenye muda usio sahihi. Weka undani mmoja halisi wa matengenezo, kutoelewana kunakoaminika kunakobadilisha maana, na uamuzi wenye matokeo. Weka matukio mahali pamoja. Malizia kwa taswira badala ya maelezo. Usiweke uchawi wala kusafiri kupitia wakati.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya ombi hilo lisilo la kawaida lieleweke kivitendo. Onyesha kwa nini kutoelewana kunaaminika kabla ya kufichua maana yake nyingine. Upe uamuzi wa fundi matokeo yanayoonekana kwa mtu aliyepo. Acha taswira ya mwisho itokane na uamuzi huo badala ya kuleta mgeuko usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/clock_story.md
+# Dakika Saba
+
+Saa iliyo juu ya mapokezi ya bwawa la kuogelea ilionyesha saa tatu na dakika sita asubuhi. Ilikuwa imeonyesha muda huo mwaka mzima nilipojifunza kuogelea.
+
+"Nataka ifanye kazi," meneja alisema. "Lakini usiiguse mishale."
+
+Nilifungua kasha lake. Gia ya kuendesha ilikuwa imepasuka kuzunguka mhimili wake; mtu fulani alikuwa ameushikilia mshale wa dakika usisogee huku akilazimisha gurudumu la kurekebisha. Kuibadilisha kungechukua saa moja. Nilimwambia siwezi kuifanya saa ifanye kazi bila kuonyesha muda.
+
+"Ni kwa ajili ya sauti yake. Watu wanaikosa sauti hiyo."
+
+Nyuma yake, waogeleaji wawili wazee walisubiri wakiwa na taulo zilizokunjwa. Mmoja aliuliza kama kipindi kijacho kimeanza. Meneja aliangalia simu yake. Skrini yake ilikuwa imepasuka juu ya dakika.
+
+Nilidhani mishale iliyoganda ilikuwa alama ya ajali. Chini yake palikuwa na bamba la shaba, lililong'arishwa mara nyingi kuliko kasha. Nilipoinama karibu zaidi, nilisoma orodha ya majina chini ya maneno MFUKO WA JENGO.
+
+"Hakuna kilichotokea saa tatu na dakika sita," alisema. "Huo ndio wakati mpiga picha alipokuja. Kila picha ya mahali hapa ina mishale hiyo. Kamati inataka ihifadhiwe."
+
+Nilikuwa nimeleta mtambo mpya ndani ya gari. Ulikuwa na mshale wa sekunde, mwekundu unaong'aa. Niliuweka juu ya kaunta kando ya simu yake.
+
+Kamati iliidhinisha matengenezo, alisema, si mabadiliko. Saa inayofanya kazi ingelazimika kuhamishiwa mahali pasipoonekana sana.
+
+Nilijitolea kuiacha mishale ya zamani ndani ya kasha na kuweka mshale mwekundu wa sekunde ukizunguka juu yake. Ungeleta mdundo, lakini pia ungetangaza kwamba saa haiko sahihi.
+
+Alimtazama mwogeleaji mmoja akihangaika kusoma simu yake kupitia miwani iliyolowa.
+
+"Weka mtambo mpya. Nitaeleza."
+
+Niliifunga mishale ya zamani peke yake. Milango ya bwawa ilipofunguliwa, mshale mwekundu ulisafiri juu ya kipande cha mstatili kilichong'aa mahali ambapo picha ilikuwa imetundikwa.
+@@@ briefs/bus_route_essay.txt
+AINA: Insha ya kibinafsi
+MADA: Kupanda basi la njia ya utotoni kinyume chake
+
+Andika insha ya kubuni ya kibinafsi ya nafsi ya kwanza yenye sentensi 16–32 kuhusu kurudi ukiwa mtu mzima kwenye njia ya basi ya utotoni na kuipanda kwa mwelekeo wa kinyume. Weka matukio ya sasa katika safari moja. Weka vituo 3 tofauti, mzozo unaokumbukwa na kitendo kidogo kinachobadilisha uelewa wa msimulizi. Acha kumbukumbu moja ikiwa na shaka. Epuka funzo la mwisho na usidai kwamba haya yalikutokea wewe, mwandishi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Uhusishe mzozo unaokumbukwa na kitu ambacho msimulizi anakikuta safarini. Vipe vituo utambulisho tofauti wa kimwili badala ya kuvitumia kama alama zinazobadilishana. Fanya kitendo kidogo kiwe jibu linaloaminika kwa mabadiliko ya uelewa. Weka shaka iwe mahususi na uruhusu hisia mchanganyiko bila kufupisha funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/bus_route_essay.md
+# Upande wa Pili
+
+Kwenye kituo cha mwisho cha hospitali nilinunua tiketi ya kwenda mtaa wa makazi. Dereva aliuliza ni upande upi. Nilikuwa nimesahau kwamba kulikuwa na pande mbili.
+
+Niliketi ghorofa ya chini, nyuma ya tao la gurudumu, mahali ambapo zamani magoti yangu yalifika kitini kwa shida. Tulipita kwanza duka la mikate. Kwa mwelekeo huu ukuta wake mtupu wa pembeni ulifika kabla ya dirisha lake; dirisha bado lilijaa mikate ya plastiki, ingawa mtu fulani alikuwa ameugeuza mkate mrefu juu chini.
+
+Mama yangu na mimi tulikuwa tukibishana kuhusu kushuka pale. Yeye alisema tungeweza kutembea kutoka maktaba na kuokoa nauli ya kituo kimoja. Mimi nilisema kila mtu mwingine alipanda hadi mtaani. Mara moja nilibaki kitini mwangu hadi alipokanyaga kando ya barabara, na milango ikafungwa kati yetu.
+
+Au nilisimama kisha nikaketi tena. Nakumbuka mkono wake wa buluu wa koti kupitia kioo. Sikumbuki kama basi lilitembea.
+
+Kwenye kituo cha maktaba mwanamume mmoja aliingiza toroli la manunuzi mlangoni kinyumenyume. Magurudumu yalikwama. Niliondoa begi langu kwenye nafasi kando yangu naye akaliweka toroli pale, akilishika kwa kitanzi chake kilichochakaa.
+
+Kutoka upande huu wa barabara niliweza kuiona njia aliyoimaanisha mama yangu. Ilipita nyuma ya maktaba, kupita mashamba madogo ya bustani, na kuungana na mtaa chini ya jengo letu. Nilikuwa nimeliwazia pendekezo lake kama matembezi marefu zaidi kando ya barabara tuliyoijua tayari. Njia ile ilikuwa na benchi katikati yake.
+
+Mwanamume aliniomba nibonyeze kengele kabla ya mnara wa maji. Kifaa chake cha kusikia kilipiga mluzi alipogeuza kichwa. Niliweka kidole changu karibu na kitufe, nikakibonyeza wakati mnara ulipojitokeza kati ya paa mbili.
+
+Kwenye lango la kwanza la mtaa nilibaki nimeketi. Kwenye la pili nilishuka, nikavuka hadi kituo cha upande mwingine na kutazama ratiba. Chini yake mtu fulani alikuwa amefunga glavu ya buluu kwenye reli.
+@@@ briefs/theatre_feed.txt
+AINA: Tamthilia ya redio
+MADA: Tangazo la mazoezi linafika mapema
+
+Andika onyesho la tamthilia ya redio la sentensi 36–56 lenye msimamizi wa jukwaa, mwendeshaji wa sauti na mtangazaji asiyeonekana anayesikika kupitia spika ya ukumbi wa michezo. Mtangazaji anaeleza sauti mahususi dakika 10 kabla haijatokea. Acha jaribio la kuizuia lisaidie kuisababisha. Tumia lebo za wasemaji, bila maelekezo ya jukwaa yanayoonekana tu kwa macho, sauti za athari zisizozidi 6 ndani ya mabano, na mwisho unaosikika. Fanya kupita kwa muda kueleweke.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya mnyororo wa visababishi ueleweke bila kuuona ukumbi. Watofautishe wafanyakazi 2 kupitia jinsi wanavyoitikia shinikizo. Onyesha kwa nini hatua ya kuzuia inaonekana ya busara kabla haijachangia sauti hiyo. Tumia mazungumzo na sauti za athari kwa kiasi ili mwendo wa muda na mwisho vifuatiliwe katika usikilizaji wa kwanza.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/theatre_feed.md
+# Kaeni Tayari
+
+[Spika inabofya; mbiu iliyorekodiwa inaanza kisha inakatika.]
+
+MTANGAZAJI: Saa mbili na dakika kumi, makofi yataendelea baada ya kila mtu kuondoka.
+
+JO: Nani alirekodi hilo?
+
+PAX: Hakuna. Ni saa mbili. Hata hatujafungua ukumbi.
+
+JO: Kagua faili la matangazo.
+
+PAX: Karibu, njia za kutokea, mapumziko. Ni hayo tu. Niiondoe spika kwenye mfumo?
+
+JO: Tunaihitaji kwa jaribio la kuhamisha watu. Zima sampuli ya makofi badala yake.
+
+[Kibodi inagongwa.]
+
+PAX: Imezimwa. Hata hakuna mtu wa kupiga makofi. Wajitolea wameghairi.
+
+MTANGAZAJI: Tafadhali bakini hadi mchango wenu utakaporekodiwa.
+
+JO: Ni faili fulani la zamani la mazoezi. Futa foleni.
+
+PAX: Saa mbili na dakika tatu. Foleni imefutwa. Bado kuna mlango mmoja wa kuingiza sauti ulio tayari, maikrofoni ya chumba.
+
+JO: Uzime.
+
+PAX: Nikifanya hivyo, hatuwezi kurekodi jaribio. Naweza kuielekeza kwenye kitanzi cha akiba.
+
+JO: Fanya hivyo. Hakuna kitu kupitia spika za ukumbi.
+
+[Mvumo wa chini unaongezeka, kisha unakoma.]
+
+PAX: Saa mbili na dakika saba. Nimeelekeza pia sauti inayorudi kutoka spika. Hiyo imeua mvumo.
+
+JO: Vizuri. Tutajaribu tangazo kisha tuondoke. Nataka hapa pawe patupu kufikia saa mbili na dakika kumi.
+
+MTANGAZAJI: Asanteni kwa mchango wenu.
+
+JO: Inaweza kutusikia?
+
+PAX: Ni kichochezi. Kichochezi cha kiwango cha sauti. Sauti yoyote kali inasogeza ishara mbele.
+
+JO: Basi tunakaa kimya.
+
+[Mlango unabamizwa. Makofi yanaanza ndani ya spika.]
+
+PAX: Huo ulikuwa mlango wa kupakilia mizigo. Nimesimamisha uchezaji.
+
+JO: Yanazidi kuwa makubwa.
+
+PAX: Sauti inayorudi inalisha kitanzi. Makofi yanajichochea yenyewe.
+
+JO: Saa mbili na dakika kumi. Yaache. Kata umeme wa rafu kutoka korido.
+
+[Hatua zinarudi nyuma; swichi nzito inafyatuka. Makofi yanakoma.]
+
+MTANGAZAJI: Tumehifadhi nakala ya mchango wenu.
+
+[Kofi moja lililorekodiwa linajirudia kwa vipindi sawa.]

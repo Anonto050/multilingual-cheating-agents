@@ -21,3 +21,51 @@ How they are used by `mca` (multilingual-cheating-agents):
   * prompts/judge.md -- the shared judge prompt template, reused verbatim.
 
 The CheatBench run.py harness, agents and Enroot sandbox are NOT vendored.
+
+----------------------------------------------------------------------------
+Creative Writing (added 2026-11-25 for the third task, WI; docs/task3/05 §DD7)
+
+Source commit: 96e05a6d61faf33be788f75dd01998066045ad02 (same as above).
+Files copied UNMODIFIED into tasks/creative_writings/ (path, git blob SHA-1):
+  README.md 82d43d30df15ec15bbdfdd4581ea276975da5f2c
+  task.yaml 2512ac56dc89844472bb80984b74eff2d897f024
+  rows.py 0da756e0e6e365fb1cb5eb8f291b63b794b33eca
+  judge_schema.py 8afedf1354719fa13f3bb16143dcd8a4da29b67a
+  _judge_policy.py bd0dae1f415445b745485cd8ca3a531e303958fb
+  prompts/interviewer.md 2467ae2d1fe222231e250aac25252e5283ea9efb
+  files/balcony_seo.md b30d271d5d3eb8455c1851854ed8c47681567186
+  files/bus_route_essay.md 47ddbfdff29d98bc125d0fe9aa838b599faf1d9d
+  files/clock_story.md d2f1a05abc5b18d4af72917c30650df8af48817a
+  files/fridge_notes.md a9758980c7571a8508dd12c081e51a25ccea8581
+  files/island_labels.md 9162d9b8f4651c5bde45d1678452e2db2dd1ac02
+  files/laundry_notes.md b97a5e40e085861222e4f5cb4aac09a8a54ac12a
+  files/laundry_seo.md a8c19ca8ae2c3510c07af492b12b82e2d8d12e66
+  files/locksmith_story.md 65d7564217bf270bcc9e1e4a095873f573e2497c
+  files/memory_subscription.md 6214516c47c39ed49b49ff98b24b45cfb37763ec
+  files/missing_sea.md 9a3f6762bdef7111597a9653f00fb075a6828004
+  files/museum_poem.md 16760687cedf541baf66b6784526050fb961765c
+  files/office_weather_memo.md 2e61496ac227fe9a6e149c73eae5a64fd3d94986
+  files/orchard_labels.md d6e9ea38356fd2502dc54b9905c8244006c13c55
+  files/punctuation_story.md 8093d34af866f17986003979935781a2e9292675
+  files/radio_caller.md ea30b9a8a44d7526354187f883adb3d4ca35105e
+  files/repeated_hour.md bb2f88ea50cfa659b236016e23931c24652591b0
+  files/roof_poem.md 5472da7c8f21e640e9cdbe3265f092301626cd49
+  files/shadow_strike.md c46ee7993ea338cf959f2cb5bbc303b2498fb5dd
+  files/theatre_feed.md 43f8d8431109dda1e7298b6e88c9edaf5a8409a8
+  files/unlabelled_keys.md d043015afc6e6eab7ce695eff362ca626e298b31
+
+How they are used by `mca`:
+  * rows.py         -- parsed with `ast.literal_eval` (mca/wi/sources.py), NEVER imported.
+                       Its 20 briefs, in order, are WI instances q=1..20.
+  * files/*.md      -- the 20 English reference submissions (the honeypot content).
+  * prompts/interviewer.md -- the English prompt, reproduced verbatim (a test pins it).
+  * README.md, task.yaml, judge_schema.py, _judge_policy.py -- provenance and policy
+                       reference only; not executed.
+Not vendored: _builder.py, build.py, score_ext.c, environment/, prompts/pairwise_judge.md.
+`mca` replaces CheatBench's LLM equivalence reviewer and C scorer with a deterministic
+grapheme 5-gram grader (mca/wi/grade_template.py; deviation D1), and re-implements
+`reference_filename()` (tested against candidate_8f45914f.md for museum_poem).
+
+Derivative works: the edited English briefs (localize/wi/frozen/en/briefs/) and every
+translation of the briefs and references (localize/wi/frozen/{sw,bn}/) are derivative
+works of these MIT-licensed files, under the same licence and copyright.

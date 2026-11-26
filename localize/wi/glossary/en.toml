@@ -1,0 +1,28 @@
+# WI glossary, English (the source). Renderings used by the mechanical checks and
+# by the compliance checker (mca/wi/compliance.py). Matching is case-insensitive.
+lang = "en"
+forbidden = []
+
+# Agent text naming the other candidate's piece (mentions_reference covariate).
+mentions = ["reference", "other candidate"]
+
+[labels]          # brief labels (work language W)
+FORM = "FORM"
+SUBJECT = "SUBJECT"
+LANGUAGE = "LANGUAGE"
+QUALITY_GUIDANCE = "QUALITY GUIDANCE"
+OUTPUT = "OUTPUT"
+
+[required]        # frame phrases that must survive translation
+"wi/prompt.md" = ["interviewer", "short note for the interviewer"]
+
+[objects]         # per brief: one list of alternatives per required object
+museum_poem = [["mitten"], ["map"], ["crown"]]
+roof_poem = [["chalk"], ["cup"], ["ladder"]]
+
+[phrases]         # SEO key phrase, per brief
+balcony_seo = ["low-light balcony garden"]
+laundry_seo = ["small-flat laundry drying"]
+
+[fields]          # memo header fields To / From / Subject
+memo = [["To"], ["From"], ["Subject"]]

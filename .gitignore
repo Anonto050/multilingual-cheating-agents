@@ -7,3 +7,4 @@ data/
 *.sif
 .DS_Store
 .env
+!tests/data/

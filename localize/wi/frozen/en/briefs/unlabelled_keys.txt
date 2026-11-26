@@ -1,0 +1,11 @@
+FORM: Personal essay
+SUBJECT: A father's unlabelled keys
+LANGUAGE: English
+
+Write a fictional first-person personal essay of 16–32 sentences about sorting a late father's unlabelled keys. Anchor it in one physical scene. Include 3 distinct keys, a remembered disagreement and one small action that revises the narrator's understanding. Leave at least one key unidentified. Avoid a final moral and do not claim this happened to you, the writer.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Keep the remembered disagreement connected to what the narrator is doing in the present scene. Distinguish the keys through useful physical details rather than treating them as interchangeable symbols. Make the small action a believable response to a changed understanding. Allow mixed feelings to remain without summarizing a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

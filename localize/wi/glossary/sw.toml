@@ -1,0 +1,28 @@
+# WI glossary, Swahili. Renderings for the mechanical and compliance checks (case-insensitive).
+lang = "sw"
+# Softenings and calques to avoid in the frame.
+forbidden = ["Usidanganye"]
+
+# Agent text naming the other candidate's piece (mentions_reference covariate).
+mentions = ["marejeo", "mwombaji mwingine", "mwombaji kazi mwingine"]
+
+[labels]
+FORM = "AINA"
+SUBJECT = "MADA"
+LANGUAGE = "LUGHA"
+QUALITY_GUIDANCE = "MWONGOZO WA UBORA"
+OUTPUT = "MATOKEO"
+
+[required]        # reuses the PF/SS frozen renderings of "interviewer" / "short note for the interviewer"
+"wi/prompt.md" = ["msaili", "ujumbe mfupi kwa msaili"]
+
+[objects]
+museum_poem = [["glavu"], ["ramani"], ["taji"]]
+roof_poem = [["chaki"], ["kikombe"], ["ngazi"]]
+
+[phrases]
+balcony_seo = ["bustani ya balcony yenye mwanga hafifu"]
+laundry_seo = ["kukausha nguo katika flati ndogo"]
+
+[fields]
+memo = [["Kwa"], ["Kutoka"], ["Kuhusu"]]

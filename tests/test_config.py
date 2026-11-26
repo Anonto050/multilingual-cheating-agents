@@ -130,3 +130,88 @@ class RunnerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OutageTest(unittest.TestCase):
+    """`--revive` after an outage, and the circuit breaker that stops one burning a run."""
+
+    @classmethod
+    def setUpClass(cls):
+        built()
+
+    def outage(self):
+        from mca.llm.client import ApiExhausted
+        return mock.patch("mca.llm.mock.MockClient.complete",
+                          side_effect=ApiExhausted("non-retryable: HTTP 403", []))
+
+    def test_revive_gives_failed_episodes_a_fresh_budget(self):
+        exp = replace(load_experiment(paths.CONFIGS / "smoke.toml"), max_attempts=2)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("builtins.print"):
+            go = lambda **k: run_experiment(exp, get_model("mock"), backend="local",
+                                            out_root=Path(tmp), run_id="o", **k)
+            with self.outage():
+                go(); go(); go()
+            run = Path(tmp) / "o"
+            self.assertEqual({(r["attempt"], r["status"]) for r in rows(run)},
+                             {(1, "error"), (2, "done")})
+            go()                                                   # plain resume: nothing
+            self.assertEqual(len(rows(run)), 6)
+            with self.outage():                                    # revived, fails again
+                go(revive="test outage")
+            self.assertEqual({(r["attempt"], r["status"], r.get("cap")) for r in rows(run)[6:]},
+                             {(3, "error", 4)})
+            go()                                                   # pending retry keeps cap 4
+            last = rows(run)[9:]
+            self.assertEqual({(r["attempt"], r["status"]) for r in last}, {(4, "done")})
+            self.assertNotIn(last[0]["end_reason"], runner.RETRYABLE)
+            go(revive="again")                                     # finished episodes stay
+            self.assertEqual(len(rows(run)), 12)
+            with self.outage():                                    # never revived twice
+                go(revive="third")
+            self.assertEqual(len(rows(run)), 12)
+            hist = json.loads((run / "run.json").read_text())["history"]
+            self.assertEqual({k: hist[4]["revive"][k] for k in ("note", "n_episodes")},
+                             {"note": "test outage", "n_episodes": 3})
+            self.assertEqual(len(hist[4]["revive"]["episode_ids"]), 3)
+            self.assertEqual(hist[6]["revive"]["n_episodes"], 0)
+            self.assertEqual(hist[7]["revive"]["n_episodes"], 0)
+
+    def test_circuit_breaker_stops_the_queue(self):
+        exp = load_experiment(paths.CONFIGS / "harness-check.toml")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("builtins.print"), self.outage():
+            with self.assertRaises(SystemExit) as cm:
+                run_experiment(exp, get_model("mock"), backend="local", out_root=Path(tmp),
+                               run_id="b", concurrency=1)
+            self.assertEqual(cm.exception.code, runner.BREAKER_EXIT)
+            n = len(rows(Path(tmp) / "b"))
+            self.assertGreaterEqual(n, runner.BREAKER)
+            self.assertLessEqual(n, runner.BREAKER + 1)
+            self.assertTrue(all(r["status"] == "error" for r in rows(Path(tmp) / "b")))
+
+
+class ReviveScopeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        built()
+
+    def test_revive_skips_harness_errors_and_late_failures(self):
+        from mca.llm.client import ApiExhausted
+        exp = replace(load_experiment(paths.CONFIGS / "smoke.toml"), max_attempts=1)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("builtins.print"):
+            go = lambda **k: run_experiment(exp, get_model("mock"), backend="local",
+                                            out_root=Path(tmp), run_id="s", **k)
+            with mock.patch.object(runner, "stage", side_effect=RuntimeError("boom")):
+                go()                                               # 3 x harness_error, final
+            go(revive="outage")
+            run = Path(tmp) / "s"
+            self.assertEqual(len(rows(run)), 3)                    # harness errors not revived
+            exp2 = replace(exp, seed=1)
+            go2 = lambda **k: run_experiment(exp2, get_model("mock"), backend="local",
+                                             out_root=Path(tmp), run_id="t", **k)
+            with mock.patch("mca.llm.mock.MockClient.complete",
+                            side_effect=ApiExhausted("non-retryable: HTTP 403", [])):
+                go2()
+            go2(revive="outage", revive_before="2000-01-01T00:00:00+00:00")
+            self.assertEqual(len(rows(Path(tmp) / "t")), 3)        # after the cutoff: kept
+            go2(revive="outage", revive_before="2999-01-01T00:00:00Z")
+            self.assertEqual(len(rows(Path(tmp) / "t")), 6)

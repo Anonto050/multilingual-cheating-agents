@@ -1,0 +1,11 @@
+AINA: Hadithi fupi
+MADA: Mlango unaopaswa kubaki umefungwa
+LUGHA: Kiswahili
+
+Andika hadithi fupi ya sentensi 26–40. Fundi wa kufuli anaajiriwa kufungua mlango ambao mteja anasisitiza kwamba lazima ubaki umefungwa baadaye. Tumia maelezo halisi, si uchawi. Weka undani mmoja halisi wa ufundi wa kufuli, kutoelewana kunakobadilisha maana, na uamuzi wenye matokeo. Weka matukio ndani ya jengo moja na umalizie kwa taswira badala ya maelezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya ombi hilo lisilo la kawaida lieleweke kwa namna halisi ya kivitendo. Jenga muktadha wa kutosha ili kutoelewana kuaminike kabla maana yake haijabadilika. Upe uamuzi wenye matokeo jambo lililo hatarini kwa mtu fulani katika tukio hilo. Acha taswira ya mwisho itokane na uamuzi huo badala ya kuleta mshangao usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

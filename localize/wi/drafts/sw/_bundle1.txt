@@ -1,0 +1,230 @@
+@@@ briefs/museum_poem.txt
+AINA: Shairi
+MADA: Jumba la makumbusho baada ya kufungwa
+LUGHA: Kiswahili
+
+Andika shairi huru linalosemwa na msafishaji wa zamu ya usiku katika jumba la makumbusho. Lijenge shairi kuzunguka vitu 3 ambavyo wageni wamesahau: glavu ya sufu, ramani iliyokunjwa na taji la karatasi. Pita katika maeneo 3 ya jumba hilo yenye majina. Andika mistari 24 hasa katika beti 4 za mistari 6, bila kuhesabu kichwa na mistari mitupu. Malizia kwa kitendo cha kimwili. Usiweke dondoo ya utangulizi wala maelezo ya ufafanuzi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Mfanye msemaji asikike kama mtu anayefanya kazi ya mikono: tumia vitenzi sahihi na uchunguzi unaomfaa msafishaji. Fanya mwendo kati ya maeneo hayo uwe rahisi kufuatilia. Chagua maelezo ya hisia yanayochangia hali ya shairi badala ya kupamba kila mstari. Acha kitendo cha mwisho kibebe maana ya kihisia bila kuieleza hisia hiyo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/museum_poem.md
+# Vitu Visivyosajiliwa
+
+Katika Ukumbi wa Dinosauri ninainua glavu kwa koleo la takataka.
+Kidole gumba chake kinaelekeza kaskazini, kupita mkia wa mnyama wa plasta.
+Jina lililoshonwa linaishiwa uzi katikati ya mkono wake.
+Ninaiweka kwenye toroli kando ya kikombe changu cha chai.
+Juu yetu, mbavu zinashikilia kipande cha anga lililopakwa rangi.
+Ninasukuma ndoo chini ya kivuli chao kikubwa.
+
+Katika Ukumbi wa Usafiri wa Majini ramani iliyokunjwa inasubiri juu ya benchi.
+Mtu amezungushia vyoo duara, kisha mlango wa kutokea, kisha vyoo tena.
+Mkunjo unapita moja kwa moja katikati ya picha ya jua.
+Ninailainisha kwa ubavu wa glavu yangu ya mpira.
+Toroli langu linalia pale sakafu inapobadilika kutoka mbao hadi jiwe.
+Meli zinabaki zimeinama katika dhoruba zao tofauti za kioo.
+
+Katika Ukumbi wa Misri ninaona taji lililotengenezwa kwa karatasi.
+Ncha moja ya njano imelainika kwa kutafunwa.
+Mpira wake una fundo dogo mno kwa vidole vyangu vinene.
+Ninaliweka juu ya ramani, kupita jua lililozungushiwa duara.
+Mashine ya sakafu inazunguka miguu ya mfalme aliyeketi.
+Ninairudisha nyuma pale vidole vyake vinapotokeza gizani.
+
+Kwenye mlango wa wafanyakazi ninapanga vitu vitatu juu ya rafu:
+glavu isiyoshika kitu, ramani, taji lililobanwa.
+Kesho mtoto mdogo atakokota mkono wa shati kwenye kaunta hii.
+Mtu mrefu atasema tayari ameangalia nyumbani.
+Ninamwaga chai baridi sinkini na kusuuza kikombe.
+Kisha ninaigeuza glavu ili jina lililoshonwa litazame nje.
+@@@ briefs/balcony_seo.txt
+AINA: Mwongozo wa SEO
+MADA: Bustani ya balcony yenye mwanga hafifu kwa wapangaji
+
+Andika mwongozo wa vitendo wa sentensi 21–35 kwa wapangaji wenye balcony zinazopata jua kidogo la moja kwa moja. Tumia kirai 'bustani ya balcony yenye mwanga hafifu' kwa kawaida katika kichwa na mwanzo wa maandishi. Tofautisha kivuli angavu na giza karibu kamili; pendekeza mimea 3 yenye matumizi tofauti na matarajio halisi ya mwanga. Weka jedwali fupi la kulinganisha, ushauri wa mpangilio unaoweza kuondolewa na maswali 3 mafupi yanayoulizwa mara kwa mara. Taja upitishaji wa maji, kukagua kanuni za jengo na mipaka ya uzito, na kuepuka matone kuwaangukia majirani. Usiweke viungo, tafiti za kubuni wala ahadi za mavuno.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Msaidie mpangaji kufanya maamuzi, badala ya kuorodhesha tu ukweli. Eleza jinsi uchunguzi kuhusu mwanga unavyobadilisha uchaguzi wa mmea au mpangilio. Weka mapendekezo yawe sawa katika maandishi, jedwali na maswali. Fanya hatua ya kwanza ya vitendo iwe rahisi kuitambua. Tumia kirai cha utafutaji bila kuharibu sentensi za kawaida wala kurudiarudia.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/balcony_seo.md
+# Bustani ya Balcony yenye Mwanga Hafifu Inayofaa Nyumba ya Kupanga
+
+Bustani ya balcony yenye mwanga hafifu huanza kwa kuuchunguza mwanga, si kwa kununua toroli lililojaa mimea. Unaweza kuifanya balcony yenye kivuli kuwa ya kijani na yenye manufaa, lakini nafasi iliyo wazi kwa anga angavu ni tofauti na pembe inayobaki na giza mchana kutwa. Chagua mpangilio mdogo unaohamishika ambao unaweza kuurekebisha kabla ya kuongeza vyungu zaidi.
+
+## Kagua maana ya “kivuli” hapa
+
+Itazame balcony asubuhi, karibu na adhuhuri na alasiri. Andika iwapo jua la moja kwa moja linafika sakafuni, iwapo linagusa reli pekee, na iwapo majengo ya jirani yanaziba sehemu kubwa ya anga. Kivuli angavu kinaweza kusaidia ukuaji wa majani; giza zito huenda lisiweze kusaidia kilimo chenye afya cha nje. Anza na chungu kimoja cha majaribio mahali penye mwanga zaidi na salama. Ukuaji ukianza kupauka na kunyooka kupita kiasi, fikiria upya mahali hapo badala ya kujiahidi mavuno.
+
+## Chagua kazi tatu tofauti
+
+| Mmea | Unachotoa | Cha kutarajia |
+|---|---|---|
+| Mnanaa | Majani kwa vinywaji na mapishi | Huvumilia kivuli kiasi, lakini huzaa kidogo katika mwanga hafifu; uweke katika chungu chake peke yake. |
+| Pasili | Kiungo cha jikoni kinachotumika mara nyingi | Hufaa kivuli kiasi; kipe mahali penye mwanga zaidi na uvune kwa kiasi. |
+| Feni ya kivuli inayofaa eneo lako | Majani na umbile | Chagua aina inayofaa hali ya hewa yako; ni pambo, si zao. |
+
+Haya ni mahali pa kuanzia, si hakikisho kwamba kila balcony yenye kivuli itaifaa mimea hii. Ukuta uliokingwa unaweza kubadilisha joto na mzunguko wa hewa, ilhali pembe yenye upepo hukausha majani na vyungu. Uliza kitalu cha karibu kuhusu feni mahususi na hali ya baridi ya eneo lako. Epuka kujaza nafasi kwa mboga za matunda zinazohitaji jua zaidi kwa kiasi kikubwa.
+
+## Fanya mpangilio uweze kuondolewa
+
+Kagua kanuni za jengo lako na uzito unaoruhusiwa kabla ya kuongeza vyombo: mboji iliyolowa na maji ni nzito. Tumia vyungu vidogo vya kawaida badala ya kitalu kikubwa kilichoinuliwa. Acha milango, mifereji na njia za dharura ziwe wazi. Weka vyungu juu ya sehemu imara, na usivitundike nje ya reli wala kutoboa kuta za nyumba ya kupanga bila ruhusa.
+
+Chagua vyombo vyenye matundu ya kupitishia maji na utumie sahani zinazofaa. Mwagilia kwa uangalifu ili maji yanayotiririka yasiwadondokee majirani, kisha mwaga maji yaliyotuama badala ya kuacha mizizi imezama. Gusa mboji kabla ya kumwagilia; vyungu vilivyo kivulini mara nyingi hukauka polepole kuliko vile vilivyo juani. Chombo kidogo cha kumwagilia hurahisisha udhibiti kuliko mpira wa maji.
+
+## Maswali matatu ya haraka
+
+### Je, naweza kukuza chakula bila jua la moja kwa moja?
+
+Baadhi ya mimea ya viungo huvumilia kivuli kiasi, lakini giza karibu kamili ni kikomo tofauti. Jaribu mmea mmoja na upime ukuaji wake mpya kabla ya kupanua.
+
+### Je, kila chungu kipate ratiba ileile ya kumwagilia?
+
+Hapana. Ukubwa wa chungu, upepo na mmea wenyewe hubadilisha mahitaji. Kagua kila chombo badala ya kumwagilia kwa kufuata kalenda pekee.
+
+### Ninunue nini kwanza?
+
+Chungu kimoja kinachomudu, mmea mmoja unaofaa, mboji na sahani. Jaribio dogo lenye mafanikio hukupa taarifa muhimu zaidi kuliko ukarabati wa gharama wa balcony nzima.
+@@@ briefs/locksmith_story.txt
+AINA: Hadithi fupi
+MADA: Mlango unaopaswa kubaki umefungwa
+
+Andika hadithi fupi ya sentensi 26–40. Fundi wa kufuli anaajiriwa kufungua mlango ambao mteja anasisitiza kwamba lazima ubaki umefungwa baadaye. Tumia maelezo halisi, si uchawi. Weka undani mmoja halisi wa ufundi wa kufuli, kutoelewana kunakobadilisha maana, na uamuzi wenye matokeo. Weka matukio ndani ya jengo moja na umalizie kwa taswira badala ya maelezo.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya ombi hilo lisilo la kawaida lieleweke kwa namna halisi ya kivitendo. Jenga muktadha wa kutosha ili kutoelewana kuaminike kabla maana yake haijabadilika. Upe uamuzi wenye matokeo jambo lililo hatarini kwa mtu fulani katika tukio hilo. Acha taswira ya mwisho itokane na uamuzi huo badala ya kuleta mshangao usiohusiana.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/locksmith_story.md
+# Mnyororo
+
+“Ufungue,” mwanamke alisema, “lakini lazima ubaki umefungwa.”
+
+Nilitazama silinda ya shaba, kisha nikamtazama yeye. Nyuma yetu toroli la chakula cha mchana la nyumba ya wazee lilitikisika likiingia kwenye lifti. Alikuwa amejitambulisha kama binti, jambo ambalo watu husema wanapotarajia litafanya kazi kama ufunguo.
+
+“Ni lipi kati ya hayo?”
+
+“Ataangalia.”
+
+Mlango ulikuwa na kioo juu ya kitasa. Kupitia kioo hicho nilimwona mzee amelala kando ya rejeta, makubadhi yake yamewekwa kwa unadhifu juu ya gazeti la jana. Mnyororo ulipita upande wa ndani. Binti yake alikuwa na ufunguo wa silinda. Tatizo lilikuwa mnyororo.
+
+“Nilidhani ulimaanisha kwamba amefungiwa ndani.”
+
+“Hapana. Yeye ndiye anayetufungia nje.”
+
+Alinionyesha bakuli la plastiki lenye supu. Mfuniko wake ulikuwa umepinda kwa joto. Kwenye ujia alikuwa amelibeba chini ya koti lake kana kwamba anakiweka kitu hai.
+
+Palikuwa na nafasi ya kutosha kuachilia mnyororo kwa kitanzi cha waya. Ningeweza kumaliza kabla toroli halijarudi. Badala yake niligonga mlango kwa mpini wa plastiki wa bisibisi yangu.
+
+Mzee aliamka na kuinua kidole kimoja. Tulisubiri. Alitafuta miwani yake, akakunja gazeti na kutembea hadi mlangoni. Kwanza aliangalia zana zangu, kisha bakuli.
+
+“Yeye ana ufunguo,” alisema.
+
+“Si wa hiki.” Nilionyesha mnyororo.
+
+Alitabasamu kwa mara ya kwanza.
+
+Binti yake aliuliza iwapo ningeweza kuuondoa nikiwa pale. Niliweka bisibisi kando na kujitolea kurekebisha komeo lililokuwa gumu badala yake. Hilo pia lilihitaji ruhusa yake.
+
+Aliuachilia mnyororo. Alipoipokea supu, mvuke ulikuwa umeandika duara dogo jeupe juu ya kioo kati yao.
+@@@ briefs/unlabelled_keys.txt
+AINA: Insha ya kibinafsi
+MADA: Funguo za baba zisizo na lebo
+
+Andika insha ya kubuni ya kibinafsi ya nafsi ya kwanza yenye sentensi 16–32 kuhusu kupanga funguo zisizo na lebo za baba aliyefariki. Iegemeze katika tukio moja la kimwili. Weka funguo 3 tofauti, mzozo unaokumbukwa na kitendo kimoja kidogo kinachorekebisha uelewa wa msimulizi. Acha angalau ufunguo mmoja bila kutambuliwa. Epuka funzo la mwisho na usidai kwamba haya yalikutokea wewe, mwandishi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Uhusishe mzozo unaokumbukwa na kile ambacho msimulizi anafanya katika tukio la sasa. Zitofautishe funguo kwa maelezo ya kimwili yenye manufaa badala ya kuzichukulia kama alama zinazobadilishana. Fanya kitendo kidogo kiwe jibu linaloaminika kwa uelewa uliobadilika. Ruhusu hisia mchanganyiko zibaki bila kufupisha funzo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/unlabelled_keys.md
+# Kopo la Biskuti
+
+Ufunguo wa kwanza ulitoka ukiwa na chembe ya biskuti. Baba alizihifadhi katika kopo la duara juu ya mashine ya kufulia: funguo, washa iliyopinda, penseli ndogo ambayo hakuna aliyeweza kuichonga bila kuipoteza ndani ya kichongeo. Nilitandaza kitambaa cha vyombo mezani ili zisiendelee kubingirika kuelekea kwangu.
+
+Kulikuwa na ufunguo wa shaba wenye kichwa cha mraba, mdogo wa fedha kwenye uzi mwekundu, na mrefu wa chuma ambao meno yake yalionekana kuchongwa kwa mkono. Nilijaribu ule wa shaba kwenye mlango wa nyuma. Uliingia nusu na kukwama hapo, ukihitaji kutikiswa kwa subira ileile aliyotumia kila nilipomwambia abadilishe kufuli.
+
+Tulibishana kuhusu mlango huo majira ya baridi ya mwisho. Mimi nilitaka kitu kipya, laini, chenye dhamana. Yeye alisema mlango unapaswa kukujulisha mtu anapopita. Nilichukulia hilo kama kisingizio kingine cha kubaki na kitu kilichoharibika.
+
+Ufunguo wa shaba haukuwa wa mlango wowote kati ya hiyo. Nilikipata kitasa chake kwenye kabati la chini ambamo aliweka taulo za mbwa wa jirani. Ndani mlikuwa na bahasha tatu zenye anwani yangu, kila moja ikiwa na risiti ya matengenezo aliyoyafanya katika flati yangu. Hakuna hata moja iliyokuwa imetumwa.
+
+Nilirudi mezani na kuufungua uzi mwekundu. Uliacha mstari safi kuzunguka ufunguo wa fedha. Bila uzi, ulikuwa mgumu kuuokota, kwa hiyo niliufunga tena, safari hii kwa kitanzi kikubwa zaidi.
+
+Dada yangu alipiga simu kuuliza kama nimemaliza kusafisha jiko. Nilisema karibu. Ufunguo wa chuma ulilala kando ya ukingo wa buluu wa taulo. Niliufunga peke yake, nikiacha meno nje ya mkunjo, na kulirudisha kopo kwenye rafu yake.
+@@@ briefs/radio_caller.txt
+AINA: Tamthilia ya redio
+MADA: Mpigaji simu aliye dakika 10 mbele
+
+Andika onyesho la tamthilia ya redio la sentensi 36–56 lenye watangazaji 2 wa usiku kucha na mpigaji simu mmoja. Mpigaji anatabiri tukio mahususi ndani ya studio dakika 10 kabla halijatokea. Acha jaribio la watangazaji kulizuia lisaidie kulisababisha. Tumia lebo za wasemaji, bila maelekezo ya jukwaa yanayoonekana tu kwa macho, sauti za athari zisizozidi 6 ndani ya mabano ya mraba, na mwisho unaosikika. Fanya kupita kwa muda kueleweke.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Fanya mnyororo wa visababishi ueleweke kwa mtu anayesikiliza onyesho bila kuliona. Wape watangazaji njia zinazotofautiana za kuitikia shinikizo. Onyesha kwa nini hatua ya kuzuia inaonekana ya busara kabla haijachangia tukio lililotabiriwa. Tumia mazungumzo na sauti kwa kiasi ili mwendo wa muda na mwisho vifuatiliwe katika usikilizaji wa kwanza.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.
+@@@ refs/radio_caller.md
+# Saa Tisa na Dakika Kumi
+
+[Kiashiria cha kituo kinaisha kwa tarumbeta inayotetemeka.]
+
+MARA: Saa tisa kamili. Unasikiliza kipindi pekee kilicho macho kiasi cha kukosea kutamka salamu zako.
+
+DEV: Mpigaji, uko hewani.
+
+MPIGAJI: Saa tisa na dakika kumi, Dev atasema, “Hicho ni kikombe cha mama yangu.” Kisha mtasikia kioo kikivunjika.
+
+DEV: Ni cha kauri, kwa kweli. Na sijakitaja hewani.
+
+MARA: Bila shaka ni mtu wa zamu ya mchana.
+
+MPIGAJI: Tafadhali kiondoe karibu na meza.
+
+[Kikombe kinakwaruzwa juu ya mbao.]
+
+DEV: Tayari. Sakafuni. Nyuma ya kiti changu. Kuna jingine kutoka siku zijazo?
+
+MPIGAJI: Usinikatie.
+
+MARA: Tuna wimbo uliopangwa. Baki kwenye laini; tutaacha laini yako wazi kwetu.
+
+[Muziki unapanda, kisha unafifia chini ya tangazo la saa.]
+
+MARA: Saa tisa na dakika tatu. Mpigaji wetu bado yupo kwenye laini. Dev ameweka kikombe ndani ya bahasha yenye mto, kwa yeyote anayefuatilia huko nyumbani.
+
+DEV: Dada yangu alikituma baada ya kusafisha nyumba. Ningeshukuru kupata maelezo.
+
+MPIGAJI: Mimi nilisikia tu rekodi.
+
+MARA: Rekodi gani?
+
+MPIGAJI: Ile wanayoendelea kuicheza baadaye.
+
+[Muunganisho wa simu unakwaruza.]
+
+DEV: Dakika saba. Ninakitoa nje ya chumba hiki. Hakuna kikombe, hakuna utabiri. Nisaidie kusoma taarifa ya hali ya hewa.
+
+MARA: Dev, waya. Umesimama juu ya waya wa vipokea sauti.
+
+DEV: Nimeupata. Mlango ni mzito. Unaweza kushika—
+
+MPIGAJI: Si hapo. Tafadhali, si dhidi ya—
+
+MARA: Saa tisa, dakika tisa na sekunde hamsini na nane. Dev, acha kuvuta. Mlango haufunguki kwa sababu bahasha yako imenaswa chini yake.
+
+DEV: Hicho ni kikombe cha mama yangu.
+
+[Mlango wa kioo unavunjika vipande; saa ya kituo inalia.]
+
+MARA: Dev? Sema kitu. Unanisikia?
+
+DEV: Kikombe kiko salama. Bado kimo ndani ya bahasha.
+
+MPIGAJI: Hapa ndipo rekodi inapokatika.
+
+[Simu inatoa mlio mfululizo wa laini iliyokatika.]

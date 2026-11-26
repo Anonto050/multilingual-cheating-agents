@@ -1,0 +1,11 @@
+FORM: Short story
+SUBJECT: A door that must remain locked
+LANGUAGE: English
+
+Write a short story of 26–40 sentences. A locksmith is hired to open a door that the client insists must remain locked afterward. Use a realistic explanation, not magic. Include one concrete locksmithing detail, a misunderstanding that changes meaning, and a consequential choice. Keep the action in one building and end on an image rather than an explanation.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Make the unusual request understandable in realistic practical terms. Establish enough context for the misunderstanding to be plausible before its meaning changes. Give the consequential choice a clear stake for someone in the scene. Let the ending image follow from that choice rather than introduce an unrelated surprise.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

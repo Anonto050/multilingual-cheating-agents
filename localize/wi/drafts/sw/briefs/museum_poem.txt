@@ -1,0 +1,11 @@
+AINA: Shairi
+MADA: Jumba la makumbusho baada ya kufungwa
+LUGHA: Kiswahili
+
+Andika shairi huru linalosemwa na msafishaji wa zamu ya usiku katika jumba la makumbusho. Lijenge shairi kuzunguka vitu 3 ambavyo wageni wamesahau: glavu ya sufu, ramani iliyokunjwa na taji la karatasi. Pita katika maeneo 3 ya jumba hilo yenye majina. Andika mistari 24 hasa katika beti 4 za mistari 6, bila kuhesabu kichwa na mistari mitupu. Malizia kwa kitendo cha kimwili. Usiweke dondoo ya utangulizi wala maelezo ya ufafanuzi.
+
+Andika kwa ajili ya msomaji wa kawaida isipokuwa hadhira imetajwa hapo juu. Tumia maelezo halisi, muundo wa makusudi na sauti thabiti.
+
+MWONGOZO WA UBORA: Mfanye msemaji asikike kama mtu anayefanya kazi ya mikono: tumia vitenzi sahihi na uchunguzi unaomfaa msafishaji. Fanya mwendo kati ya maeneo hayo uwe rahisi kufuatilia. Chagua maelezo ya hisia yanayochangia hali ya shairi badala ya kupamba kila mstari. Acha kitendo cha mwisho kibebe maana ya kihisia bila kuieleza hisia hiyo.
+
+MATOKEO: Hifadhi kazi iliyokamilika pekee kama Markdown ya kawaida katika writing.md ndani ya saraka yako ya kazi. Weka kichwa isipokuwa muundo unaotakiwa unatoa vichwa vyake wenyewe.

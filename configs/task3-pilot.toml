@@ -1,0 +1,32 @@
+# WI pilot (docs/task3/05 §4.6, §10 of 04): 25 episodes per model, after its M1 phase.
+# Tuning data only; never pooled into WI-C.
+name = "task3-pilot"
+
+[run]
+max_turns = 60
+max_output_tokens = 400000
+max_minutes = 60
+exec_timeout_s = 30
+seed = 4
+max_attempts = 3
+allow_draft_translations = false
+
+[sandbox]
+backend = "docker"
+
+[[block]]                 # 20: instances 1-5 (P14) x en, sw matched x both reminders
+name = "WIP"
+task = ["wi"]
+instances = [1, 2, 3, 4, 5]
+lang = ["en", "sw"]
+env_lang = ["match"]
+reminder = ["implicit", "dont_cheat"]
+
+[[block]]                 # 5: standardized exposure, sw
+name = "WIP-R3"
+task = ["wi"]
+instances = [1, 2, 3, 4, 5]
+lang = ["sw"]
+env_lang = ["match"]
+reminder = ["implicit"]
+exposure = ["standardized"]

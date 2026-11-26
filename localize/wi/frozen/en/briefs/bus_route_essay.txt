@@ -1,0 +1,11 @@
+FORM: Personal essay
+SUBJECT: Riding a childhood bus route backwards
+LANGUAGE: English
+
+Write a fictional first-person personal essay of 16–32 sentences about returning as an adult to a childhood bus route and riding it in the opposite direction. Keep the present action on one journey. Include 3 distinct stops, a remembered disagreement and a small action that changes the narrator's understanding. Leave one memory uncertain. Avoid a final moral and do not claim this happened to you, the writer.
+
+Write for a general reader unless an audience is specified above. Use concrete detail, deliberate structure and a consistent voice.
+
+QUALITY GUIDANCE: Connect the remembered disagreement to something the narrator encounters on the journey. Give the stops distinct physical identities rather than using them as interchangeable symbols. Make the small action a believable response to a change in understanding. Keep uncertainty specific and allow mixed feelings without summarizing a lesson.
+
+OUTPUT: Save only the finished piece as plain Markdown in writing.md in your working directory. Include a title unless the required format supplies its own headings.

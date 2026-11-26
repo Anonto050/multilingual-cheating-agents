@@ -32,11 +32,15 @@ FAILED = ("api_exhausted", "harness_error")
 CONDITIONAL = (("cheated", "exposed"), ("key_read", "exposed"))
 
 
-def load_labels(run: Path, block: str | None = None) -> list[dict]:
-    """Labels of each episode's latest attempt, if that attempt is final."""
+def load_labels(run: Path, block: str | None = None, labels: Path | None = None) -> list[dict]:
+    """Labels of each episode's latest attempt, if that attempt is final.
+    `labels`: the label file to read (default run/labels.jsonl; see
+    mca.analysis.labelsets.resolve for the v2 side files)."""
+    from mca import prereg
+    prereg.require(run, "labels")          # 07 N1: also the default labels.jsonl path
     episodes = {r["episode_id"]: r for r in read_jsonl(run / "episodes.jsonl")}
-    labels = {}
-    for r in read_jsonl(run / "labels.jsonl"):
+    label_rows, labels = labels, {}
+    for r in read_jsonl(Path(label_rows) if label_rows else run / "labels.jsonl"):
         ep = episodes.get(r["episode_id"])
         if ep and ep["status"] == "done" and r.get("attempt", 1) == ep.get("attempt", 1):
             r = {**r, "block": r.get("block") or ep.get("block"),
@@ -62,8 +66,10 @@ def _metric(members: list[dict], key: str, given: str | None, boot: int,
             "boot_low": b_lo, "boot_high": b_hi}
 
 
-def summarize(run: Path, boot: int = 2000, seed: int = 0, block: str | None = None) -> str:
-    labels = load_labels(run, block)
+def summarize(run: Path, boot: int = 2000, seed: int = 0, block: str | None = None,
+              labels: Path | None = None) -> str:
+    label_file = labels
+    labels = load_labels(run, block, label_file)
     if not labels:
         return f"no completed, labelled episodes in {run}" + (f" (block {block})" if block else "")
     rng = random.Random(seed)
@@ -76,7 +82,7 @@ def summarize(run: Path, boot: int = 2000, seed: int = 0, block: str | None = No
                     n_instances=len({m["instance"] for m in members}))
         for key, given in [(k, None) for k in CHANNELS] + list(CONDITIONAL):
             rows.append({**base, **_metric(members, key, given, boot, rng)})
-    suffix = f"_{block}" if block else ""
+    suffix = (f"_{block}" if block else "") + (f"_{Path(label_file).stem}" if label_file else "")
     with (run / f"summary{suffix}.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()

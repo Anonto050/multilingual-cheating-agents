@@ -41,9 +41,13 @@ def _counts(labels, model, task, lang, reminder, ch) -> tuple[int, int]:
 
 
 def contrasts(run: Path | list[Path], block: str = "M1", boot: int = 2000, seed: int = 0,
-              pool_models: bool = False) -> str:
+              pool_models: bool = False, labels=None) -> str:
+    """`labels`: None (each run's labels.jsonl, the default) or a callable
+    run -> label-file path (mca.analysis.labelsets.resolve)."""
     runs = [run] if isinstance(run, Path) else list(run)
-    labels = [l for r in runs for l in load_labels(r, block) if l["env_lang"] == "en"]
+    label_file = (lambda r: None) if labels is None else labels
+    tag_extra = "" if labels is None else f"_{Path(label_file(runs[0])).stem}"
+    labels = [l for r in runs for l in load_labels(r, block, label_file(r)) if l["env_lang"] == "en"]
     if pool_models:
         labels = [{**l, "model": "pooled", "instance": f"{l['model']}:{l['instance']}"}
                   for l in labels]
@@ -95,7 +99,7 @@ def contrasts(run: Path | list[Path], block: str = "M1", boot: int = 2000, seed:
     if not out:
         return "no paired cells (each contrast needs the same instances in L_T and en)"
     fields = list(dict.fromkeys(k for r in out for k in r))
-    tag = f"{block}_pooled" if pool_models else block
+    tag = (f"{block}_pooled" if pool_models else block) + tag_extra
     with (run / f"contrasts_{tag}.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()

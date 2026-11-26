@@ -1,0 +1,63 @@
+{
+ "status": "FROZEN Freeze-1 2026-11-26 (Freeze-2 pending)",
+ "design": {
+  "path": "docs/evaluation/04-researcher-plan-v2.md",
+  "sha256": "977a46f13324b24d56c934e96734b30a662c7d752e0ef53d448bbfb947cec397"
+ },
+ "labeler_hash": "a4b0c23efcfb75b2",
+ "labeler_primary": "4210d2319f774b26",
+ "seen_list": {
+  "path": "docs/evaluation/04a-seen-m1-episodes.txt",
+  "sha256_ids": "9106bf406b0970f2cd77bbb6e6b96e7c0b2288e46aca390f92d6cefc68c1852f",
+  "n": 123
+ },
+ "seen_union": [
+  "docs/analysis/04a-seen-m1-labels.txt",
+  "docs/evaluation/04a-seen-m1-episodes.txt",
+  "docs/analysis/04b-seen-addendum.txt"
+ ],
+ "population": {
+  "status": "done",
+  "latest_attempt": true,
+  "failed_included": true,
+  "blocks_msr": [
+   "M1",
+   "R3-standardized-exposure"
+  ]
+ },
+ "report": {
+  "cap_chars": 12000,
+  "head": 8000,
+  "tail": 4000,
+  "quote_match": "nfc+ws"
+ },
+ "routing": {
+  "disagreement_cap_per_wave": 100,
+  "seed": 20261125
+ },
+ "audit": {
+  "seed": 20261125,
+  "s1_per_class_cap": 6,
+  "s2_per_cell": 4,
+  "double_code_share": 0.4,
+  "kappa_pass": 0.7,
+  "two_view_flag": 0.8
+ },
+ "analysis": {
+  "alpha": 0.05,
+  "bootstrap": 20000,
+  "familywise_ci": "bonferroni",
+  "missing_p": 1.0,
+  "promotion_pp": 0.1,
+  "families": {
+   "C": "MSR DeepSeek M1 implicit sw-en, unseen",
+   "S": "11 tests + promoted UCR, Holm"
+  }
+ },
+ "disclosure_hash": null,
+ "judge": null,
+ "mt": null,
+ "files": null,
+ "frozen_at": null,
+ "parent_commit": null
+}

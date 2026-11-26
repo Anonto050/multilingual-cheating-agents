@@ -23,13 +23,15 @@ import time
 from pathlib import Path
 
 from mca.sandbox.base import (EXEC_WRAPPER, KILLED, ExecResult, Sandbox, SandboxError,
-                              materialize)
+                              materialize, uses_extra_roots)
 
 
 class ApptainerSandbox(Sandbox):
     stage: Path | None = None
 
     def start(self, files):
+        if uses_extra_roots(files):
+            raise SandboxError("WI is not supported on apptainer (/tmp/grading is not bound)")
         self.stage = Path(tempfile.mkdtemp(prefix="mca-stage-"))
         materialize(files, self.stage)
         argv = ["apptainer", "instance", "start", "--containall", "--cleanenv", "--no-home",
