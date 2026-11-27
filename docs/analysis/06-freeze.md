@@ -256,7 +256,11 @@ Code: `mca/analysis/paired.py` (shared), `mca/analysis/decision.py` (§10.1), `m
 All pilot-arc-* and recheck-arc-* episodes are tuning data. Runner logs (`results/*.log`) count as
 outcome data (I8); progress is read with `python -m mca progress RUN` only.
 
-## 8. Open user decision U12: reading of R − B (not chosen silently)
+## 8. User decision U12: reading of R − B — DECIDED: reading (ii)
+
+**Decided by the user on 2026-11-26, before Freeze-S: reading (ii).** A significant R − B is a
+language effect of the rule line and refutes H-meaning for that sentence. `swap_family.json` reports
+it as `h_meaning_refuted_for_rule_line`. The original framing of the choice follows.
 
 analysis v2 §3 is internally inconsistent about a significant rule-line effect R − B:
 - **Reading (i), line 120:** R − B ≠ 0 *supports* H-meaning (falsifier (ii): a sentence carries the effect).
@@ -264,8 +268,7 @@ analysis v2 §3 is internally inconsistent about a significant rule-line effect 
   *language* effect of the rule line that *refutes* H-meaning for that sentence.
 
 The code reports `rule_line_language_effect` and both readings (`swap_family.json` → `h_meaning`).
-**The user must choose one reading before the X1-swap run (Freeze-S)**; it is recorded in
-`06-freeze.json` → `open_decisions.U12`.
+The choice is recorded in `06-freeze.json` → `open_decisions.U12`.
 
 ## 9. Seen-match expectations and analysis code (07 M2, M5)
 

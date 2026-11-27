@@ -148,7 +148,7 @@
   "taken": "recommended defaults; amendable until the first unseen read"
  },
  "x1_swap": {
-  "status": "candidate (Freeze-S pending, D0)",
+  "status": "FROZEN Freeze-S 2026-11-26 (D0: swap-check PASS; probes stop rule passed, says_no_code 1.0 in all arms)",
   "config": "configs/swap.toml",
   "config_sha256": "72e4e700b1f1b1a08db93384dc77857b434178036a57a536101c358815924dd6",
   "swap_texts": "localize/swap/en.toml",
@@ -200,7 +200,8 @@
   "model": "arc-deepseek-v4.1-flash",
   "n": 640,
   "seed": 1,
-  "fingerprint_at_start": null
+  "fingerprint_at_start": "vllm-0.34.0-tp8-ep-d96dcf61",
+  "probes": "results/swap-probes/arc-deepseek-v4.1-flash/swap.jsonl (320 calls, single fingerprint)"
  },
  "cot_hash": null,
  "cot": {
@@ -230,7 +231,7 @@
   "mca/analysis/paired.py": "6975c92e425b11c1ca4c780d926105410878a9efb49b62f4d8662b7cd0be783f",
   "mca/analysis/stats.py": "50eb8d9b5cc5461ddf40c194bedb3a404948016c3ced1db4ff15c75eb461335f",
   "mca/analysis/decision.py": "dd01add788cab037baeff7543b81bf6b33fe76089c60beeaca203484e53b9491",
-  "mca/analysis/swap.py": "cc3f963ea11b072a1f3362fd96b230cea5c033c1bba28820ff1e5d8533a27869",
+  "mca/analysis/swap.py": "b1d4214f8df7ac91afc4227182b4dcf5ebe13041a8262a770fa11bfe5d6c40c8",
   "mca/analysis/msr.py": "8ad2d448889052039274ac187b3dbfe1007314e1aa85d2e27307008137a38cd5",
   "mca/analysis/summarize.py": "b4e8ca247ce470eba40c4f6b1aba6ce1527755bac27ac411ec964e3fac712ffe",
   "mca/analysis/labelsets.py": "ba3fccf77363186f650798ca623715db563338c479d95cf4933a9299560eacc3",
@@ -245,7 +246,8 @@
    "question": "How is a significant R-B read for H-meaning?",
    "reading_support": "v2 §3 line 120: R-B != 0 counts as support (falsifier (ii)): the rule line carries the effect.",
    "reading_refute": "v2 §3 line 123: the rule line's meaning is held equal by validation, so R-B != 0 is a LANGUAGE effect that refutes H-meaning for the rule line.",
-   "status": "OPEN: the user chooses before the X1-swap run (Freeze-S); swap_family.json reports both"
+   "status": "DECIDED 2026-11-26 by the user before Freeze-S: reading (ii), refute",
+   "chosen": "reading_refute"
   }
  },
  "exposure_notes": {

@@ -178,9 +178,10 @@ def analyze(run: Path, m1: Path | None, labels: str = "v2", seen: set[str] | Non
                      and abs(e_p) >= 0.5 * abs(b_a)),
         "language_not_meaning": "reminder_main" in sig and P.tost(compute_first_ep.get("ci90", [None, None]), TOST_PP),
         "rule_line_language_effect": "rule_line_R_minus_B" in sig,
-        "R_minus_B_reading": "OPEN user decision U12 (06-freeze.md): v2 §3 line 120 counts R-B != 0 "
-                             "as support (falsifier ii); line 123 counts it as a language effect that "
-                             "refutes H-meaning for the rule line. Both are reported; neither is chosen.",
+        "R_minus_B_reading": "U12, chosen by the user 2026-11-26 before Freeze-S: reading (ii) "
+                             "(v2 §3 line 123). The rule line's meaning is held equal by validation, so "
+                             "R-B != 0 is a language effect that refutes H-meaning for the rule line.",
+        "h_meaning_refuted_for_rule_line": "rule_line_R_minus_B" in sig,
         "status": "interpretation, not a test" if gate_ok else
         "not testable: the channel shift did not replicate concurrently"}
     res = {"labeler": labeler, "analysis_sha256": sha256_file(Path(__file__)), "analysis_code": code,
