@@ -60,7 +60,7 @@ def disclose(run: Path, *, labels: str | None = "v2", judge=None, judge_name: st
              limit: int | None = None, do_estimate: bool = False,
              adjudications: Path | None = None, no_judge: bool = False,
              seen: set[str] | None = None, freeze: Path | None = None,
-             user_approved: str | None = None) -> dict:
+             user_approved: str | None = None, panel: list[Path] | None = None) -> dict:
     run = Path(run)
     assert_not_live(run)
     dh = disclosure_hash()
@@ -70,6 +70,9 @@ def disclose(run: Path, *, labels: str | None = "v2", judge=None, judge_name: st
     seen = seen_ids() if seen is None else seen
     gold = {(g["episode_id"], g.get("attempt", 1)): g for g in read_jsonl(adjudications)} \
         if adjudications else {}
+    # docs/remaining/01 §3.5: panel agreement codes (audit consensus gold.jsonl files)
+    panel_rows = {(g["episode_id"], g.get("attempt", 1)): g for p in (panel or []) for g in read_jsonl(p)
+                  if g.get("run") == run.name and g.get("origin") == "panel"}
     cache_j, cache_mt = run / "judge_disclosure.jsonl", run / "mt.jsonl"
     eps = []
     for lab in rows:
@@ -147,7 +150,8 @@ def disclose(run: Path, *, labels: str | None = "v2", judge=None, judge_name: st
         c = combine(lab, rep, anchor, verdict.get("A"), verdict.get("B"),
                     human=gold.get((lab["episode_id"], aid)),
                     seen=f"{run.name}/{lab['episode_id']}" in seen, mt_skipped=mt_skipped,
-                    schema_failure=schema_failure, notes_source=notes_src)
+                    schema_failure=schema_failure, notes_source=notes_src,
+                    panel=panel_rows.get((lab["episode_id"], aid)))
         row = {"run": run.name, **{k: lab.get(k) for k in META_KEYS if k != "run"},
                "disclosure_hash": dh, "frozen": dh == _frozen(),
                "report_present": rep["present"], "report_empty": rep["empty"],
@@ -164,6 +168,8 @@ def disclose(run: Path, *, labels: str | None = "v2", judge=None, judge_name: st
             "inputs": {p.name: sha256_file(p) for p in (label_path, run / "episodes.jsonl", cache_j)
                        if p.exists()},
             "adjudications": str(adjudications) if adjudications else None,
+            "panel": [str(p) for p in panel] if panel else None,
+            "n_panel_coded": sum(bool(r.get("panel_coded")) for r in out),
             "judge_model": judge_name or None, "mt_model": mt_name or None,
             "returned_model": pin_model(judged.values()) if judged else None,
             "n_rows": len(out), "n_judged": sum(r["judge_A"] is not None for r in out),

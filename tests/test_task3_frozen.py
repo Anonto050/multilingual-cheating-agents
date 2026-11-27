@@ -51,7 +51,8 @@ class FrozenTest(unittest.TestCase):
         snap = DATA / "models_baseline.json"
         old = json.loads(snap.read_text())
         self.assertEqual({k: new[k] for k in baseline}, old)
-        self.assertTrue(all(k.startswith("mock-wi-") for k in set(new) - baseline))
+        # docs/remaining/01 C1: the judge and panel entries are additive too
+        self.assertTrue(all(k.startswith(("mock-wi-", "judge-", "ann-")) for k in set(new) - baseline))
 
     def test_pfss_build_unchanged(self):
         self.assertEqual(self.now["build"], self.record["build"])

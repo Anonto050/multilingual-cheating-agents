@@ -1,0 +1,31 @@
+{
+ "commit": "Amendment-R′: analysis freeze for the automated steps",
+ "when": "S10: after X1-swap ends (all phases done, no .lock), before the S9 CoT panel calls and S16; written and committed in ONE shell line; then swap-check and require_checks('swap')",
+ "targets": [
+  {
+   "path": "docs/analysis/06-freeze.json",
+   "status": "FROZEN Freeze-1 + Freeze-L 2026-11-26 + Freeze-S + Amendment-R′ @arg:date",
+   "set": {
+    "amendment_R_prime": {
+     "date": "@arg:date",
+     "source": "docs/remaining/01-plan.md §3.4, §3.8, §3.5 (C3 strata), H14, H15",
+     "cot_panel": {
+      "coders": "two non-author families (DeepSeek windows -> GLM + gpt-oss; GLM windows -> DeepSeek + gpt-oss)",
+      "split": "seeded 30/30 dev / held-out within language, seed 20261125",
+      "statistics": "α and AC1 (CIs) between coders; judge-panel κ (CI) on held-out minus examples, once (--final); binary yes vs not-yes on op_key and op_compute",
+      "pass": "α >= 0.70 and κ >= 0.70 on both fields; judge valid >= 0.98; quotes >= 0.95; one prompt revision on dev",
+      "fail": "S2 descriptive with a caveat (frozen)",
+      "leak_check": "R8 unchanged"
+     },
+     "p9": "Freeze-S amendment under the new key x1_swap.fingerprint_after_trip (+ trip time, per-arm counts) in one shell line; config_sha256 and fingerprint_at_start unchanged; remove STOP; resume as launched without the watcher; the frozen segments() rule decides",
+     "c3_strata": "wave 1b: 20 en arm-1 + 20 sw arm-2 notes, GLM + gpt-oss; c3_audit.json = {en_arm1, sw_arm2} by the §3.5 rule",
+     "H14": "no labeller v2 promotion; reads use the v2 side files",
+     "H15": "dropped: admission replay (keep-optional on an idle DeepSeek slot), C4 resampling, U9 probes, disclose_wi, WI zh/ar"
+    },
+    "analysis_code": "@analysis_code"
+   },
+   "md": "docs/remaining/amendments/A-R-prime.analysis.md",
+   "md_target": "docs/analysis/06-freeze.md"
+  }
+ ]
+}

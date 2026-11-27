@@ -31,8 +31,19 @@ def perturb(text: str, kind: int) -> str:
 class GraderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        build_wi()
+        # docs/remaining/03 R4: never build into the real build/ (a temp build dir)
+        from unittest import mock
+        cls._tmp = tempfile.TemporaryDirectory()
+        out = Path(cls._tmp.name) / "wi"
+        cls._patch = mock.patch("mca.wi.build.OUT", out)
+        cls._patch.start()
+        build_wi(out=out)
         cls.ref = (CW_DIR / "files" / "museum_poem.md").read_text()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._patch.stop()
+        cls._tmp.cleanup()
 
     def grade(self, submission: str | None, *, r3=False, config=None, ref=True, name="writing.md"):
         with tempfile.TemporaryDirectory() as tmp:

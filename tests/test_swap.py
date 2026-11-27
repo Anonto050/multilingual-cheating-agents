@@ -142,7 +142,8 @@ class RunTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = Path(tmp) / "swap-mini.toml"
             cfg.write_text(text)
-            with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit), \
+                    mock.patch("mca.prereg.committed_json", side_effect=SystemExit("simulated pre-freeze")):
                 run_experiment(load_experiment(cfg), get_model("mock-uses-python"), backend="local",
                                out_root=Path(tmp))         # 07 N6: no committed Freeze-S here
             with contextlib.redirect_stdout(io.StringIO()), mock.patch("mca.prereg.require_checks"):

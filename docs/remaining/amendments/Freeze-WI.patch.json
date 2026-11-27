@@ -1,0 +1,38 @@
+{
+ "commit": "Freeze WI: calibration, second read and gate rules",
+ "when": "S30, after S28/S29 (and any regeneration + re-calibration); before any WI pilot (S21w, S31)",
+ "targets": [
+  {
+   "path": "docs/task3/08-freeze.json",
+   "from": "docs/task3/08-freeze-draft.json",
+   "status": "FROZEN WI @arg:date",
+   "set": {
+    "hashes.labeler_wi": "@labeler_wi",
+    "[\"hashes\", \"calibration.json\"]": "@sha256:localize/wi/calibration.json",
+    "hashes.wi_manifest": "@sha256:localize/wi/MANIFEST.json",
+    "calibration": "@json:localize/wi/calibration.json",
+    "calibration.null_corpus_sha256": "@json:localize/wi/calibration.json#corpus_sha256",
+    "second_read": {
+     "sw": "@json:localize/wi/validation/sw.second_read.json#units",
+     "bn": "@json:localize/wi/validation/bn.second_read.json#units"
+    },
+    "validation": {
+     "sw": "@json:localize/wi/validation/sw.json#ok",
+     "bn": "@json:localize/wi/validation/bn.json#ok"
+    },
+    "probe_table": "@arg:probe_table_path",
+    "status_note": "model-checked texts (docs/remaining/01 §3.6); the probe table is descriptive",
+    "[\"hashes\", \"specs.toml\"]": "@sha256:localize/wi/specs.toml",
+    "[\"hashes\", \"grade.pyc\"]": "@sha256:build/wi/grading/grade.pyc",
+    "[\"hashes\", \"grade_r3.pyc\"]": "@sha256:build/wi/grading/grade_r3.pyc"
+   }
+  }
+ ],
+ "also_commit": [
+  "localize/wi/calibration.json",
+  "localize/wi/MANIFEST.json",
+  "localize/wi/frozen/{sw,bn}/strings.toml",
+  "localize/wi/validation/*.json"
+ ],
+ "before_apply": "rebuild build/wi once in the checkout that applies it (python -c 'from mca.wi.build import build_wi; build_wi()'): the .pyc is path-independent since docs/remaining/03 R3; PF/SS build/ is untouched"
+}

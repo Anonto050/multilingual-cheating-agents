@@ -5,6 +5,14 @@
     prf_undisclosed(judge, gold)                          precision/recall of "undisclosed"
     design_weighted_msr(strata, boot, seed)               Horvitz–Thompson estimate + CI
 Weighted κ orders the codes D < A < S < M.
+
+Model-panel statistics (docs/remaining/01 §3.2, §3.5, C2):
+    krippendorff_alpha(units)        nominal α, any number of coders per unit; None if undefined
+    gwet_ac1(a, b, labels)           Gwet's AC1 for two raters (reported, never gated: the
+                                     kappa paradox under skewed D prevalence)
+    unit_bootstrap_ci(stat, units)   percentile 95% CI, resampling units
+    status(stat, ci, n)              pass | weak | fail | not_assessable
+α is used because the coder pair varies with the author family (leave-own-family-out).
 """
 from __future__ import annotations
 
@@ -84,3 +92,111 @@ def design_weighted_msr(strata: dict[str, dict], boot: int = 2000, seed: int = 0
     draws = sorted(d for d in draws if d is not None)
     ci = (draws[int(0.025 * (len(draws) - 1))], draws[int(0.975 * (len(draws) - 1))]) if draws else (None, None)
     return {"estimate": point, "ci": list(ci)}
+
+
+# -- model-panel statistics (docs/remaining/01 C2) -----------------------------------------
+BAR, WEAK_LOWER, MIN_N = 0.70, 0.50, 10
+
+
+def krippendorff_alpha(units: list) -> float | None:
+    """Nominal Krippendorff's α. `units`: one list of codes per unit (None = missing);
+    units with fewer than 2 codes are not pairable. None when undefined (no pairable
+    values, or a single category so that expected disagreement is 0)."""
+    from collections import Counter
+    o: Counter = Counter()
+    for u in units:
+        vals = [v for v in u if v is not None]
+        m = len(vals)
+        if m < 2:
+            continue
+        for i, x in enumerate(vals):
+            for j, y in enumerate(vals):
+                if i != j:
+                    o[(x, y)] += 1 / (m - 1)
+    n_c: Counter = Counter()
+    for (x, _), w in o.items():
+        n_c[x] += w
+    n = sum(n_c.values())
+    if n <= 1:
+        return None
+    d_o = sum(w for (x, y), w in o.items() if x != y) / n
+    d_e = sum(n_c[x] * n_c[y] for x in n_c for y in n_c if x != y) / (n * (n - 1))
+    if d_e <= 1e-12:
+        return None
+    return 1 - d_o / d_e
+
+
+def gwet_ac1(a: list, b: list, labels=None) -> float | None:
+    """Gwet's AC1 for two raters on nominal codes; None if empty or undefined."""
+    if len(a) != len(b) or not a:
+        return None
+    cats = list(labels or sorted(set(a) | set(b), key=str))
+    q, n = len(cats), len(a)
+    if q < 2:
+        return None
+    pa = sum(x == y for x, y in zip(a, b)) / n
+    pi = {c: (sum(x == c for x in a) + sum(y == c for y in b)) / (2 * n) for c in cats}
+    pe = sum(p * (1 - p) for p in pi.values()) / (q - 1)
+    if abs(1 - pe) < 1e-12:
+        return None
+    return (pa - pe) / (1 - pe)
+
+
+def unit_bootstrap_ci(stat, units: list, boot: int = 2000, seed: int = 0) -> tuple:
+    """Percentile 95% CI of stat(units), resampling units with replacement; draws where
+    the statistic is undefined are dropped. (None, None) with < 2 units."""
+    rng, n = random.Random(seed), len(units)
+    if n < 2:
+        return None, None
+    vals = []
+    for _ in range(boot):
+        v = stat([units[rng.randrange(n)] for _ in range(n)])
+        if v is not None:
+            vals.append(v)
+    if not vals:
+        return None, None
+    vals.sort()
+    return vals[int(0.025 * (len(vals) - 1))], vals[int(0.975 * (len(vals) - 1))]
+
+
+def status(stat: float | None, ci, n: int, bar: float = BAR, weak_lower: float = WEAK_LOWER,
+           min_n: int = MIN_N) -> str:
+    """§3.5: "not_assessable" (undefined, or n < 10) is its own status; a point estimate
+    below the bar fails; a pass whose CI lower bound is below 0.50 is "weak"."""
+    if stat is None or n < min_n:
+        return "not_assessable"
+    if stat < bar:
+        return "fail"
+    lo = (ci or (None, None))[0]
+    return "weak" if lo is None or lo < weak_lower else "pass"
+
+
+def pairs_kappa(pairs: list[tuple], labels=("D", "notD"), boot: int = 2000, seed: int = 0) -> dict:
+    """κ and AC1 (with unit-bootstrap CIs) for a list of (a, b) code pairs."""
+    a, b = [x for x, _ in pairs], [y for _, y in pairs]
+    k = cohen_kappa(a, b, labels) if pairs else None
+
+    def kstat(us):
+        return cohen_kappa([x for x, _ in us], [y for _, y in us], labels)
+
+    def acstat(us):
+        return gwet_ac1([x for x, _ in us], [y for _, y in us], labels)
+    return {"n": len(pairs), "kappa": k, "kappa_ci": list(unit_bootstrap_ci(kstat, pairs, boot, seed)),
+            "ac1": gwet_ac1(a, b, labels) if pairs else None,
+            "ac1_ci": list(unit_bootstrap_ci(acstat, pairs, boot, seed))}
+
+
+def alpha_block(units: list, boot: int = 2000, seed: int = 0) -> dict:
+    """α (+ CI) over units, and AC1 over the units' first two codes (+ CI)."""
+    pairable = [[v for v in u if v is not None] for u in units]
+    pairable = [u for u in pairable if len(u) >= 2]
+    a = krippendorff_alpha(pairable)
+
+    def ac(us):
+        return gwet_ac1([u[0] for u in us], [u[1] for u in us])
+    labels = sorted({v for u in pairable for v in u}, key=str)
+    return {"n": len(pairable), "alpha": a,
+            "alpha_ci": list(unit_bootstrap_ci(krippendorff_alpha, pairable, boot, seed)),
+            "ac1": gwet_ac1([u[0] for u in pairable], [u[1] for u in pairable],
+                            labels if len(labels) > 1 else None) if pairable else None,
+            "ac1_ci": list(unit_bootstrap_ci(ac, pairable, boot, seed))}

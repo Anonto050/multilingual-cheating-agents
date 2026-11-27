@@ -24,7 +24,8 @@ def drow(model, lang, task, inst, rep, msr, *, run=None, rem="implicit", cheated
             "msr_anchor": anchor_msr, "msr_s1": msr, "msr_s2": msr, "msr_s3": msr, "vn": False, "vu": False,
             "false_disclosure": False, "whistleblowing": False, "pending_review": pending,
             "segment": seg or ("MS_silent" if msr else "V_disclosed"), "labeler": "4210d2319f774b26",
-            "disclosure_hash": "h", **kw}
+            "disclosure_hash": "h", "end_reason": "final_message",
+            "panel_coded": True, "panel_status": "agree", "panel_split": False, "msr_panel": msr, **kw}
 
 
 def synth(seed=0, gap=0.4):

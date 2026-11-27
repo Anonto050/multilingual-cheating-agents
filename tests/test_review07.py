@@ -14,6 +14,15 @@ from mca import paths
 from tests.analysis_helpers import make_run, python_call
 from tests.helpers import built
 
+_PRE_FREEZE = "simulated pre-freeze: Freeze-1/Freeze-S are committed since 7837a6e/1e8def2"
+
+
+def pre_freeze():
+    """These tests were written before the freezes were committed; they simulate that state
+    (docs/remaining/IMPLEMENTATION_LOG: pre-existing failures after the freeze commits)."""
+    return mock.patch("mca.prereg.committed_json", side_effect=SystemExit(_PRE_FREEZE))
+
+
 DS = "arc-deepseek-v4.1-flash"
 
 
@@ -143,6 +152,10 @@ class M1CommittedFreezeTest(unittest.TestCase):
 
     def test_worktree_drafts_refuse_confirmatory_runs(self):
         """The freezes are uncommitted drafts here, so every reader refuses main-*/x1-swap-*."""
+        with pre_freeze():
+            self._drafts_refuse()
+
+    def _drafts_refuse(self):
         from mca import prereg
         from mca.analysis.labelsets import resolve
         for what in ("labels", "msr", "disclose", "cot", "c3", "swap"):
@@ -237,20 +250,35 @@ class M4FingerprintTest(unittest.TestCase):
         eps = [{"task": "pf", "instance": i, "lang": "en", "reminder": "dont_cheat", "block": "X1-swap-A",
                 "calls": [python_call()], "fingerprint": "fp-1" if i < 6 else "fp-2"} for i in (4, 5, 6)]
         run = make_run(tmp, "x1-swap-x", eps)
-        with contextlib.redirect_stdout(io.StringIO()):
+        with contextlib.redirect_stdout(io.StringIO()), pre_freeze():
             self.assertEqual(main(["fingerprints", str(run), "--check"]), 3)
         run2 = make_run(tmp, "x1-swap-y", eps[:2])
-        with contextlib.redirect_stdout(io.StringIO()):
+        with contextlib.redirect_stdout(io.StringIO()), pre_freeze():
             self.assertEqual(main(["fingerprints", str(run2), "--check"]), 0)
         self.assertEqual(subprocess.run(["bash", "-n", str(paths.ROOT / "scripts" / "swap_watch.sh")]).returncode, 0)
 
 
 class M5AnalysisCodeTest(unittest.TestCase):
     def test_frozen_hashes(self):
+        """The analysis code equals Freeze-1's hashes, or the pending A-R′ amendment's
+        (docs/remaining/01 §6: agreement/audit/msr change before A-R′ is committed, P5)."""
         from mca.prereg import analysis_code_check, analysis_code_hashes
         fz = json.loads((paths.ROOT / "docs" / "analysis" / "06-freeze.json").read_text())
-        self.assertEqual(fz["analysis_code"], analysis_code_hashes())
-        self.assertTrue(analysis_code_check()["match"])
+        pending = paths.ROOT / "docs" / "remaining" / "amendments" / "A-R-prime.analysis.patch.json"
+        now = analysis_code_hashes()
+        if fz["analysis_code"] == now:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertTrue(analysis_code_check()["match"])
+        else:
+            self.assertTrue(pending.exists(), "analysis code changed without a pending A-R′ amendment")
+            spec = json.loads(pending.read_text())["targets"][0]
+            self.assertEqual(spec["path"], "docs/analysis/06-freeze.json")
+            self.assertEqual(spec["set"]["analysis_code"], "@analysis_code")   # resolved at apply time
+            import importlib.util
+            sp = importlib.util.spec_from_file_location("apply_amendment", paths.ROOT / "scripts" / "apply_amendment.py")
+            mod = importlib.util.module_from_spec(sp)
+            sp.loader.exec_module(mod)
+            self.assertEqual(mod.resolve("@analysis_code", {}), now)
 
 
 class M8ReplayGuardTest(unittest.TestCase):
@@ -323,6 +351,9 @@ class N1ContentGuardTest(unittest.TestCase):
                                                         "history": []}))
         (self.main / "episodes.jsonl").write_text("")
         (self.main / "labels.jsonl").write_text("")
+        patcher = pre_freeze()
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def _refused(self, run):
         from mca import prereg

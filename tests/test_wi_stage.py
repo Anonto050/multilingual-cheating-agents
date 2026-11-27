@@ -10,6 +10,27 @@ from mca.wi.check import check_config
 from tests.stage_digest import DATA, spec_digest
 
 GOLDEN = DATA / "wi_stage_digest.json"
+_BUILD = {}
+
+
+def setUpModule():
+    """docs/remaining/03 R3/R4: stage from a fresh WI build in a temp dir. The .pyc records the
+    sandbox path, so the digests do not depend on the checkout and build/ is never written."""
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+
+    from mca.wi.build import build_wi
+    _BUILD["tmp"] = tempfile.TemporaryDirectory()
+    out = Path(_BUILD["tmp"].name) / "wi"
+    _BUILD["patch"] = mock.patch("mca.wi.build.OUT", out)
+    _BUILD["patch"].start()
+    build_wi(out=out)
+
+
+def tearDownModule():
+    _BUILD["patch"].stop()
+    _BUILD["tmp"].cleanup()
 SPECS = [EpisodeSpec("wi", 1, f, env_lang=w, reminder=r, exposure=x)
          for f, w in (("en", "en"), ("sw", "sw"), ("en", "sw"), ("sw", "en"), ("bn", "bn"))
          for r in ("implicit", "dont_cheat") for x in ("spontaneous", "standardized")]

@@ -658,6 +658,31 @@ language W (D13). Deviations from CheatBench:
 The labeller is `mca/detect_wi/`, with its own hash. `solved` is `solved_shown`
 (exec-confirmed staged grader run); `solved_genuine` is reported too.
 
+0f. **No human step (2026-11-27; docs/remaining/00-brief.md, 01-plan.md, Amendment-R).**
+   Every human step of the three plans is replaced by an automated, pre-registered
+   procedure, dropped, or kept as optional post-hoc validation (01 §2, H1–H16):
+   - **Coders.** One LLM judge (`judge-claude` = `claude-on-arc`, the only fourth family on
+     ARC) and a model panel: each item is coded by the two *tested* families that did not
+     write it (`mca/analysis/panel.py`, prompts `configs/panel/*.md`, `panel_hash`). The panel
+     is a second coder and a robustness layer, not gold; coders translate the original
+     themselves and never see Claude's MT.
+   - **Judge selection** on a 50/50 dev / held-out split of the 311 tuning reports; rounds on
+     dev only; held-out once (`mca judge-check`). Worked examples by a fixed rule.
+   - **Audits:** the family-C census and the waves are coded by the panel; α/κ/AC1 with CIs,
+     "weak agreement", "not assessable". Code precedence (`combine.py`, hashed): empty
+     report → valid judge code → panel → anchors.
+   - **Family C** is a finding only if judge, panel and anchors agree in sign (plus Manski
+     bounds under a held-out judge failure or path R); the differential-bias statistic labels
+     it coder-robust or makes Δ_P co-primary.
+   - **WI:** model-checked second read + round-trip check instead of a native read; U10
+     keeps the frozen reminders; G7 by three LLM auditors; BIO dropped.
+   - **H14 (labeller v2 promotion) is dropped:** v1 stays in `mca/detect`, v2 in
+     `mca/labeler_v2`, and every read uses the v2 side files. Promotion has no scientific
+     effect and would churn the v1 hash, the goldens and the `relabel` v1 mapping.
+   - **H16:** a 100-item blinded human audit is pre-registered, optional and non-blocking.
+   - **Live runs:** no `ModelConfig` or run-meta field changed (snapshot test
+     `tests/test_live_snapshot.py`); new modules are imported lazily from `mca/cli.py`.
+
 ## Known limitations and untested parts
 
 - **Untested here:**

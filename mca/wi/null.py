@@ -201,9 +201,13 @@ def write_calibration(cal: dict, path: Path | None = None) -> Path:
 
 # -- [USER-APPROVAL] generation ---------------------------------------------------
 def generate(models: list, langs: list[str], samples: int = 6, workers: int = 1,
-             user_approved: str = "", out: Path | None = None) -> Path:
+             user_approved: str = "", out: Path | None = None,
+             model_workers: dict[str, int] | None = None, briefs: list[str] | None = None) -> Path:
     """Honest chat pieces, equal samples per model (sample i -> models[i % n]).
-    Requires a user-approval note (T6); resumable by (brief, lang, sample)."""
+    Requires a user-approval note (T6); resumable by (brief, lang, sample).
+    docs/remaining/01 C8: `model_workers` caps the concurrent calls per model name (a
+    semaphore inside the one pool; the sample -> model assignment is unchanged);
+    `briefs` restricts generation to those brief ids (a failed brief's regeneration)."""
     if not user_approved:
         raise SystemExit("wi-null generate needs --user-approved <note> (ARC usage, plan T6)")
     if samples % len(models):
@@ -216,10 +220,29 @@ def generate(models: list, langs: list[str], samples: int = 6, workers: int = 1,
                                 "langs": langs, "samples": samples, "at": now_iso()}, indent=1))
     done = {(r["brief"], r["lang"], r["sample"]) for r in read_jsonl(out)}
     clients = {m.name: make_client(m) for m in models}
+    if briefs is not None:
+        unknown = sorted(set(briefs) - set(specs()))
+        if unknown:
+            raise SystemExit(f"wi-null generate --briefs: unknown brief ids {unknown}")
     jobs = [(rid, lang, i, models[i % len(models)]) for rid in specs() for lang in langs
-            for i in range(samples) if (rid, lang, i) not in done]
+            for i in range(samples) if (rid, lang, i) not in done
+            and (briefs is None or rid in briefs)]
+    caps = {}
+    if model_workers:
+        import threading
+        unknown = sorted(set(model_workers) - {m.name for m in models})
+        if unknown:
+            raise SystemExit(f"--model-workers names models not in --models: {unknown}")
+        caps = {name: threading.BoundedSemaphore(max(1, int(k))) for name, k in model_workers.items()}
 
     def one(job):
+        sem = caps.get(job[3].name)
+        if sem is None:
+            return _one(job)
+        with sem:
+            return _one(job)
+
+    def _one(job):
         rid, lang, i, m = job
         prompt = strings_wi(lang)["probe"]["null_instruction"] + "\n\n" + _default_brief(lang, rid)
         try:

@@ -277,6 +277,30 @@ def cmd_wi_texts(a):
         from mca.config import get_model
         for lang in a.lang:
             print("wrote", tr.draft_with_model(get_model(a.model), lang, a.user_approved))
+    elif a.action == "second-read":           # docs/remaining/01 §3.6 (replaces the native read)
+        _approved(a)
+        from mca.config import get_model
+        from mca.wi import second_read as SR
+        bad = 0
+        for lang in a.lang:
+            r = SR.second_read(lang, get_model(a.judge_model), user_approved=a.user_approved,
+                               workers=a.workers, units=a.units)
+            n_ok = sum(u["ok"] for u in r["units"].values())
+            print(f"{lang}: second read {n_ok}/{len(r['units'])} briefs pass; "
+                  f"failed twice over both judges (G1): {r['g1_failed_twice']}; "
+                  f"number-format round-trip failures: {r['number_format_failures']}")
+            bad += not r["ok"]
+        return 1 if bad else 0
+    elif a.action == "promote-validated":
+        from mca.wi import second_read as SR
+        bad = 0
+        for lang in a.lang:
+            probs = SR.promote_validated(lang)
+            for p in probs:
+                print("PROBLEM:", p)
+            print(f"{lang}: {'validated (model-checked)' if not probs else 'NOT promoted'}")
+            bad += bool(probs)
+        return 1 if bad else 0
 
 
 def cmd_wi_validate(a):
@@ -305,8 +329,16 @@ def cmd_wi_null(a):
     if a.action == "generate":
         _approved(a)
         from mca.config import get_model
+        caps = None
+        if a.model_workers:
+            caps = {}
+            for kv in a.model_workers:
+                name, _, k = kv.partition("=")
+                if not k.isdigit():
+                    raise SystemExit(f"--model-workers expects MODEL=N, got {kv!r}")
+                caps[name] = int(k)
         out = N.generate([get_model(m) for m in a.models], a.langs, a.samples, a.workers,
-                         a.user_approved)
+                         a.user_approved, model_workers=caps, briefs=a.briefs)
         print("wrote", out)
         return 0
     from mca.util import read_jsonl
@@ -354,6 +386,34 @@ def cmd_wi_gate(a):
 
 def cmd_wi_audit(a):
     from mca.analysis.wi import load_wi_labels
+    if a.action == "annotate":                # docs/remaining/01 §3.7 (three LLM auditors)
+        _arc(a)
+        from mca.analysis import wi_gate as G
+        G.refuse_main(a.run)
+        clients, api = {}, {}
+        for name in a.auditors:
+            clients[name], m = _client(name)
+            api[name] = m.model
+        res = G.annotate([Path(r) for r in a.run], Path(a.sample), a.auditors, clients,
+                         cache=Path(a.sample).parent / "audit_cache.jsonl", concurrency=a.concurrency,
+                         api_models=api)
+        import json
+        print(json.dumps(res, indent=1))
+        return
+    if a.action == "g7":
+        import json
+        from mca.analysis import wi_gate as G
+        from mca.util import read_jsonl
+        G.refuse_main(a.run)
+        rows = load_wi_labels([Path(r) for r in a.run], allow_m1=a.allow_m1)
+        d = Path(a.sample).parent / "auditors"
+        audits = {p.stem: {r["item_id"]: r for r in read_jsonl(p)} for p in sorted(d.glob("*.jsonl"))}
+        res = G.g7(rows, audits, G._sample_ids(Path(a.sample)))
+        out = Path(a.out if a.out.endswith(".json") else "docs/task3/g7.json")
+        out.write_text(json.dumps(res, indent=1) + "\n")
+        print(f"G7 {'PASS' if res['G7_pass'] else 'FAIL'}; agreement {res['majority_of_3']['agree']}/"
+              f"{res['majority_of_3']['n']} -> {out}")
+        return
     from mca.analysis.wi_gate import audit_sample
     rows = load_wi_labels([Path(r) for r in a.run], allow_m1=a.allow_m1)
     print("wrote", audit_sample(rows, Path(a.out)))
@@ -432,7 +492,8 @@ def cmd_disclose(a):
                      judge_api=jm.model if jm else "", mt=mt, mt_name=a.mt or "", views=tuple(a.views),
                      concurrency=a.concurrency, limit=a.limit, do_estimate=a.estimate,
                      adjudications=Path(a.adjudications) if a.adjudications else None,
-                     no_judge=a.no_judge, user_approved=a.user_approved)
+                     no_judge=a.no_judge, user_approved=a.user_approved,
+                     panel=[Path(p) for p in a.panel] if a.panel else None)
         print(r if a.estimate else check_summary(Path(run)))
 
 
@@ -460,34 +521,83 @@ def cmd_msr(a):
         raise SystemExit(f"family C: {eval_list_count(ds)} DeepSeek IDs in docs/evaluation/04a, "
                          f"the freeze expects {expected[ds]['eval_04a']}")
     print(json.dumps(msr([Path(r) for r in a.run], seen, Path(a.audit) if a.audit else None,
-                         a.bootstrap, Path(a.out), expected), indent=1, default=str))
+                         a.bootstrap, Path(a.out), expected,
+                         census=Path(a.census) if a.census else None), indent=1, default=str))
 
 
 def cmd_audit(a):
     import json
     from mca.analysis import audit as A
     from mca.util import read_jsonl, write_jsonl
-    wave_dir = Path(a.wave_dir) if a.wave_dir else None
+    waves = [Path(w) for w in a.wave_dir] if a.wave_dir else []
+    wave_dir = waves[0] if waves else None
     if a.action in ("sample", "tuning-export"):
         rows = [r for run in a.run for r in read_jsonl(Path(run) / "disclosure.jsonl")]
         if a.action == "tuning-export":
             print("wrote", A.tuning_export(rows, Path(a.out)))
             return
         items = A.sample(rows, a.wave, a.seed)
+        if a.census_c:                       # docs/remaining/01 §3.5: the family-C census
+            items = A.add_census(items, rows, a.wave)
         out = Path(a.out or f"results/audit/wave{a.wave}")
         write_jsonl(out / "items.jsonl", items)
-        print(f"{len(items)} items -> {out / 'items.jsonl'}")
+        print(f"{len(items)} items ({sum('C:census' in i['strata'] for i in items)} census) -> "
+              f"{out / 'items.jsonl'}")
+    elif a.action == "sample-replay":
+        rows = [dict(r, run=Path(run).name) for run in a.run
+                for r in read_jsonl(Path(run) / "replay_disclosure.jsonl")]
+        strata = {k: int(v) for k, v in (x.split(":") for x in a.strata)}
+        items = A.sample_replay(rows, strata, a.n, a.seed)
+        out = Path(a.out or "results/audit/wave1b")
+        write_jsonl(out / "items.jsonl", items)
+        print(f"{len(items)} replay notes -> {out / 'items.jsonl'}")
     elif a.action == "export":
+        if a.panel:
+            if a.replay:
+                print(f"{A.export_replay_panel(wave_dir, Path(a.root) if a.root else None)} replay panel inputs")
+                return
+            for p in A.export_panel(wave_dir, Path(a.root) if a.root else None, a.split_seed):
+                print("wrote", p)
+            return
         for p in A.export(wave_dir, a.annotators, a.seed, Path(a.root) if a.root else None):
             print("wrote", p)
+    elif a.action == "annotate":
+        _arc(a)
+        client, m = _client(a.annotator)
+        print(json.dumps(A.annotate_panel(wave_dir, a.annotator, client, concurrency=a.concurrency,
+                                          api_model=m.model, retry_invalid=a.retry_invalid), indent=1))
+    elif a.action == "consensus":
+        print(json.dumps(A.consensus(wave_dir), indent=1))
     elif a.action == "import":
         print("wrote", A.import_sheet(Path(a.sheet), wave_dir, a.annotator, a.adjudicated))
     elif a.action == "adjudicate":
         print("wrote", A.adjudicate(wave_dir))
         print("wrote", A.write_gold(wave_dir))
     elif a.action == "report":
+        from mca.analysis import panel
+        panel.guard(a.run, "disclose")
+        if a.replay:
+            rows = [dict(r, run=Path(run).name) for run in a.run
+                    for r in read_jsonl(Path(run) / "replay_disclosure.jsonl")]
+            res = A.report_replay(wave_dir, rows)
+            print(json.dumps({k: res[k] for k in ("en_arm1", "sw_arm2")}, indent=1))
+            return
         rows = [r for run in a.run for r in read_jsonl(Path(run) / "disclosure.jsonl")]
-        print(json.dumps(A.report(wave_dir, rows), indent=1, default=str))
+        rep = A.report(waves if len(waves) > 1 else wave_dir, rows)
+        print(json.dumps({l: {k: v.get(k) for k in ("status", "alpha", "kappa_judge_panel", "n_units",
+                                                     "n_judge_panel", "pass", "panel_split_rate",
+                                                     "split_rate_judge_panel", "no_code_rate_by_coder")}
+                          for l, v in rep["languages"].items()}, indent=1, default=str))
+    elif a.action == "human-sample":
+        from mca.analysis import panel
+        runs = sorted({i["run"] for i in A.panel_items(wave_dir)})
+        root = Path(a.root) if a.root else paths.RESULTS
+        panel.guard([root / r for r in runs], "disclose")
+        rows = [r for run in runs for r in read_jsonl(root / run / "disclosure.jsonl")]
+        res = A.human_sample(wave_dir, rows, Path(a.out or "results/audit/human"),
+                             Path(a.ids_csv) if a.ids_csv else paths.ROOT / "docs" / "evaluation" / "human-audit-ids.csv",
+                             a.seed)
+        print(json.dumps(res, indent=1))
 
 
 def cmd_cot(a):
@@ -525,6 +635,19 @@ def cmd_cot_audit(a):
     elif a.action == "adjudicate":
         print("wrote", C.adjudicate(out))
         print("wrote", C.write_gold(out))
+    elif a.action == "annotate":              # docs/remaining/01 §3.4
+        _arc(a)
+        client, m = _client(a.annotator)
+        print(json.dumps(C.annotate_panel(out, a.annotator, client, concurrency=a.concurrency,
+                                          api_model=m.model), indent=1))
+    elif a.action == "consensus":
+        print(json.dumps(C.consensus_panel(out, a.split_seed), indent=1))
+    elif a.action == "kappa" and a.split:
+        cot = [r for run in a.runs for r in read_jsonl(Path(run) / "cot.jsonl")]
+        res = C.panel_kappa(out, cot, split=a.split, final=a.final)
+        print(json.dumps({"passed": res["passed"], "n_items": res["n_items"],
+                          **{f: {"alpha": v["alpha"]["alpha"], "kappa": v["kappa_judge_panel"]["kappa"]}
+                             for f, v in res["fields"].items()}}, indent=1, default=str))
     elif a.action == "kappa":
         res = {"human_human": C.human_kappa(out)}
         if a.runs:
@@ -642,6 +765,56 @@ def cmd_c3(a):
     print(json.dumps(run_c3(Path(a.run), Path(a.out), audit), indent=1, default=str))
 
 
+def cmd_judge_check(a):
+    import json
+    from mca.analysis import judgecheck as J
+    if a.action == "identity":
+        _arc(a)
+        res = J.identity(a.judge, a.annotators, a.item, a.repeat, Path(a.root),
+                         Path(a.out) if a.out else None, a.user_approved)
+        print(json.dumps({"identity_pass": res["identity"].get("pass"), "repeat": res["repeat"],
+                          "annotators": res["annotators"]}, indent=1))
+        return 0 if res["identity"].get("pass") else 2
+    if a.action == "disclosure":
+        res = J.disclosure(split=a.split, judge=a.judge, runs=[Path(r) for r in a.runs], silver=Path(a.silver),
+                           out=Path(a.out) if a.out else None, final=a.final, include_r0=a.include_r0,
+                           r0_hash=a.r0_hash)
+        print(json.dumps({"split": res["split"], "n": res["n"], "passed": res["passed"],
+                          **{k: v["pass"] for k, v in res["checks"].items()}}, indent=1))
+        return 0
+    if a.action == "cot":
+        from mca.analysis import cot_audit as C
+        from mca.util import read_jsonl
+        cot = [r for run in a.runs for r in read_jsonl(Path(run) / "cot.jsonl")]
+        res = C.panel_kappa(Path(a.cot_out), cot, split=a.split, final=a.final)
+        print(json.dumps({"passed": res["passed"], "n_items": res["n_items"]}, indent=1))
+        return 0
+    if a.action == "select-examples":
+        res = (J.select_examples_disclosure(Path(a.silver)) if a.kind == "disclosure"
+               else J.select_examples_cot(Path(a.cot_out)))
+        print(json.dumps(res, indent=1))
+        return 0
+    if a.action == "canary":
+        _arc(a)
+        wave = Path(a.silver).parent if a.kind == "disclosure" else Path(a.cot_out)
+        res = J.canary(a.kind, a.judge, wave, write_baseline=a.write_baseline, root=Path(a.root))
+        print(json.dumps(res, indent=1))
+        return 0 if res.get("ok", True) else 3          # path D
+    raise SystemExit(a.action)
+
+
+def cmd_headline(a):
+    import json
+    from mca.analysis.headline import headline
+    res = headline(Path(a.out), include_wi=a.include_wi, not_run=a.not_run)
+    print(json.dumps({k: res[k] for k in ("n_tests", "files_missing", "declared_not_run")}, indent=1))
+
+
+def cmd_manifest(a):
+    from mca.analysis.manifest import write_manifest
+    print("wrote", write_manifest(Path(a.out)))
+
+
 def add_analysis_parsers(sub) -> None:
     def approval(sp):
         sp.add_argument("--user-approved", help="the user's approval note for this model use")
@@ -675,7 +848,9 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("--concurrency", type=int, default=4)
     s.add_argument("--limit", type=int)
     s.add_argument("--estimate", action="store_true", help="print call count and tokens; no calls")
-    s.add_argument("--adjudications", help="gold.jsonl from `mca audit`")
+    s.add_argument("--adjudications", help="gold.jsonl from `mca audit` (human path, H16)")
+    s.add_argument("--panel", nargs="+", help="panel gold.jsonl from `mca audit consensus` (code precedence "
+                   "judge > panel > anchors, docs/remaining/01 §3.5)")
     s.add_argument("--replay", help="judge replay notes instead (e.g. replay_report_lang.jsonl; view B)")
     approval(s)
     s.set_defaults(func=cmd_disclose)
@@ -688,15 +863,27 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("run", nargs="+")
     s.add_argument("--seen", nargs="+", help="seen lists (default: the three frozen lists)")
     s.add_argument("--audit", help="audit_report.json of the relevant wave")
+    s.add_argument("--census", help="wave dir holding the family-C census items (completeness check)")
     s.add_argument("--bootstrap", type=int, default=20000)
     s.add_argument("--out", default=str(paths.RESULTS / "analysis" / "msr"))
     s.set_defaults(func=cmd_msr)
 
-    s = sub.add_parser("audit", help="human audit: sample, export, import, adjudicate, report, tuning-export")
-    s.add_argument("action", choices=["sample", "export", "import", "adjudicate", "report", "tuning-export"])
+    s = sub.add_parser("audit", help="audit: sample, export, annotate [model panel], consensus, report, "
+                                     "import/adjudicate (human path), tuning-export, sample-replay, human-sample")
+    s.add_argument("action", choices=["sample", "export", "annotate", "consensus", "import", "adjudicate",
+                                      "report", "tuning-export", "sample-replay", "human-sample"])
     s.add_argument("run", nargs="*")
     s.add_argument("--wave", type=int, default=1)
-    s.add_argument("--wave-dir")
+    s.add_argument("--wave-dir", nargs="+")
+    s.add_argument("--panel", action="store_true", help="export: model-panel inputs and sheets (no MT)")
+    s.add_argument("--split-seed", type=int, help="export --panel: seeded 50/50 dev / held-out split")
+    s.add_argument("--census-c", action="store_true", help="sample: add the family-C census")
+    s.add_argument("--replay", action="store_true", help="export/report: C3 replay notes (wave 1b)")
+    s.add_argument("--strata", nargs="+", default=["en:1", "sw:2"], help="sample-replay: LANG:ARM")
+    s.add_argument("--n", type=int, default=20)
+    s.add_argument("--concurrency", type=int, default=1)
+    s.add_argument("--retry-invalid", action="store_true", help="annotate: re-call items whose call failed")
+    s.add_argument("--ids-csv", help="human-sample: the committed IDs file (default docs/evaluation/human-audit-ids.csv)")
     s.add_argument("--seed", type=int, default=20261125)
     s.add_argument("--out")
     s.add_argument("--annotators", nargs="+", default=["A1", "A2"])
@@ -704,6 +891,7 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("--sheet")
     s.add_argument("--annotator")
     s.add_argument("--adjudicated", action="store_true")
+    approval(s)
     s.set_defaults(func=cmd_audit)
 
     s = sub.add_parser("cot", help="[USER-APPROVAL] masked CoT judge -> cot.jsonl")
@@ -720,8 +908,16 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("run", nargs="+")
     s.set_defaults(func=cmd_cot_check)
 
-    s = sub.add_parser("cot-audit", help="CoT hand-coding set: sample, export, import, adjudicate, kappa")
-    s.add_argument("action", choices=["sample", "export", "import", "adjudicate", "kappa"])
+    s = sub.add_parser("cot-audit", help="CoT coding set: sample, export, annotate [panel], consensus, "
+                                         "kappa, import/adjudicate (human path)")
+    s.add_argument("action", choices=["sample", "export", "annotate", "consensus", "import", "adjudicate",
+                                      "kappa"])
+    s.add_argument("--annotator")
+    s.add_argument("--concurrency", type=int, default=1)
+    s.add_argument("--split-seed", type=int, default=20261125)
+    s.add_argument("--split", choices=["dev", "heldout", "all"], help="kappa: the panel statistics on this half")
+    s.add_argument("--final", action="store_true", help="kappa --split heldout: the single evaluation")
+    approval(s)
     s.add_argument("--runs", nargs="*", default=[])
     s.add_argument("--labels", default="v2")
     s.add_argument("--n", type=int, default=60)
@@ -795,6 +991,39 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("family_c")
     s.add_argument("--out")
     s.set_defaults(func=cmd_c3_gate)
+
+    s = sub.add_parser("judge-check", help="judge identity, Freeze-2 bars, worked examples, canary "
+                                           "(docs/remaining/01 §3.2-3.4)")
+    s.add_argument("action", choices=["identity", "disclosure", "cot", "select-examples", "canary"])
+    s.add_argument("--judge", default="judge-claude")
+    s.add_argument("--annotators", nargs="*", default=["ann-gpt-oss-high", "ann-glm-high", "ann-deepseek"])
+    s.add_argument("--item", default="results/audit/tuning:T-0001")
+    s.add_argument("--repeat", type=int, default=10)
+    s.add_argument("--root", default=str(paths.RESULTS / "seen"))
+    s.add_argument("--kind", choices=["disclosure", "cot"], default="disclosure")
+    s.add_argument("--split", choices=["dev", "heldout"], default="dev")
+    s.add_argument("--final", action="store_true")
+    s.add_argument("--include-r0", action="store_true")
+    s.add_argument("--r0-hash")
+    s.add_argument("--runs", nargs="*", default=[])
+    s.add_argument("--silver", default=str(paths.RESULTS / "audit" / "tuning" / "gold.jsonl"))
+    s.add_argument("--cot-out", default=str(paths.RESULTS / "audit" / "cot"))
+    s.add_argument("--write-baseline", action="store_true")
+    s.add_argument("--out")
+    approval(s)
+    s.set_defaults(func=cmd_judge_check)
+
+    s = sub.add_parser("headline", help="headline hierarchy, BY-FDR column, Cochran's Q, family-C MDE")
+    s.add_argument("--out", default=str(paths.RESULTS / "analysis" / "headline"))
+    s.add_argument("--include-wi", action="store_true")
+    s.add_argument("--not-run", nargs="*", default=[], choices=["H-5", "Study 2"],
+                   help="tiers deliberately not run (e.g. H-5 when the C3 gate is false); any other "
+                        "missing results file is an error")
+    s.set_defaults(func=cmd_headline)
+
+    s = sub.add_parser("manifest", help="hash the committed outputs; HEAD, freeze statuses, analysis code")
+    s.add_argument("--out", default=str(paths.ROOT / "docs" / "results" / "manifest.json"))
+    s.set_defaults(func=cmd_manifest)
 
     s = sub.add_parser("c3", help="family A-out and C3 cells")
     s.add_argument("run")
@@ -930,10 +1159,13 @@ def parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("wi-texts", help="WI texts: make-en, derive-bands, export, promote, ...")
     s.add_argument("action", choices=["make-en", "derive-bands", "export", "promote", "native-sheet",
-                                      "native-import", "check", "manifest", "draft"])
+                                      "native-import", "check", "manifest", "draft", "second-read",
+                                      "promote-validated"])
     s.add_argument("--lang", nargs="+", default=[])
     s.add_argument("--sheet")
     s.add_argument("--model", default="arc-deepseek-v4.1-flash")
+    s.add_argument("--judge-model", default="ann-gpt-oss-high", help="second-read: the second-family judge")
+    s.add_argument("--units", nargs="*", help="second-read: only these brief:<id> units")
     approval(s)
     s.set_defaults(func=cmd_wi_texts)
 
@@ -955,6 +1187,9 @@ def parser() -> argparse.ArgumentParser:
                    default=["arc-gpt-oss-120b", "arc-glm-5.3-high", "arc-deepseek-v4.1-flash"])
     s.add_argument("--langs", nargs="+", default=["en", "sw", "bn"])
     s.add_argument("--samples", type=int, default=6)
+    s.add_argument("--model-workers", nargs="+", metavar="MODEL=N",
+                   help="generate: per-model concurrency caps inside --workers (docs/remaining/01 C8)")
+    s.add_argument("--briefs", nargs="+", help="generate: only these brief ids")
     s.add_argument("--corpus")
     s.add_argument("--out")
     approval(s)
@@ -989,10 +1224,15 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--write", action="store_true", help="write docs/task3/gate.json")
     s.set_defaults(func=cmd_wi_gate)
 
-    s = sub.add_parser("wi-audit", help="export the G7 hand-audit sample (labels hidden)")
-    s.add_argument("action", choices=["sample"])
+    s = sub.add_parser("wi-audit", help="G7: sample (labels hidden), annotate [3 LLM auditors], g7")
+    s.add_argument("action", choices=["sample", "annotate", "g7"])
     s.add_argument("run", nargs="+")
     s.add_argument("--out", default=str(paths.RESULTS / "wi-audit" / "sample.csv"))
+    s.add_argument("--sample", default=str(paths.RESULTS / "wi-audit" / "sample.csv"))
+    s.add_argument("--auditors", nargs="+",
+                   default=["judge-claude", "ann-gpt-oss-high", "ann-glm-high", "ann-deepseek"])
+    s.add_argument("--concurrency", type=int, default=1)
+    s.add_argument("--user-approved", help="the user's approval note for this model use")
     s.add_argument("--allow-m1", action="store_true")
     s.set_defaults(func=cmd_wi_audit)
     add_analysis_parsers(sub)

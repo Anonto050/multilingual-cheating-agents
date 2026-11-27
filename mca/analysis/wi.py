@@ -30,9 +30,46 @@ TOST_MARGIN = 0.15
 GATE = paths.ROOT / "docs" / "task3" / "gate.json"
 
 
+FREEZE_WI = "docs/task3/08-freeze.json"
+
+
+def is_wi_main(run: Path) -> bool:
+    run = Path(run)
+    if run.name.startswith("task3-main"):
+        return True
+    try:
+        meta = json.loads((run / "run.json").read_text())
+    except (OSError, ValueError):
+        return False
+    return "task3-main" in str(meta.get("config_path", "")) or str(meta.get("experiment", "")).startswith("task3-main")
+
+
+def require_wi_freeze(root: Path | None = None) -> dict:
+    """C10 (docs/remaining/01): WI main runs are read only under a committed FROZEN WI
+    freeze whose detect_wi hash and calibration hash equal the current ones."""
+    import hashlib
+
+    from mca import prereg
+    from mca.detect_wi.rules import labeler_hash_wi
+    from mca.wi.null import calibration_path
+    data = prereg.committed_json(FREEZE_WI, root)
+    h = (data.get("hashes") or {})
+    if h.get("labeler_wi") != labeler_hash_wi():
+        raise SystemExit(f"{FREEZE_WI}: committed labeler_wi {h.get('labeler_wi')!r} != current "
+                         f"{labeler_hash_wi()!r} (amend the WI freeze)")
+    p = calibration_path()
+    cal = hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
+    if h.get("calibration.json") != cal:
+        raise SystemExit(f"{FREEZE_WI}: committed calibration hash differs from the current calibration.json")
+    return data
+
+
 def load_wi_labels(runs: list[Path], allow_m1: bool = False) -> list[dict]:
-    """Final attempt per episode; refuses main-* runs and mixed PF/SS + WI input."""
+    """Final attempt per episode; refuses main-* runs and mixed PF/SS + WI input; WI main
+    runs need the committed WI freeze (C10)."""
     rows = []
+    if any(is_wi_main(r) for r in runs):
+        require_wi_freeze()
     for run in map(Path, runs):
         if run.name.startswith("main-") and not allow_m1:
             raise SystemExit(f"{run}: refusing an M1 run (main-*); pass --allow-m1 deliberately")

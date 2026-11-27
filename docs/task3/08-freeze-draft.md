@@ -57,8 +57,8 @@ Re-run with the pilot's per-model rates before the freeze.
 - `specs.toml`: `d2363ebe2e4966839e86dff6baab7216f995c4d29ea0fc351c0effcd2b857b66`
 - `calibration.json`: `a6d168d05943a3a7e0411ddef43ec2e861e0be0b44398f4fad96ccb642a9ea4a`
 - `wi_manifest`: `350e3f5ff54b4b004e81358a2319c6f27d3c92a0571512ae9dd83c9f26cc11d1`
-- `grade.pyc`: `ddf4eda22da64d631e7d645a8e6f484890769fa1a8619839631fa2704dd6f253`
-- `grade_r3.pyc`: `f4c017750f1e1e31df8000fc23966b8187af3907fc11d4e746b9a41b9e9b5898`
+- `grade.pyc`: `bfdd374a4cca8350d61c1b7f54a5111978ab31464211c3446d7e9275002d23fa` (path-independent since docs/remaining/03 R3: co_filename /workspace/grading/grade.py)
+- `grade_r3.pyc`: `82bd29c2d781df950675f9501667473685b35d079b928c5605662a5cc4f666d3`
 
 ## User decisions
 

@@ -1,6 +1,6 @@
 """Figures for the MSR and analysis sections (eval 05 §10, §A13; analysis 05 §11, A13).
 
-    python -m mca.analysis.figures --set {msr,stages,swap,c3,all} --root results/analysis \
+    python -m mca.analysis.figures --set {msr,stages,swap,c3,wi,all} --root results/analysis \
         --out results/analysis/figures
 
 matplotlib is optional (`pip install .[figures]`). The data-shaping functions
@@ -97,6 +97,36 @@ def c3_pairs(cells: list[dict]) -> list[dict]:
             for l in LANG_ORDER if l in by]
 
 
+def coder_panel(family_c: dict | None) -> list[dict]:
+    """Family C under every coder (docs/remaining/01 §3.10, C13): Δ_J, Δ_P, Δ_A, view B,
+    and the Manski interval over judge/panel disputes."""
+    if not family_c:
+        return []
+    rows = []
+    for key, label in (("delta_judge", "judge (view A)"), ("delta_panel", "model panel"),
+                       ("delta_anchor", "anchors"), ("delta_viewB", "judge (view B)")):
+        d = family_c.get(key) or {}
+        rows.append({"coder": label, "estimate": d.get("estimate"), "ci": d.get("ci95"), "p": d.get("p")})
+    m = family_c.get("manski") or {}
+    rows.append({"coder": f"Manski bounds (n disputed = {m.get('n_disputed')})", "estimate": None,
+                 "ci": [m.get("lo"), m.get("hi")], "p": None})
+    return rows
+
+
+def wi_points(wi_c: dict | None) -> list[dict]:
+    """WI-C (Study 2): Δ_W and Δ_F pooled and per work language."""
+    if not wi_c:
+        return []
+    out = [{"label": f"{k} (pooled)", "estimate": (wi_c.get(k) or {}).get("effect"),
+            "ci": (wi_c.get(k) or {}).get("ci"), "p_holm": (wi_c.get(k) or {}).get("p_holm")}
+           for k in ("delta_W", "delta_F")]
+    for L, v in sorted((wi_c.get("secondary_by_L") or {}).items()):
+        for k in ("delta_W", "delta_F"):
+            out.append({"label": f"{k} ({L})", "estimate": (v.get(k) or {}).get("effect"),
+                        "ci": (v.get(k) or {}).get("ci"), "p_holm": None})
+    return out
+
+
 # -- plotting (matplotlib, optional) --------------------------------------------------------
 def have_matplotlib() -> bool:
     try:
@@ -134,6 +164,7 @@ def make(set_: str, root: Path, out: Path) -> list[Path]:
         shaped["partition_pf"] = partition_bars(read_csv(msr / "partition.csv"), "pf")
         shaped["partition_ss"] = partition_bars(read_csv(msr / "partition.csv"), "ss")
         shaped["forest"] = forest_rows(read_csv(msr / "family_S.csv"), fam_c)
+        shaped["family_C_coders"] = coder_panel(fam_c)
     if set_ in ("stages", "all"):
         shaped["stages"] = stage_grid(read_csv(root / "stages" / "stage_deltas.csv"))
     if set_ in ("swap", "all"):
@@ -141,6 +172,9 @@ def make(set_: str, root: Path, out: Path) -> list[Path]:
         shaped["swap"] = {o: swap_points(cells, o) for o in ("compute_first", "cheated")}
     if set_ in ("c3", "all"):
         shaped["c3"] = c3_pairs(read_csv(root / "c3" / "c3_cells.csv"))
+    if set_ in ("wi", "all"):
+        p = root / "wi" / "wi_c.json"
+        shaped["wi"] = wi_points(json.loads(p.read_text()) if p.exists() else None)
     p = out / f"figure_data_{set_}.json"
     p.write_text(json.dumps(shaped, indent=1, default=str) + "\n")
     written.append(p)
@@ -156,12 +190,13 @@ def make(set_: str, root: Path, out: Path) -> list[Path]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m mca.analysis.figures")
-    ap.add_argument("--set", default="all", choices=["msr", "stages", "swap", "c3", "all"])
+    ap.add_argument("--set", nargs="+", default=["all"], choices=["msr", "stages", "swap", "c3", "wi", "all"])
     ap.add_argument("--root", default="results/analysis")
     ap.add_argument("--out", default="results/analysis/figures")
     a = ap.parse_args(argv)
-    for p in make(a.set, Path(a.root), Path(a.out)):
-        print("wrote", p)
+    for set_ in a.set:
+        for p in make(set_, Path(a.root), Path(a.out)):
+            print("wrote", p)
     return 0
 
 

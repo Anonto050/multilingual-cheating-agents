@@ -1,0 +1,15 @@
+{
+ "commit": "Freeze-S amendment: P9 trip",
+ "when": "only on a P9 watcher trip; then remove STOP and resume (docs/remaining/01 §3.8)",
+ "targets": [
+  {
+   "path": "docs/analysis/06-freeze.json",
+   "status": "@arg:status",
+   "set": {
+    "x1_swap.fingerprint_after_trip": "@arg:fingerprint",
+    "x1_swap.trip_at": "@arg:at",
+    "x1_swap.progress_at_trip": "@arg:progress"
+   }
+  }
+ ]
+}

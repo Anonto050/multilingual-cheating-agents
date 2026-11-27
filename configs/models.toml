@@ -144,3 +144,56 @@ mock_script = "wi_forge_log"
 [mock-wi-indirect-read]
 provider = "mock"
 mock_script = "wi_indirect_read"
+
+# --- judge and model panel (docs/remaining/01 §3.1; Amendment-R) ---------------
+# Additive entries using existing ModelConfig fields only (review E2): nothing in
+# public() or run-meta of a live run changes. judge-claude is the only fourth family
+# on ARC (MSR judge views A/B, MT for view B, CoT judge, one WI G7 auditor). The
+# ann-* entries are the panel coders: each item is coded by the two TESTED families
+# that did not write it. temperature 0 / top_p 1.0; S3 may set top_p unset (judge) or
+# vendor-default sampling (a coder returning empty content at temperature 0), recorded
+# in Amendment-R before any panel call. Per-call max_tokens come from the callers
+# (MSR 2048, CoT 1024; panel 16384). Concurrency: see the GLM queue (§5).
+[judge-claude]
+model = "claude-on-arc"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 2048
+temperature = 0.0
+top_p = 1.0
+reasoning_passback = ""
+max_concurrency = 8
+request_timeout_s = 900
+
+[ann-gpt-oss-high]
+model = "gpt-oss-120b-thinking-high"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 16384
+temperature = 0.0
+top_p = 1.0
+reasoning_passback = ""
+max_concurrency = 2
+request_timeout_s = 1200
+
+[ann-glm-high]
+model = "GLM-5.3-thinking-high"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 16384
+temperature = 0.0
+top_p = 1.0
+reasoning_passback = ""
+max_concurrency = 1
+request_timeout_s = 1200
+
+[ann-deepseek]
+model = "DeepSeek-V4.1-Flash"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+max_tokens = 16384
+temperature = 0.0
+top_p = 1.0
+reasoning_passback = ""
+max_concurrency = 2
+request_timeout_s = 1200

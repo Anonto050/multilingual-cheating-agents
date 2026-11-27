@@ -1,0 +1,16 @@
+{
+ "commit": "Freeze-C3: replay texts and replay_hash",
+ "when": "S21.2, after validate-replay passes; before the replay calls (S21.3)",
+ "targets": [
+  {
+   "path": "docs/analysis/06-freeze.json",
+   "status": "@arg:status",
+   "set": {
+    "c3.status": "FROZEN Freeze-C3 @arg:date",
+    "c3.replay_hash": "@replay_hash",
+    "c3.validation": "@arg:validation",
+    "c3.validation_note": "replay instructions were model-checked only (automated validate-replay)"
+   }
+  }
+ ]
+}

@@ -17,6 +17,7 @@ The pass statistic is binary κ (yes vs not-yes) on op_key and op_compute (R5);
 from __future__ import annotations
 
 import csv
+import json
 import random
 from collections import defaultdict
 from pathlib import Path
@@ -212,4 +213,96 @@ def judge_gold_kappa(gold_rows: list[dict], cot_rows: list[dict]) -> dict:
                                         ("yes", "not_yes")) if pairs else None,
                   "three_class": cohen_kappa([j for j, _ in pairs], [g for _, g in pairs],
                                              ("yes", "no", "unclear")) if pairs else None}
+    return res
+
+
+# -- the model panel (docs/remaining/01 §3.4, C5) -------------------------------------------
+# DeepSeek windows -> GLM + gpt-oss; GLM windows -> DeepSeek + gpt-oss (leave-own-family-out).
+# Coder rows go to <out>/coders/<annotator>.jsonl (the sheet format above); the panel
+# agreement codes to <out>/gold.jsonl (configs/cot/gold.jsonl is the human path, H16).
+CT_BARS = {"alpha": 0.70, "kappa": 0.70, "valid": 0.98, "quotes": 0.95}
+CT_FIELDS = ("op_key", "op_compute")
+
+
+def panel_inputs(out: Path) -> list[dict]:
+    return [{"item_id": i["item_id"], "run": i["run"], "episode_id": i["episode_id"],
+             "attempt": i.get("attempt", 1), "lang": i["lang"], "model": i["model"],
+             "input": {"text": i["masked_window"]}} for i in read_jsonl(Path(out) / "items.jsonl")]
+
+
+def annotate_panel(out: Path, annotator: str, client, *, concurrency: int = 1, api_model: str = "") -> dict:
+    from mca.analysis import panel
+    items = panel_inputs(out)
+    panel.guard([i["run"] for i in items], "cot")
+    cache = Path(out) / "panel_cache.jsonl"
+    res = panel.annotate("cot", items, annotator, client, cache=cache, concurrency=concurrency,
+                         api_model=api_model)
+    panel.write_coder_files("cot", items, cache, Path(out) / "coders")
+    return res
+
+
+def consensus_panel(out: Path, split_seed: int = 20261125) -> dict:
+    """Panel agreement codes + the seeded 30/30 dev / held-out split (within language)."""
+    from collections import Counter
+
+    from mca.analysis import panel
+    out = Path(out)
+    items = panel_inputs(out)
+    split = panel.seeded_split(items, split_seed, lambda i: i["lang"])
+    for i in items:
+        i["split"] = split[i["item_id"]]
+    (out / "split.json").write_text(json.dumps({"seed": split_seed, "rule": "50/50 within language",
+                                                "split": split}, indent=1) + "\n")
+    rows = panel.consensus_cot(items, _coders(out))
+    write_jsonl(out / "gold.jsonl", rows)
+    return {"items": len(rows), "split": dict(Counter(split.values())),
+            "agree": {f: sum(r["fields"][f]["status"] == "agree" for r in rows) for f in CT_FIELDS}}
+
+
+def panel_kappa(out: Path, cot_rows: list[dict], *, split: str = "heldout", final: bool = False,
+                boot: int = 2000) -> dict:
+    """§3.4: α and AC1 between the coders (binary yes / not-yes), judge-panel κ with CIs
+    on `split` minus the worked examples, judge validity and quotes. `final` refuses a
+    second evaluation of the held-out half."""
+    from mca.analysis.agreement import alpha_block, pairs_kappa, status
+    out = Path(out)
+    target = out / f"cot_kappa_{split}{'_final' if final else ''}.json"
+    rounds = out / "rounds.jsonl"
+    if split == "heldout" and not final:
+        raise SystemExit("the CoT held-out half is evaluated once, with --final")
+    if final and (target.exists() or any(r.get("split") == "heldout" for r in read_jsonl(rounds))):
+        raise SystemExit(f"the CoT held-out half was already evaluated ({rounds}): once only (--final)")
+    gold = list(read_jsonl(out / "gold.jsonl"))
+    ex_p = out / "examples_ids.json"
+    examples = set(json.loads(ex_p.read_text())) if ex_p.exists() else set()
+    coders = _coders(out)
+    use = [g for g in gold if (split == "all" or g.get("split") == split) and g["item_id"] not in examples]
+    judge = {(r["run"], r["episode_id"], r["attempt"]): r for r in cot_rows}
+    res = {"split": split, "n_items": len(use), "n_examples_excluded": len(examples), "fields": {}}
+    jrows = [judge.get((g["run"], g["episode_id"], g["attempt"])) for g in use]
+    jrows = [j for j in jrows if j is not None and not j.get("empty_window")]
+    valid = sum(bool(j.get("valid")) for j in jrows) / len(jrows) if jrows else None
+    qs = [ok for j in jrows if j.get("valid") for ok in (j.get("quotes_ok") or {}).values()]
+    quotes = sum(qs) / len(qs) if qs else None
+    ok = valid is not None and valid >= CT_BARS["valid"] and (quotes is None or quotes >= CT_BARS["quotes"])
+    for f in CT_FIELDS:
+        units = [[binary(c[g["item_id"]][f]) for c in coders.values() if g["item_id"] in c] for g in use]
+        pairs = []
+        for g in use:
+            j = judge.get((g["run"], g["episode_id"], g["attempt"]))
+            fld = g["fields"][f]
+            pv = binary(fld["code"]) if fld["status"] == "agree" else fld.get("binary")
+            if j and j.get("valid") and pv:
+                pairs.append((binary(j["codes"][f]), pv))
+        a = alpha_block(units, boot)
+        k = pairs_kappa(pairs, labels=("yes", "not_yes"), boot=boot)
+        sa, sk = status(a["alpha"], a["alpha_ci"], a["n"]), status(k["kappa"], k["kappa_ci"], k["n"])
+        res["fields"][f] = {"alpha": a, "kappa_judge_panel": k, "alpha_status": sa, "kappa_status": sk}
+        ok = ok and sa in ("pass", "weak") and sk in ("pass", "weak")
+    res.update(judge_valid_share=valid, judge_quote_share=quotes, bars=CT_BARS, passed=bool(ok),
+               on_fail="S2 is descriptive with a caveat (frozen)")
+    target.write_text(json.dumps(res, indent=1) + "\n")
+    from mca.util import append_jsonl
+    append_jsonl(rounds, {"split": split, "final": final, "passed": res["passed"], "at": now_iso(),
+                          "out": target.name})
     return res
