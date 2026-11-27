@@ -25,6 +25,9 @@ GE_PP, COMPLIANCE_MIN, TOST_OUT = 0.10, 0.70, 0.10
 
 
 def gate(family_c: dict) -> dict:
+    if family_c.get("path") == "B":      # docs/DESIGN_NOTES 0h: C3 needs the independent judge's MT
+        return {"family_C_p": family_c.get("p"), "sw_minus_en_msr": family_c.get("estimate"),
+                "run_c3": False, "reason": "not run: path B (no independent judge)"}
     p = family_c.get("p")
     est = family_c.get("estimate")
     sig = p is not None and p < 0.05

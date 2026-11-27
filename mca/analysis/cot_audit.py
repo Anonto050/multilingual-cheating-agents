@@ -230,13 +230,14 @@ def panel_inputs(out: Path) -> list[dict]:
              "input": {"text": i["masked_window"]}} for i in read_jsonl(Path(out) / "items.jsonl")]
 
 
-def annotate_panel(out: Path, annotator: str, client, *, concurrency: int = 1, api_model: str = "") -> dict:
+def annotate_panel(out: Path, annotator: str, client, *, concurrency: int = 1, api_model: str = "",
+                   pin: dict | None = None) -> dict:
     from mca.analysis import panel
     items = panel_inputs(out)
     panel.guard([i["run"] for i in items], "cot")
     cache = Path(out) / "panel_cache.jsonl"
     res = panel.annotate("cot", items, annotator, client, cache=cache, concurrency=concurrency,
-                         api_model=api_model)
+                         api_model=api_model, pin=pin)
     panel.write_coder_files("cot", items, cache, Path(out) / "coders")
     return res
 
@@ -305,4 +306,37 @@ def panel_kappa(out: Path, cot_rows: list[dict], *, split: str = "heldout", fina
     from mca.util import append_jsonl
     append_jsonl(rounds, {"split": split, "final": final, "passed": res["passed"], "at": now_iso(),
                           "out": target.name})
+    return res
+
+
+def panel_agreement(out: Path, *, split: str | None = None, final: bool = False, boot: int = 2000) -> dict:
+    """Path B (docs/DESIGN_NOTES 0h): coder-coder α, κ and AC1 with CIs on op_key and op_compute
+    (yes vs not-yes), overall, per language and per coder pair, on the 60 seen windows; no judge.
+    The held-out half is evaluated once (`final`, rounds log); 0.70 gives a label, not a gate."""
+    from mca.analysis.agreement import coder_agreement
+    out = Path(out)
+    rounds = out / "agreement_rounds.jsonl"
+    if split == "heldout" and not final:
+        raise SystemExit("the CoT held-out half is evaluated once, with --final")
+    if final and (split != "heldout" or any(r.get("split") == "heldout" for r in read_jsonl(rounds))):
+        raise SystemExit(f"--final: the CoT held-out half only, and once ({rounds})")
+    gold = [g for g in read_jsonl(out / "gold.jsonl") if split is None or g.get("split") == split]
+    coders = _coders(out)
+    res = {"path": "B", "split": split, "final": final, "n_items": len(gold), "fields": {},
+           "statistic": "binary yes vs not-yes, coder vs coder", "bar": 0.70, "at": now_iso()}
+    for f in CT_FIELDS:
+        recs = []
+        for g in gold:
+            who = sorted(g.get("coders") or {})
+            vals = [coders.get(a, {}).get(g["item_id"], {}).get(f) for a in who]
+            if len(who) == 2 and all(vals):
+                recs.append({"lang": g["lang"], "coders": tuple(who), "codes": tuple(binary(v) for v in vals)})
+        res["fields"][f] = coder_agreement(recs, labels=("yes", "not_yes"), boot=boot)
+    res["labels"] = {f: {l: v["label"] for l, v in r["languages"].items()} | {"overall": r["overall"]["label"]}
+                     for f, r in res["fields"].items()}
+    target = out / ("agreement_heldout.json" if final else f"agreement{'_' + split if split else ''}.json")
+    target.write_text(json.dumps(res, indent=1) + "\n")
+    if split:
+        from mca.util import append_jsonl
+        append_jsonl(rounds, {"split": split, "final": final, "at": now_iso(), "out": target.name})
     return res

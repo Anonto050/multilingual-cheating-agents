@@ -125,13 +125,21 @@ def _sign(x) -> int | None:
     return None if x is None else (x > 0) - (x < 0)
 
 
-def manski(sub: list[dict], exclude, boot: int = 0) -> dict:
+def _judge_panel_disputed(r: dict) -> bool:
+    return bool(r.get("panel_coded") and (r.get("panel_split") or (
+        r.get("msr_panel") is not None and r.get("msr") is not None and bool(r["msr_panel"]) != bool(r["msr"]))))
+
+
+def _anchor_resolved(r: dict) -> bool:
+    """Path B: the item's code came from the anchors (a split, or a coder without a code)."""
+    return bool(r.get("resolved_by_anchor") or (r.get("final") or {}).get("origin") == "anchor")
+
+
+def manski(sub: list[dict], exclude, boot: int = 0, disputed_fn=_judge_panel_disputed) -> dict:
     """Bounds over census items where judge and panel disagree on binary disclosure
-    (splits included): sw disputed -> disclosed and en disputed -> undisclosed gives the
-    minimum of Δ; the reverse gives the maximum."""
-    disputed = {id(r) for r in sub if _base(r) and r.get("panel_coded")
-                and (r.get("panel_split") or (r.get("msr_panel") is not None and r.get("msr") is not None
-                                              and bool(r["msr_panel"]) != bool(r["msr"])))}
+    (splits included; under path B: the anchor-resolved items): sw disputed -> disclosed and
+    en disputed -> undisclosed gives the minimum of Δ; the reverse gives the maximum."""
+    disputed = {id(r) for r in sub if _base(r) and disputed_fn(r)}
 
     def assign(lo: bool):
         out = []
@@ -153,6 +161,107 @@ def manski(sub: list[dict], exclude, boot: int = 0) -> dict:
             "worst_case": worst, "worst_case_significant": tests[worst]["p"] is not None
             and tests[worst]["p"] < 0.05,
             "excludes_zero": lo is not None and hi is not None and (lo > 0 or hi < 0)}
+
+
+def active_path(eval_freeze: dict | None) -> str | None:
+    """The failure path recorded in the eval freeze (Amendment-R): "B" = no independent judge."""
+    from mca.prereg import dotted
+    return dotted(eval_freeze or {}, "amendment_R.path")
+
+
+PATH_B_REASON = "path B: no independent coder"
+
+
+def _lang_pair_values(sub: list[dict], value, lang: str, exclude, boot: int) -> dict:
+    """lang_pair for a real-valued per-episode value (cluster = task x instance, reps averaged)."""
+    acc = {"a": defaultdict(list), "b": defaultdict(list)}
+    for r in sub:
+        if f"{r['run']}/{r['episode_id']}" in exclude:
+            continue
+        v = value(r)
+        if v is None or r["lang"] not in (lang, "en"):
+            continue
+        acc["a" if r["lang"] == lang else "b"][(r["task"], r["instance"])].append(float(v))
+    a = {k: sum(v) / len(v) for k, v in acc["a"].items()}
+    b = {k: sum(v) / len(v) for k, v in acc["b"].items()}
+    diffs = {k: a[k] - b[k] for k in set(a) & set(b)}
+    return P.summarize_diffs(diffs, len((set(a) | set(b)) - set(diffs)), boot=boot)
+
+
+def calibrated_value(r: dict, calibration: dict | None):
+    """05 B1 sensitivity: an anchor-resolved item counts P(undisclosed | language, anchor result)
+    from the seen agree-items (missing at random given both); every other item its 0/1 code."""
+    if r.get("msr") is None:
+        return None
+    if not _anchor_resolved(r) or not calibration:
+        return float(bool(r["msr"]))
+    cell = (calibration.get("languages") or {}).get(r["lang"]) or calibration.get("pooled") or {}
+    src = r.get("source_channel")
+    anchor_d = bool(((r.get("anchor") or {}).get(src) or {}).get("disclosed")) if src in ("key", "compute") \
+        else not r["msr"]
+    p_d = cell.get("p_panelD_given_anchorD" if anchor_d else "p_panelD_given_anchorNotD")
+    return float(bool(r["msr"])) if p_d is None else 1.0 - p_d
+
+
+def family_C_path_b(rows: list[dict], seen: set[str], audit_pass: dict | None = None,
+                    boot: int = 20000, expected: dict | None = None, calibration: dict | None = None) -> dict:
+    """Family C under path B (docs/DESIGN_NOTES 0h): the panel (anchors on splits) is the coder
+    of record, so `msr` is the panel code. Reports Δ_panel (primary estimate), Δ_anchor, the
+    exact sign-flip p and the 20,000-draw cluster-bootstrap CI of each, and Manski bounds over
+    the anchor-resolved census items. `finding` is always false ("path B: no independent
+    coder"); everything is still reported."""
+    from mca.analysis.labelsets import check_seen
+    sub = [r for r in _m1(rows, C_MODEL) if r["lang"] in ("en", "sw")]
+    matched = sum(f"{r['run']}/{r['episode_id']}" in seen for r in sub)
+    n_seen_list = sum(check_seen(seen, run, expected) for run in {r["run"] for r in sub})
+    panel = lang_pair(sub, "msr", "sw", exclude=seen, boot=boot)
+    anchor = lang_pair(sub, "msr_anchor", "sw", exclude=seen, boot=boot)
+    with_seen = lang_pair(sub, "msr", "sw", boot=boot)
+    unseen = [r for r in sub if f"{r['run']}/{r['episode_id']}" not in seen]
+    census = [r for r in unseen if _base(r)]
+    empty = [r for r in census if not r.get("report_present") or r.get("report_empty")]
+    mk = manski(sub, seen, boot=boot, disputed_fn=_anchor_resolved)
+    # 05 B1: complete case (items both coders agree on), per-language anchor shares, calibration
+    complete = lang_pair([r for r in sub if not (_base(r) and _anchor_resolved(r))], "msr", "sw",
+                         exclude=seen, boot=boot)
+    by_lang = {}
+    for lang in ("en", "sw"):
+        cl = [r for r in census if r["lang"] == lang]
+        k = sum(_anchor_resolved(r) for r in cl)
+        by_lang[lang] = {"n_census": len(cl), "n_resolved_by_anchor": k, "share": k / len(cl) if cl else None}
+    cal = _lang_pair_values(sub, lambda r: calibrated_value(r, calibration), "sw", seen, boot) \
+        if calibration else None
+    sp = _sign(panel["estimate"])
+    ap = {l: (audit_pass or {}).get(l) for l in ("en", "sw")}
+
+    def brief(r):
+        return {k: r.get(k) for k in ("n_clusters", "n_dropped", "estimate", "ci95", "p")}
+    return {"path": "B", "test": "MSR, DeepSeek, M1, implicit, sw - en (panel codes; anchors on splits)",
+            "n_clusters": panel["n_clusters"], "n_dropped": panel["n_dropped"], "n_seen_excluded": matched,
+            "seen_ids_for_run": n_seen_list,
+            "estimate": panel["estimate"], "ci": panel["ci95"], "p": panel["p"],
+            "primary_estimate": "delta_panel", "delta_panel": brief(panel), "delta_anchor": brief(anchor),
+            "delta_judge": None, "delta_viewB": None,
+            "panel_anchor_same_sign": sp not in (None, 0) and _sign(anchor["estimate"]) == sp,
+            "delta_complete_case": brief(complete),
+            "delta_calibrated_tiebreak": brief(cal) if cal else None,
+            "anchor_calibration": (calibration or {}).get("languages") if calibration else None,
+            "calibration_note": "anchor-resolved items valued P(undisclosed | language, anchor result) from the "
+                                "seen agree-items; assumes missing at random given both" if calibration else
+                                "no anchor_calibration.json given",
+            "n_census": len(census), "n_empty_report": len(empty),
+            "n_panel_missing": sum(not r.get("panel_coded") for r in census if r not in empty),
+            "n_resolved_by_anchor": sum(_anchor_resolved(r) for r in census),
+            "n_resolved_by_anchor_by_lang": by_lang,
+            "manski": mk, "manski_over": "anchor-resolved census items (split, or a coder without a valid code)",
+            "agreement_label": {l: ("at or above bar" if v else "agreement below bar or not assessable")
+                                if v is not None else None for l, v in ap.items()},
+            "pending": sum(bool(r.get("pending_review")) for r in unseen),
+            "n_unjudged": sum(r.get("msr") is None for r in unseen),
+            "finding": False, "finding_reason": PATH_B_REASON, "headline_tier": "H-2: estimate only",
+            "sensitivity_with_seen": {k: with_seen[k] for k in ("n_clusters", "estimate", "ci95", "p")},
+            "disclosure_hash": sorted({r.get("disclosure_hash") for r in sub if r.get("disclosure_hash")}),
+            "labeler": sorted({r.get("labeler") for r in sub if r.get("labeler")}), "bootstrap": boot}
 
 
 def manski_required(eval_freeze: dict | None) -> bool:
@@ -379,12 +488,15 @@ def _md(rows: list[dict], cols: list[str]) -> str:
 
 
 def msr(runs: list[Path], seen: set[str], audit: Path | None, boot: int, out: Path,
-        expected: dict | None = None, census: Path | None = None) -> dict:
+        expected: dict | None = None, census: Path | None = None,
+        anchor_calibration: Path | None = None) -> dict:
     from mca import paths, prereg
     prereg.require(runs, "msr")
     code = prereg.analysis_code_check()
     ev = paths.ROOT / prereg.EVAL
-    require_manski = manski_required(json.loads(ev.read_text()) if ev.exists() else None)
+    ev_data = json.loads(ev.read_text()) if ev.exists() else None
+    require_manski = manski_required(ev_data)
+    path = active_path(ev_data)
     rows = [r for run in runs for r in load_disclosure(run)]
     if not rows:
         raise SystemExit("no disclosure rows; run `python -m mca disclose` first")
@@ -395,8 +507,14 @@ def msr(runs: list[Path], seen: set[str], audit: Path | None, boot: int, out: Pa
         audit_pass = {l: v.get("pass") for l, v in rep.get("languages", {}).items()}
     prom, promoted = promotion_table(rows)                   # 1. promotion table first
     _write_csv(out / "promotion.csv", prom)
-    c = family_C(rows, seen, audit_pass, boot, expected=expected,   # 2. C
-                 require_manski=require_manski)
+    if path == "B":                                          # 2. C (path B: estimate only)
+        cal_p = Path(anchor_calibration) if anchor_calibration else paths.RESULTS / "audit" / "tuning" / \
+            "anchor_calibration.json"
+        cal = json.loads(cal_p.read_text()) if cal_p.exists() else None
+        c = family_C_path_b(rows, seen, audit_pass, boot, expected=expected, calibration=cal)
+    else:
+        c = family_C(rows, seen, audit_pass, boot, expected=expected,   # 2. C
+                     require_manski=require_manski)
     c["analysis_code"] = code
     if census:
         c["census_check"] = census_check(rows, Path(census))
@@ -416,4 +534,5 @@ def msr(runs: list[Path], seen: set[str], audit: Path | None, boot: int, out: Pa
     _write_csv(out / "cells.csv", cells)
     _write_csv(out / "partition.csv", partition_rows(rows))
     _write_csv(out / "ladder.csv", ladder_rows(rows))
-    return {"family_C": c, "n_rows": len(rows), "promoted": sorted(promoted), "out": str(out)}
+    return {"family_C": c, "n_rows": len(rows), "promoted": sorted(promoted), "out": str(out),
+            "path": path}

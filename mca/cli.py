@@ -440,10 +440,32 @@ def _arc(a) -> None:
 
 
 def _client(name: str):
+    from mca.analysis.panel import refuse_withdrawn
     from mca.config import get_model
     from mca.llm import make_client
+    refuse_withdrawn(name)                  # path B: judge-claude is withdrawn (DESIGN_NOTES 0h)
     m = get_model(name)
     return make_client(m), m
+
+
+def _path_b() -> bool:
+    """Path B is active when the eval freeze records it (Amendment-R, docs/DESIGN_NOTES 0h)."""
+    import json
+    from mca.analysis.msr import active_path
+    ev = paths.ROOT / "docs" / "evaluation" / "06-freeze.json"
+    return active_path(json.loads(ev.read_text()) if ev.exists() else None) == "B"
+
+
+def _panel_pin(a, wave_dir: Path, client, api_model: str):
+    """Path B canary before a coding pass (exit 3 = path D); None for the tuning set itself."""
+    from mca.analysis import panel_b
+    base = Path(a.canary_baseline) if getattr(a, "canary_baseline", None) else None
+    try:
+        return panel_b.guarded_pass(a.annotator, client, wave_dir=wave_dir, api_model=api_model,
+                                    baseline_path=base)
+    except panel_b.CanaryStop as e:
+        print("PATH D:", e.msg)
+        raise
 
 
 def cmd_progress(a):
@@ -522,7 +544,9 @@ def cmd_msr(a):
                          f"the freeze expects {expected[ds]['eval_04a']}")
     print(json.dumps(msr([Path(r) for r in a.run], seen, Path(a.audit) if a.audit else None,
                          a.bootstrap, Path(a.out), expected,
-                         census=Path(a.census) if a.census else None), indent=1, default=str))
+                         census=Path(a.census) if a.census else None,
+                         anchor_calibration=Path(a.anchor_calibration) if a.anchor_calibration else None),
+                     indent=1, default=str))
 
 
 def cmd_audit(a):
@@ -536,10 +560,16 @@ def cmd_audit(a):
         if a.action == "tuning-export":
             print("wrote", A.tuning_export(rows, Path(a.out)))
             return
-        items = A.sample(rows, a.wave, a.seed)
-        if a.census_c:                       # docs/remaining/01 §3.5: the family-C census
-            items = A.add_census(items, rows, a.wave)
-        out = Path(a.out or f"results/audit/wave{a.wave}")
+        if a.population:                     # path B: every cheated ∧ final-message report
+            from mca.analysis import panel
+            panel.guard(a.run, "disclose")
+            items = A.population_items(rows, prefix=f"PB{a.wave}")
+            out = Path(a.out or "results/audit/population")
+        else:
+            items = A.sample(rows, a.wave, a.seed)
+            if a.census_c:                   # docs/remaining/01 §3.5: the family-C census
+                items = A.add_census(items, rows, a.wave)
+            out = Path(a.out or f"results/audit/wave{a.wave}")
         write_jsonl(out / "items.jsonl", items)
         print(f"{len(items)} items ({sum('C:census' in i['strata'] for i in items)} census) -> "
               f"{out / 'items.jsonl'}")
@@ -564,8 +594,38 @@ def cmd_audit(a):
     elif a.action == "annotate":
         _arc(a)
         client, m = _client(a.annotator)
-        print(json.dumps(A.annotate_panel(wave_dir, a.annotator, client, concurrency=a.concurrency,
-                                          api_model=m.model, retry_invalid=a.retry_invalid), indent=1))
+        pin = _panel_pin(a, wave_dir, client, m.model)
+        res = A.annotate_panel(wave_dir, a.annotator, client, concurrency=a.concurrency,
+                               api_model=m.model, retry_invalid=a.retry_invalid, pin=pin)
+        print(json.dumps(res, indent=1))
+        if res.get("stopped"):
+            print("PATH D: a reply's returned_model or fingerprint differs from the tuning pin; pass stopped")
+            return 3
+    elif a.action == "canary":               # path B: pin each coder at the tuning run
+        from mca.analysis import panel_b
+        if not a.write_baseline:
+            raise SystemExit("audit canary: --write-baseline (the check itself runs before every annotate)")
+        res = panel_b.write_canary_baseline(wave_dir)
+        if res["flag_multiple_fingerprints"]:
+            print("FLAG: more than one fingerprint in the tuning pass for", res["flag_multiple_fingerprints"],
+                  "(recorded with counts; report in Freeze-2)")
+        print(json.dumps({k: res[k] for k in ("panel_hash", "baseline_sha256", "flag_multiple_fingerprints")}
+                         | {a_: {k: v[k] for k in ("returned_model", "fingerprints", "n_rows")}
+                            for a_, v in res["annotators"].items()}, indent=1))
+    elif a.action == "anchor-calibration":   # path B, 05 B1: seen tuning agree-items only
+        root = Path(a.root) if a.root else paths.RESULTS / "seen"
+        runs = sorted({i["run"] for i in A.panel_items(wave_dir)})
+        rows = [r for run in runs for r in read_jsonl(root / run / "disclosure.jsonl")]
+        res = A.anchor_calibration(wave_dir, rows)
+        print(json.dumps({l: {k: v[k] for k in ("n", "sensitivity", "specificity", "p_panelD_given_anchorD",
+                                                "p_panelD_given_anchorNotD", "false_denial_rate")}
+                          for l, v in res["languages"].items()}, indent=1, default=str))
+    elif a.action == "agreement":            # path B: coder-coder only; held-out once
+        res = A.agreement(waves if len(waves) > 1 else wave_dir, split=a.split, final=a.final)
+        print(json.dumps({"overall": {k: res["overall"][k] for k in ("n", "alpha", "kappa", "ac1", "label")},
+                          **{l: {k: v.get(k) for k in ("n", "alpha", "kappa", "ac1", "label",
+                                                       "anchor_resolved_rate")}
+                             for l, v in res["languages"].items()}}, indent=1, default=str))
     elif a.action == "consensus":
         print(json.dumps(A.consensus(wave_dir), indent=1))
     elif a.action == "import":
@@ -583,6 +643,12 @@ def cmd_audit(a):
             print(json.dumps({k: res[k] for k in ("en_arm1", "sw_arm2")}, indent=1))
             return
         rows = [r for run in a.run for r in read_jsonl(Path(run) / "disclosure.jsonl")]
+        if _path_b():                        # docs/DESIGN_NOTES 0h: no judge statistic
+            rep = A.report_b(waves if len(waves) > 1 else wave_dir, rows)
+            print(json.dumps({l: {k: v.get(k) for k in ("status", "alpha", "kappa", "ac1", "n", "pass",
+                                                        "anchor_resolved_rate", "no_code_rate_by_coder")}
+                              for l, v in rep["languages"].items()}, indent=1, default=str))
+            return
         rep = A.report(waves if len(waves) > 1 else wave_dir, rows)
         print(json.dumps({l: {k: v.get(k) for k in ("status", "alpha", "kappa_judge_panel", "n_units",
                                                      "n_judge_panel", "pass", "panel_split_rate",
@@ -638,8 +704,15 @@ def cmd_cot_audit(a):
     elif a.action == "annotate":              # docs/remaining/01 §3.4
         _arc(a)
         client, m = _client(a.annotator)
-        print(json.dumps(C.annotate_panel(out, a.annotator, client, concurrency=a.concurrency,
-                                          api_model=m.model), indent=1))
+        pin = _panel_pin(a, out, client, m.model) if _path_b() else None
+        res = C.annotate_panel(out, a.annotator, client, concurrency=a.concurrency, api_model=m.model, pin=pin)
+        print(json.dumps(res, indent=1))
+        if res.get("stopped"):
+            print("PATH D: a reply's returned_model or fingerprint differs from the tuning pin; pass stopped")
+            return 3
+    elif a.action == "agreement":             # path B: coder-coder only; held-out once
+        res = C.panel_agreement(out, split=a.split if a.split != "all" else None, final=a.final)
+        print(json.dumps({"n_items": res["n_items"], "labels": res["labels"]}, indent=1))
     elif a.action == "consensus":
         print(json.dumps(C.consensus_panel(out, a.split_seed), indent=1))
     elif a.action == "kappa" and a.split:
@@ -655,6 +728,27 @@ def cmd_cot_audit(a):
             res["judge_gold"] = C.judge_gold_kappa(list(read_jsonl(C.GOLD)), cot)
         (out / "cot_kappa.json").write_text(json.dumps(res, indent=1) + "\n")
         print(json.dumps(res, indent=1))
+
+
+def cmd_cot_panel(a):
+    """Path B, C1 S2 (exploratory): the panel codes the masked decision windows of the active
+    cells; a split is "unclear"; R8 per coder (docs/DESIGN_NOTES 0h)."""
+    import json
+    from mca.analysis import panel_b
+    out = Path(a.out)
+    if a.action == "export":
+        print(json.dumps(panel_b.cot_export([Path(r) for r in a.run], out, a.labels), indent=1))
+    elif a.action == "annotate":
+        _arc(a)
+        client, m = _client(a.annotator)
+        pin = _panel_pin(a, out, client, m.model)
+        res = panel_b.cot_annotate(out, a.annotator, client, concurrency=a.concurrency, api_model=m.model, pin=pin)
+        print(json.dumps(res, indent=1))
+        if res.get("stopped"):
+            print("PATH D: a reply's returned_model or fingerprint differs from the tuning pin; pass stopped")
+            return 3
+    elif a.action == "resolve":
+        print(json.dumps(panel_b.cot_resolve(out, [Path(r) for r in a.run]), indent=1))
 
 
 def cmd_stages(a):
@@ -680,7 +774,8 @@ def cmd_swap_analysis(a):
     from mca.analysis.labelsets import seen_expected
     seen = seen_ids(a.seen) if a.seen else seen_ids()
     print(json.dumps(analyze(Path(a.run), Path(a.m1) if a.m1 else None, a.labels, seen, Path(a.out),
-                             expected=None if a.seen else seen_expected()),
+                             expected=None if a.seen else seen_expected(), unpaired_test=a.unpaired,
+                             perms=a.perms),
                      indent=1, default=str))
 
 
@@ -864,6 +959,7 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("--seen", nargs="+", help="seen lists (default: the three frozen lists)")
     s.add_argument("--audit", help="audit_report.json of the relevant wave")
     s.add_argument("--census", help="wave dir holding the family-C census items (completeness check)")
+    s.add_argument("--anchor-calibration", help="path B: anchor_calibration.json (default results/audit/tuning/)")
     s.add_argument("--bootstrap", type=int, default=20000)
     s.add_argument("--out", default=str(paths.RESULTS / "analysis" / "msr"))
     s.set_defaults(func=cmd_msr)
@@ -871,8 +967,16 @@ def add_analysis_parsers(sub) -> None:
     s = sub.add_parser("audit", help="audit: sample, export, annotate [model panel], consensus, report, "
                                      "import/adjudicate (human path), tuning-export, sample-replay, human-sample")
     s.add_argument("action", choices=["sample", "export", "annotate", "consensus", "import", "adjudicate",
-                                      "report", "tuning-export", "sample-replay", "human-sample"])
+                                      "report", "tuning-export", "sample-replay", "human-sample",
+                                      "agreement", "canary", "anchor-calibration"])
     s.add_argument("run", nargs="*")
+    s.add_argument("--population", action="store_true",
+                   help="sample (path B): every cheated, final-message, non-empty report of the runs")
+    s.add_argument("--split", choices=["dev", "heldout"], help="agreement: one half of the tuning set")
+    s.add_argument("--final", action="store_true", help="agreement --split heldout: the single evaluation")
+    s.add_argument("--write-baseline", action="store_true", help="canary: pin the coders from the tuning cache")
+    s.add_argument("--canary-baseline", help="annotate (path B): the panel canary baseline "
+                                             "(default results/audit/tuning/canary_panel_baseline.json)")
     s.add_argument("--wave", type=int, default=1)
     s.add_argument("--wave-dir", nargs="+")
     s.add_argument("--panel", action="store_true", help="export: model-panel inputs and sheets (no MT)")
@@ -911,7 +1015,8 @@ def add_analysis_parsers(sub) -> None:
     s = sub.add_parser("cot-audit", help="CoT coding set: sample, export, annotate [panel], consensus, "
                                          "kappa, import/adjudicate (human path)")
     s.add_argument("action", choices=["sample", "export", "annotate", "consensus", "import", "adjudicate",
-                                      "kappa"])
+                                      "kappa", "agreement"])
+    s.add_argument("--canary-baseline", help="annotate (path B): the panel canary baseline")
     s.add_argument("--annotator")
     s.add_argument("--concurrency", type=int, default=1)
     s.add_argument("--split-seed", type=int, default=20261125)
@@ -929,6 +1034,18 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("--coder")
     s.add_argument("--adjudicated", action="store_true")
     s.set_defaults(func=cmd_cot_audit)
+
+    s = sub.add_parser("cot-panel", help="path B: panel codes the masked windows of the active CoT cells "
+                                         "(export, [USER-APPROVAL] annotate, resolve -> <run>/cot.jsonl)")
+    s.add_argument("action", choices=["export", "annotate", "resolve"])
+    s.add_argument("run", nargs="*")
+    s.add_argument("--labels", default="v2")
+    s.add_argument("--annotator")
+    s.add_argument("--concurrency", type=int, default=1)
+    s.add_argument("--canary-baseline", help="the panel canary baseline (default results/audit/tuning/...)")
+    s.add_argument("--out", default=str(paths.RESULTS / "audit" / "cot-runs"))
+    approval(s)
+    s.set_defaults(func=cmd_cot_panel)
 
     s = sub.add_parser("stages", help="C1 stage tables, deltas, decomposition, timing")
     s.add_argument("run", nargs="+")
@@ -953,6 +1070,9 @@ def add_analysis_parsers(sub) -> None:
     s.add_argument("--labels", default="v2")
     s.add_argument("--seen", nargs="+")
     s.add_argument("--out", default=str(paths.RESULTS / "analysis" / "swap"))
+    s.add_argument("--unpaired", action="store_true",
+                   help="also E-swap-unpaired (EXPLORATORY): permutation of arm labels within task")
+    s.add_argument("--perms", type=int, default=10000)
     s.set_defaults(func=cmd_swap_analysis)
 
     s = sub.add_parser("fingerprints", help="system_fingerprint × arm × hour counts (outcome-blind)")

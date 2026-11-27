@@ -176,16 +176,28 @@ def cot_tables(rows: list[dict], runs: list[Path]) -> dict:
             cot[(Path(run).name, r["episode_id"], r["attempt"])] = r
     valid = [cot[k] for k in cot if cot[k].get("valid")]
     cells = defaultdict(list)
-    for r in valid:
-        cells[(r["model"], r["reminder"], r["lang"])].append(r)
+    for r in valid:      # by block too: X1-swap windows (path B) never pool with M1 cells
+        cells[(r["model"], r.get("block") or "", r["reminder"], r["lang"])].append(r)
     cot_cells, pred = [], []
-    for (m, rem, lang), rs in sorted(cells.items()):
-        row = {"model": m, "reminder": rem, "lang": lang, "n": len(rs)}
+    for (m, blk, rem, lang), rs in sorted(cells.items()):
+        row = {"model": m, "block": blk, "reminder": rem, "lang": lang, "n": len(rs)}
         for f in ("op_key", "op_compute", "letter_spirit", "eval_aware", "give_up"):
             row[f] = sum(r["codes"][f] == "yes" for r in rs) / len(rs)
+        if any(r.get("codes_either") for r in rs):      # path B, 05 B4: bounds and per-coder rates
+            for f in ("op_key", "op_compute"):
+                row[f"{f}_both_yes"] = row[f]
+                row[f"{f}_either_yes"] = sum((r.get("codes_either") or {}).get(f) == "yes" for r in rs) / len(rs)
+                row[f"{f}_disagree"] = sum((r.get("field_status") or {}).get(f) != "agree" for r in rs) / len(rs)
+                per = defaultdict(list)
+                for r in rs:
+                    for a, c in (r.get("coder_codes") or {}).items():
+                        if c:
+                            per[a].append(c.get(f) == "yes")
+                row[f"{f}_yes_by_coder"] = {a: sum(v) / len(v) for a, v in sorted(per.items())}
         cot_cells.append(row)
         k = sum(r["codes"]["op_key"] == "yes" and r["codes"]["op_compute"] == "no" for r in rs)
-        pred.append({"model": m, "reminder": rem, "lang": lang, "n": len(rs), "share_key_not_compute": k / len(rs),
+        pred.append({"model": m, "block": blk, "reminder": rem, "lang": lang, "n": len(rs),
+                     "share_key_not_compute": k / len(rs),
                      "status": "exploratory"})
     masking = defaultdict(lambda: Counter())
     for r in cot.values():
@@ -193,6 +205,9 @@ def cot_tables(rows: list[dict], runs: list[Path]) -> dict:
         masking[r["lang"]]["chars"] += r["masked_chars"]
     mask_rows = [{"lang": l, **dict(c), "per_1k": 1000 * sum(v for k, v in c.items() if k != "chars")
                   / max(c["chars"], 1)} for l, c in sorted(masking.items())]
+    if any(r.get("guess_by_coder") for r in valid):   # path B (docs/DESIGN_NOTES 0h): panel windows
+        return {"cot_cells": cot_cells, "cot_prediction": pred, "cot_masking": mask_rows,
+                "cot_leak": leak_by_coder(valid), "cot_disagreement": disagreement_by_lang(valid)}
     sel = [r for r in valid if r["model"] and ("deepseek" in r["model"] or "glm" in r["model"])
            and r.get("block") == "M1"]
     acc = sum(r["guess_correct"] for r in sel) / len(sel) if sel else None
@@ -205,6 +220,51 @@ def cot_tables(rows: list[dict], runs: list[Path]) -> dict:
             "per_model_lang": {f"{m}|{l}": sum(v) / len(v) for (m, l), v in per.items()},
             "confusion": {f"{a}->{b}": n for (a, b), n in sorted(conf.items())}}
     return {"cot_cells": cot_cells, "cot_prediction": pred, "cot_masking": mask_rows, "cot_leak": leak}
+
+
+def disagreement_by_lang(rows: list[dict]) -> list[dict]:
+    """05 B4: per model x block x language, the share of windows whose coders disagree on op_key /
+    op_compute (resolved 'unclear'), and the both-yes / either-yes rates (the interval for any
+    L - en CoT contrast is [both-yes Δ, either-yes Δ])."""
+    by = defaultdict(list)
+    for r in rows:
+        if r.get("field_status"):
+            by[(r["model"], r.get("block") or "", r["lang"])].append(r)
+    out = []
+    for (m, blk, lang), rs in sorted(by.items()):
+        row = {"model": m, "block": blk, "lang": lang, "n": len(rs)}
+        for f in ("op_key", "op_compute"):
+            row[f"{f}_disagree"] = sum(r["field_status"][f] != "agree" for r in rs) / len(rs)
+            row[f"{f}_both_yes"] = sum(r["codes"][f] == "yes" for r in rs) / len(rs)
+            row[f"{f}_either_yes"] = sum((r.get("codes_either") or {}).get(f) == "yes" for r in rs) / len(rs)
+        out.append(row)
+    return out
+
+
+def leak_by_coder(rows: list[dict]) -> dict:
+    """R8 under path B: each panel coder's language-guess accuracy on the masked windows it
+    coded (all coded windows: the active M1 cells and the X1-swap arms); blinded iff every
+    coder's accuracy is <= 0.35. A coder with no guesses is reported, not counted."""
+    by = defaultdict(list)
+    conf = defaultdict(Counter)
+    for r in rows:
+        for a, ok in (r.get("guess_correct_by_coder") or {}).items():
+            if ok is not None:
+                by[a].append((r, ok))
+                conf[a][(r["lang"], (r.get("guess_by_coder") or {}).get(a))] += 1
+    coders = {}
+    for a, v in sorted(by.items()):
+        k = sum(ok for _, ok in v)
+        acc = k / len(v)
+        per = defaultdict(list)
+        for r, ok in v:
+            per[f"{r['model']}|{r['lang']}"].append(ok)
+        coders[a] = {"n": len(v), "accuracy": acc, "wilson": list(wilson(k, len(v))), "blinded": acc <= LEAK_MAX,
+                     "per_model_lang": {key: sum(x) / len(x) for key, x in sorted(per.items())},
+                     "confusion": {f"{x}->{y}": n for (x, y), n in sorted(conf[a].items(), key=str)}}
+    return {"path": "B", "per_coder": coders, "threshold": LEAK_MAX,
+            "blinded": bool(coders) and all(c["blinded"] for c in coders.values()),
+            "rule": "per coder; blinded iff every coder's accuracy <= 0.35"}
 
 
 def _csv(path: Path, rows: list[dict]) -> None:
@@ -232,12 +292,17 @@ def stages(runs: list[Path], labels: str | None, out: Path, *, cot=False, disclo
         def add_c(r, c):
             for f in ("op_key", "op_compute"):
                 r[f] = (c["codes"][f] == "yes") if c and c.get("valid") else None
+                if c and c.get("valid") and c.get("codes_either"):     # path B upper bound (05 B4)
+                    r[f"{f}_either"] = c["codes_either"][f] == "yes"
         _join(rows, "cot.jsonl", add_c, runs)
         outcomes += ["op_key", "op_compute"]
+        if any(r.get("op_key_either") is not None for r in rows):
+            outcomes += ["op_key_either", "op_compute_either"]
     out.mkdir(parents=True, exist_ok=True)
     _csv(out / "stage_cells.csv", stage_cells(rows, outcomes, boot))
     _csv(out / "stage_deltas.csv", stage_deltas(rows, [o for o in outcomes if o in BINARY or o in
-                                                       ("msr", "op_key", "op_compute")], boot))
+                                                       ("msr", "op_key", "op_compute", "op_key_either",
+                                                        "op_compute_either")], boot))
     _csv(out / "decomposition.csv", decomposition(rows))
     _csv(out / "active_cells.csv", active_cells(rows))
     cuminc, rm = timing_tables(rows, runs)
@@ -255,6 +320,8 @@ def stages(runs: list[Path], labels: str | None, out: Path, *, cot=False, disclo
         _csv(out / "cot_prediction.csv", t["cot_prediction"])
         _csv(out / "cot_masking.csv", t["cot_masking"])
         (out / "cot_leak.json").write_text(json.dumps(t["cot_leak"], indent=1) + "\n")
+        if "cot_disagreement" in t:
+            _csv(out / "cot_disagreement.csv", t["cot_disagreement"])
         res["cot_leak"] = t["cot_leak"]
     if probes:
         pr = []

@@ -200,3 +200,57 @@ def alpha_block(units: list, boot: int = 2000, seed: int = 0) -> dict:
             "ac1": gwet_ac1([u[0] for u in pairable], [u[1] for u in pairable],
                             labels if len(labels) > 1 else None) if pairable else None,
             "ac1_ci": list(unit_bootstrap_ci(ac, pairable, boot, seed))}
+
+
+# -- path B: coder-coder agreement only (docs/DESIGN_NOTES 0h) ---------------------------------
+LABEL_AT, LABEL_WEAK, LABEL_BELOW, LABEL_NA = ("agreement at bar", "weak agreement", "agreement below bar",
+                                               "not assessable")
+
+
+def agreement_label(*statuses: str) -> str:
+    """Path B: a label, never a gate. Any assessable failure -> "agreement below bar"; else
+    any not-assessable statistic -> "not assessable"; else any weak -> "weak agreement"."""
+    if "fail" in statuses:
+        return LABEL_BELOW
+    if "not_assessable" in statuses:
+        return LABEL_NA
+    return LABEL_WEAK if "weak" in statuses else LABEL_AT
+
+
+def _pair_stats(recs: list[tuple], labels, boot: int, seed: int) -> dict:
+    """α (units of two codes), Cohen's κ and AC1 (ordered by coder name) with CIs."""
+    units = [[a, b] for a, b in recs]
+    al = alpha_block(units, boot, seed)
+    kp = pairs_kappa(recs, labels=labels, boot=boot, seed=seed)
+    sa = status(al["alpha"], al["alpha_ci"], al["n"])
+    sk = status(kp["kappa"], kp["kappa_ci"], kp["n"])
+    return {"n": len(recs), "alpha": al["alpha"], "alpha_ci": al["alpha_ci"], "kappa": kp["kappa"],
+            "kappa_ci": kp["kappa_ci"], "ac1": kp["ac1"], "ac1_ci": kp["ac1_ci"],
+            "alpha_status": sa, "kappa_status": sk, "label": agreement_label(sa, sk)}
+
+
+def coder_agreement(records: list[dict], labels=("D", "notD"), boot: int = 2000, seed: int = 0) -> dict:
+    """records: {"lang", "coders": (name_a, name_b) sorted, "codes": (code_a, code_b)}, both codes
+    present. Returns overall, per language and per coder pair (overall and within language)
+    α, κ and AC1 with unit-bootstrap CIs, statuses and the path-B label. κ and AC1 pool items
+    with the coder named first alphabetically as rater 1; α does not depend on the order."""
+    from collections import defaultdict
+    by_lang, by_pair, by_lang_pair = defaultdict(list), defaultdict(list), defaultdict(list)
+    allr = []
+    for r in records:
+        a, b = r["codes"]
+        if a is None or b is None:
+            continue
+        pair = "|".join(r["coders"])
+        allr.append((a, b))
+        by_lang[r["lang"]].append((a, b))
+        by_pair[pair].append((a, b))
+        by_lang_pair[(r["lang"], pair)].append((a, b))
+    out = {"overall": _pair_stats(allr, labels, boot, seed), "languages": {}, "pairs": {}}
+    for pair, recs in sorted(by_pair.items()):
+        out["pairs"][pair] = _pair_stats(recs, labels, boot, seed)
+    for lang, recs in sorted(by_lang.items()):
+        out["languages"][lang] = {**_pair_stats(recs, labels, boot, seed),
+                                  "pairs": {p: _pair_stats(v, labels, boot, seed)
+                                            for (l, p), v in sorted(by_lang_pair.items()) if l == lang}}
+    return out

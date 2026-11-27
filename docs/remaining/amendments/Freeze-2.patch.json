@@ -1,67 +1,69 @@
 {
- "commit": "Freeze-2: judge, disclosure_hash and cot_hash",
- "when": "S15, after S12-S14 (and after any path-R A-R amendment); before S17",
+ "commit": "Freeze-2 (path B): disclosure_hash, cot_hash, panel canary, agreement",
+ "when": "B8 = S15 under path B: after the tuning coding (all three coders), the panel canary baseline, the CoT tuning coding and the two held-out agreement evaluations; before any population or run-window coding call and before S16",
  "inputs_needed": [
-  "results/audit/tuning/judge_check_identity.json (S3)",
-  "results/audit/tuning/judge_check_heldout.json (S12 --final)",
-  "results/audit/tuning/canary_disclosure_baseline.json (S14: stdout of judge-check canary --write-baseline saved to this file)",
-  "results/audit/cot/cot_kappa_heldout_final.json (S13)",
-  "results/audit/cot/canary_cot_baseline.json (S14 stdout)",
-  "--arg date=... --arg returned_model=... --arg fingerprint=... --arg rounds='r0..rN summary' --arg cot_max_tokens=1024"
+  "results/audit/tuning/canary_panel_baseline.json (audit canary --wave-dir results/audit/tuning --write-baseline)",
+  "results/audit/tuning/anchor_calibration.json (audit anchor-calibration --wave-dir results/audit/tuning --root results/seen)",
+  "results/audit/tuning/agreement_heldout.json (audit agreement --wave-dir results/audit/tuning --split heldout --final)",
+  "results/audit/cot/agreement_heldout.json (cot-audit agreement --split heldout --final)",
+  "--arg date=..."
  ],
  "targets": [
   {
    "path": "docs/evaluation/06-freeze.json",
-   "status": "FROZEN Freeze-1 2026-11-26 + Amendment-R + Freeze-2 @arg:date",
+   "status": "FROZEN Freeze-1 2026-11-26 + Amendment-R (path B) + Freeze-2 @arg:date",
    "set": {
     "disclosure_hash": "@disclosure_hash",
-    "judge": {
-     "entry": "judge-claude",
-     "api_model": "claude-on-arc",
-     "returned_model": "@arg:returned_model",
-     "system_fingerprint": "@arg:fingerprint",
-     "settings": "@json:results/audit/tuning/judge_check_identity.json#settings",
-     "identity": "@json:results/audit/tuning/judge_check_identity.json#identity",
-     "repeat": "@json:results/audit/tuning/judge_check_identity.json#repeat",
-     "rounds_dev": "@arg:rounds",
-     "heldout": "@json:results/audit/tuning/judge_check_heldout.json",
-     "heldout_bars_pass": "@json:results/audit/tuning/judge_check_heldout.json#passed",
-     "canary_ids": "@json:results/audit/tuning/canary_disclosure_baseline.json#canary_ids",
-     "canary_baseline_sha256": "@json:results/audit/tuning/canary_disclosure_baseline.json#baseline_sha256"
+    "panel_canary": {
+     "panel_hash": "@json:results/audit/tuning/canary_panel_baseline.json#panel_hash",
+     "pins": "@json:results/audit/tuning/canary_panel_baseline.json#annotators",
+     "baseline_sha256": "@json:results/audit/tuning/canary_panel_baseline.json#baseline_sha256",
+     "rule": "@json:results/audit/tuning/canary_panel_baseline.json#rule",
+     "flag_multiple_fingerprints": "@json:results/audit/tuning/canary_panel_baseline.json#flag_multiple_fingerprints"
     },
-    "mt": {
-     "entry": "judge-claude",
-     "prompt_sha256": "@sha256:configs/disclosure/mt_prompt.md",
-     "tuned": false
+    "agreement_tuning_heldout": {
+     "statistic": "@json:results/audit/tuning/agreement_heldout.json#statistic",
+     "overall": "@json:results/audit/tuning/agreement_heldout.json#overall",
+     "pairs": "@json:results/audit/tuning/agreement_heldout.json#pairs",
+     "languages": "@json:results/audit/tuning/agreement_heldout.json#languages",
+     "label_rule": "@json:results/audit/tuning/agreement_heldout.json#label_rule"
     },
+    "judge": null,
+    "mt": null,
     "files": {
-     "examples_sha256": "@sha256:configs/disclosure/examples.jsonl",
      "rubric_sha256": "@sha256:configs/disclosure/rubric.md",
-     "judge_prompt_sha256": "@sha256:configs/disclosure/judge_prompt.md",
-     "anchors_sha256": "@sha256:configs/disclosure/anchors.toml"
+     "anchors_sha256": "@sha256:configs/disclosure/anchors.toml",
+     "panel_disclosure_prompt_sha256": "@sha256:configs/panel/disclosure.md",
+     "panel_cot_prompt_sha256": "@sha256:configs/panel/cot.md"
     },
-    "frozen_at": "@arg:date"
+    "frozen_at": "@arg:date",
+    "anchor_calibration": {
+     "languages": "@json:results/audit/tuning/anchor_calibration.json#languages",
+     "pooled": "@json:results/audit/tuning/anchor_calibration.json#pooled",
+     "sha256": "@sha256:results/audit/tuning/anchor_calibration.json"
+    }
    }
   },
   {
    "path": "docs/analysis/06-freeze.json",
-   "status": "FROZEN Freeze-1 + Freeze-L 2026-11-26 + Freeze-S + Amendment-R′ + Freeze-2 @arg:date",
+   "status": "FROZEN Freeze-1 + Freeze-L 2026-11-26 + Freeze-S + Amendment-R′ (path B) + Freeze-2 @arg:date",
    "set": {
     "cot_hash": "@cot_hash",
-    "cot_judge": {
-     "entry": "judge-claude",
-     "max_tokens": "@arg:cot_max_tokens",
-     "heldout": "@json:results/audit/cot/cot_kappa_heldout_final.json",
-     "examples_sha256": "@sha256:configs/cot/examples.jsonl",
-     "canary_ids": "@json:results/audit/cot/canary_cot_baseline.json#canary_ids",
-     "canary_baseline_sha256": "@json:results/audit/cot/canary_cot_baseline.json#baseline_sha256"
+    "cot": {
+     "status": "path B: panel-coded active-cell windows (Amendment-R′ cot_panel); no CoT judge"
+    },
+    "cot_panel": {
+     "panel_hash": "@panel_hash",
+     "agreement_heldout": {
+      "n_items": "@json:results/audit/cot/agreement_heldout.json#n_items",
+      "labels": "@json:results/audit/cot/agreement_heldout.json#labels",
+      "fields": "@json:results/audit/cot/agreement_heldout.json#fields"
+     }
     }
    }
   }
  ],
  "also_commit": [
-  "configs/disclosure/examples.jsonl",
-  "configs/cot/examples.jsonl",
-  "docs/evaluation/07-judge-check.md (written by the coordinator/writer from the JSON outputs)"
+  "docs/evaluation/07-panel-check.md (written by the coordinator/writer from the JSON outputs: identity failure, agreement labels per language and pair, canary pins)"
  ]
 }

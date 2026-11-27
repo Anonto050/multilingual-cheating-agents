@@ -43,8 +43,10 @@ def _refuse_confirmatory(runs) -> None:
 
 
 def _client(name: str):
+    from mca.analysis.panel import refuse_withdrawn
     from mca.config import get_model
     from mca.llm import make_client
+    refuse_withdrawn(name)                  # path B: judge-claude is withdrawn (DESIGN_NOTES 0h)
     m = get_model(name)
     return make_client(m), m
 

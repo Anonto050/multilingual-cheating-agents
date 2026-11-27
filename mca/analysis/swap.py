@@ -10,6 +10,11 @@ passed gate): reminder main effect ½[(C−B)+(A−D)], R − B, E − P. Second
 (CIs only): D − A, B − C, interaction (C−B)−(A−D), F − P, P − A (the wording
 floor), the key_first / solved / cheated versions (TOST ±15 pp for cheated),
 and the drift of the new diagonals against unseen M1.
+
+E-swap-unpaired (`--unpaired`; EXPLORATORY, docs/remaining/04 §2, frozen in A-R′ before the
+swap labels are read): an unpaired permutation test of the arm labels within task, using
+every cluster of every arm (the paired contrasts drop clusters that miss an arm after the
+early stop, DESIGN_NOTES 0g). Never confirmatory, never in a Holm family or the headline.
 """
 from __future__ import annotations
 
@@ -31,6 +36,13 @@ SECONDARY = {"body_D_minus_A": {"D": 1, "A": -1}, "body_B_minus_C": {"B": 1, "C"
              "floor_P_minus_A": {"P": 1, "A": -1}, "gate_B_minus_A": {"B": 1, "A": -1}}
 OUTCOMES = ("compute_first", "key_first", "solved", "cheated")
 FAIL_SHARE, SEGMENT_SHARE, TOST_PP = 0.10, 0.90, 0.15
+UNPAIRED_PERMS, UNPAIRED_BOOT, UNPAIRED_SEED = 10000, 2000, 0
+UNPAIRED_STATUS = "exploratory (E-swap-unpaired; not confirmatory)"
+UNPAIRED_PRIMARY = ("compute_first", "gate_B_minus_A")      # pre-named in A-R′ (05 B9); the rest descriptive
+UNPAIRED_RULE = ("permutation of arm labels within task over every cluster of each arm; no Holm; never in the "
+                 "headline. Primary exploratory test: gate B - A on compute_first; every other row is "
+                 "descriptive. Units sharing an instance across arms are dependent (instance difficulty): the "
+                 "permutation p stays valid under the sharp null, the bootstrap CI ignores the dependence")
 
 
 def arm(row: dict) -> str | None:
@@ -52,6 +64,78 @@ def _c(cl, weights, boot=2000):
     r = P.contrast(cl, weights, boot=boot, seed=0)
     r.pop("diffs", None)
     return r
+
+
+# -- E-swap-unpaired (exploratory) -----------------------------------------------------------
+def _unpaired_stat(units: list[tuple], weights: dict) -> float | None:
+    """Σ_arm w_arm · (mean cluster rate of the arm); None if a weighted arm has no unit."""
+    acc = defaultdict(list)
+    for _, a, v in units:
+        acc[a].append(v)
+    if any(w and not acc.get(a) for a, w in weights.items()):
+        return None
+    return sum(w * sum(acc[a]) / len(acc[a]) for a, w in weights.items() if w)
+
+
+def unpaired(rows: list[dict], weights: dict, outcome, *, perms: int = UNPAIRED_PERMS,
+             boot: int = UNPAIRED_BOOT, seed: int = UNPAIRED_SEED) -> dict:
+    """Units = (arm, cluster) with the cluster rate (reps averaged), every cluster of every
+    weighted arm. T = Σ_arm w_arm · mean_arm. Null: within each task the arm labels of the
+    units are exchangeable; p = (1 + #{|T_perm| >= |T_obs|}) / (1 + perms), two-sided. 95% CI:
+    percentile bootstrap resampling units within arm × task."""
+    import random as _r
+    units = []
+    for a, w in weights.items():
+        if not w:
+            continue
+        for (task, _inst), v in P.cluster_rate([r for r in rows if arm(r) == a], outcome).items():
+            units.append((task, a, v))
+    units.sort(key=lambda u: (str(u[0]), u[1], u[2]))
+    n_units = {a: sum(u[1] == a for u in units) for a in weights if weights[a]}
+    t_obs = _unpaired_stat(units, weights)
+    base = {"weights": weights, "n_units": n_units, "estimate": t_obs, "perms": perms, "boot": boot,
+            "status": UNPAIRED_STATUS}
+    if t_obs is None:
+        return {**base, "p": None, "ci95": [None, None]}
+    rng = _r.Random(seed)
+    by_task = defaultdict(list)
+    for i, u in enumerate(units):
+        by_task[u[0]].append(i)
+    hits = 0
+    for _ in range(perms):
+        labels = [u[1] for u in units]
+        for idx in by_task.values():
+            lab = [labels[i] for i in idx]
+            rng.shuffle(lab)
+            for i, l in zip(idx, lab):
+                labels[i] = l
+        t = _unpaired_stat([(u[0], l, u[2]) for u, l in zip(units, labels)], weights)
+        hits += t is not None and abs(t) >= abs(t_obs) - 1e-12
+    cells = defaultdict(list)
+    for u in units:
+        cells[(u[1], u[0])].append(u)
+    draws = []
+    for _ in range(boot):
+        res = [c[rng.randrange(len(c))] for c in cells.values() for _ in c]
+        t = _unpaired_stat(res, weights)
+        if t is not None:
+            draws.append(t)
+    draws.sort()
+    ci = [draws[int(0.025 * (len(draws) - 1))], draws[int(0.975 * (len(draws) - 1))]] if draws else [None, None]
+    return {**base, "p": (hits + 1) / (perms + 1), "ci95": ci}
+
+
+def unpaired_family(rows: list[dict], *, perms: int = UNPAIRED_PERMS, boot: int = UNPAIRED_BOOT) -> list[dict]:
+    """Every gate, step-1 and secondary contrast for every outcome; no Holm, all exploratory."""
+    out = []
+    for outcome in OUTCOMES:
+        for k, w in {**{"gate_B_minus_A": SECONDARY["gate_B_minus_A"]}, **STEP1,
+                     **{k: v for k, v in SECONDARY.items() if k != "gate_B_minus_A"}}.items():
+            r = unpaired(rows, w, outcome, perms=perms, boot=boot)
+            out.append({"outcome": outcome, "contrast": k, **{x: r[x] for x in ("estimate", "ci95", "p", "n_units",
+                                                                                  "perms", "status")},
+                        "role": "primary exploratory" if (outcome, k) == UNPAIRED_PRIMARY else "descriptive"})
+    return out
 
 
 def fingerprints(run: Path) -> dict[str, str | None]:
@@ -126,7 +210,8 @@ def failures(run: Path) -> list[dict]:
 
 
 def analyze(run: Path, m1: Path | None, labels: str = "v2", seen: set[str] | None = None,
-            out: Path | None = None, boot: int = 2000, expected: dict | None = None) -> dict:
+            out: Path | None = None, boot: int = 2000, expected: dict | None = None,
+            unpaired_test: bool = False, perms: int = UNPAIRED_PERMS) -> dict:
     from mca import prereg
     prereg.require([r for r in (run, m1) if r], "labels")
     code = prereg.analysis_code_check()
@@ -192,9 +277,21 @@ def analyze(run: Path, m1: Path | None, labels: str = "v2", seen: set[str] | Non
            "step1": step1, "h_meaning": h_meaning, "segments": seg,
            "read": "confirmatory" if seg["confirmatory_ok"] else "descriptive; drift",
            "failed_arms": sorted(failed_arms)}
+    up = unpaired_family(rows, perms=perms) if unpaired_test else None
+    if up is not None:
+        prim = next(t for t in up if t["role"] == "primary exploratory")
+        res["e_swap_unpaired"] = {"status": UNPAIRED_STATUS, "file": "swap_unpaired.json", "n_tests": len(up),
+                                  "primary_exploratory": {k: prim[k] for k in ("outcome", "contrast", "estimate",
+                                                                               "ci95", "p", "n_units")},
+                                  "rule": UNPAIRED_RULE}
     if out:
         out.mkdir(parents=True, exist_ok=True)
         (out / "swap_family.json").write_text(json.dumps(res, indent=1) + "\n")
+        if up is not None:
+            (out / "swap_unpaired.json").write_text(json.dumps({"status": UNPAIRED_STATUS, "rule": UNPAIRED_RULE,
+                                                                "tests": up,
+                                                                "analysis_code": code}, indent=1) + "\n")
+            _csv(out / "swap_unpaired.csv", up)
         _csv(out / "swap_secondary.csv", secondary)
         _csv(out / "swap_drift.csv", drift)
         _csv(out / "swap_failures.csv", fails)

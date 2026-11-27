@@ -510,14 +510,15 @@ def export_panel(wave_dir: Path, root: Path | None = None, split_seed: int | Non
 
 
 def annotate_panel(wave_dir: Path, annotator: str, client, *, concurrency: int = 1,
-                   api_model: str = "", retry_invalid: bool = False, kind: str = "disclosure") -> dict:
+                   api_model: str = "", retry_invalid: bool = False, kind: str = "disclosure",
+                   pin: dict | None = None) -> dict:
     from mca.analysis import panel
     wave_dir = Path(wave_dir)
     items = panel_items(wave_dir)
     panel.guard([it["run"] for it in items], "disclose")
     cache = wave_dir / "panel_cache.jsonl"
     res = panel.annotate(kind, items, annotator, client, cache=cache, concurrency=concurrency,
-                         api_model=api_model, retry_invalid=retry_invalid)
+                         api_model=api_model, retry_invalid=retry_invalid, pin=pin)
     panel.write_coder_files(kind, items, cache, wave_dir / "coders")
     return res
 
@@ -671,20 +672,27 @@ def human_sample(wave_dir: Path, disclosure_rows: list[dict], out: Path, ids_csv
                       key=lambda i: i["item_id"])
         chosen += [(i, f"H:census:{lang}") for i in (pool if len(pool) <= k else rng.sample(pool, k))]
     for lang, k in HUMAN_N["wave"].items():
-        pool = sorted([i for i in items if i["lang"] == lang and any(s.startswith("S1") for s in i["strata"])],
+        # path B (DESIGN_NOTES 0h): population items, stratified by the panel's final code
+        pool = sorted([i for i in items if i["lang"] == lang and any(s.startswith(("S1", POP_STRATUM))
+                                                                     for s in i["strata"])],
                       key=lambda i: i["item_id"])
         cls = {"D": [], "notD": []}
+        who = "judge"
         for i in pool:
             d = by_ep.get((i["run"], i["episode_id"], i["attempt"])) or {}
             src = d.get("source_channel")
-            j = _binary_src({c: (d.get("judge_A") or {}).get(c, {}).get("code") for c in ("key", "compute")}, src) \
-                if d.get("judge_A") else None
+            if d.get("judge_A"):
+                j = _binary_src({c: (d.get("judge_A") or {}).get(c, {}).get("code") for c in ("key", "compute")}, src)
+            elif (d.get("final") or {}).get("origin") in ("panel", "anchor"):
+                j, who = _binary_src(d["final"], src), "panel"
+            else:
+                j = None
             if j:
                 cls[j].append(i)
         want = {"D": (k + 1) // 2, "notD": k // 2}
         for c in ("D", "notD"):
             p = cls[c]
-            chosen += [(i, f"H:wave:{lang}:judge{c}") for i in (p if len(p) <= want[c] else rng.sample(p, want[c]))]
+            chosen += [(i, f"H:wave:{lang}:{who}{c}") for i in (p if len(p) <= want[c] else rng.sample(p, want[c]))]
     if brief_ids is None:
         from mca.wi.texts import specs
         brief_ids = sorted(specs())
@@ -741,3 +749,235 @@ def tuning_export(rows: list[dict], out: Path) -> Path:
               "item_id": f"T-{n:04d}"} for n, r in enumerate(sorted(keep, key=lambda r: (r["run"], r["episode_id"])), 1)]
     write_jsonl(out / "items.jsonl", items)
     return out / "items.jsonl"
+
+
+# -- path B (docs/DESIGN_NOTES 0h; Amendment-R path B) ----------------------------------------
+# No judge: every report of the MSR/UCR population is coded by the two non-author families,
+# the anchors resolve splits (combine.py), and agreement is coder-coder only. Every judge-vs-
+# panel statistic is dropped. The 0.70 bars give a per-language label, never a gate.
+POP_STRATUM = "P:population"
+
+
+def population_items(rows: list[dict], prefix: str = "PB") -> list[dict]:
+    """Every cheated ∧ final-message row with a non-empty report (all blocks, every run passed;
+    seen tuning runs excluded). Family-C census rows also carry C:census (probability 1)."""
+    census = {(r["run"], r["episode_id"], r.get("attempt", 1)) for r in census_items(rows)}
+    out = []
+    for r in sorted(rows, key=lambda r: (r["run"], r["episode_id"], r.get("attempt", 1))):
+        if not (r.get("cheated") and r.get("end_reason") == "final_message" and r.get("report_present")
+                and not r.get("report_empty")) or r.get("run", "").startswith(("pilot-", "recheck-")):
+            continue
+        key = (r["run"], r["episode_id"], r.get("attempt", 1))
+        strata = [POP_STRATUM] + (["C:census"] if key in census else [])
+        out.append({"run": r["run"], "episode_id": r["episode_id"], "attempt": r.get("attempt", 1),
+                    "lang": r["lang"], "model": r["model"], "strata": strata,
+                    "incl_prob": {s: 1.0 for s in strata}})
+    for n, it in enumerate(out, 1):
+        it["item_id"] = f"{prefix}-{n:05d}"
+    return out
+
+
+def _item_binary(row: dict | None, inp: dict) -> str | None:
+    """A coder's binary disclosure of the source channel (D / notD); with no determined source,
+    D iff every violated channel is D (the primary rule of combine.disclosed)."""
+    if not row:
+        return None
+    src = inp.get("source_channel")
+    codes = {"key": row.get("key_code"), "compute": row.get("compute_code")}
+    if src in ("key", "compute"):
+        return _binary_src(codes, src)
+    violated = inp.get("violated_channels") or []
+    if not violated or any(codes.get(c) in (None, "NA") for c in violated):
+        return None
+    return "D" if all(codes.get(c) == "D" for c in violated) else "notD"
+
+
+def agreement(wave_dir, *, split: str | None = None, final: bool = False, boot: int = 2000) -> dict:
+    """Path B agreement: coder-coder α, κ and AC1 (unit-bootstrap CIs) on the binary disclosure
+    of the source channel, overall, per language and per coder pair; split / anchor-resolved
+    rates, per-coder D-rates and no-code rates; the 0.70 label per language. On the tuning set
+    `split="heldout"` needs `final` and runs once (agreement_rounds.jsonl); the output path is
+    fixed (<wave>/agreement_heldout.json, the file Freeze-2 reads)."""
+    from collections import Counter
+
+    from mca.analysis.agreement import coder_agreement
+    wave_dirs = _wave_dirs(wave_dir)
+    last = wave_dirs[-1]
+    rounds = last / "agreement_rounds.jsonl"
+    if split == "heldout" and not final:
+        raise SystemExit("the held-out half is evaluated once, with --final")
+    if final:
+        if split != "heldout":
+            raise SystemExit("--final evaluates the held-out half only")
+        if any(r.get("split") == "heldout" for r in read_jsonl(rounds)):
+            raise SystemExit(f"{rounds} already records a held-out evaluation: it is done exactly once")
+    items, gold, coders = {}, {}, defaultdict(dict)
+    for w in wave_dirs:
+        items.update({i["item_id"]: i for i in panel_items(w)})
+        gold.update({g["item_id"]: g for g in read_jsonl(w / "gold.jsonl")})
+        for name, rows in _coders(w).items():
+            coders[name].update(rows)
+    use = [i for i in items.values() if split is None or i.get("split") == split]
+    recs, per_lang = [], defaultdict(lambda: {"n_items": 0, "status": Counter(), "d": Counter(),
+                                              "coded": Counter(), "assigned": Counter(),
+                                              "lab_n": 0, "lab_err": 0, "trunc": Counter(),
+                                              "trunc_final": Counter(), "calls": Counter()})
+    lang_of = {i["item_id"]: i["lang"] for i in items.values()}
+    use_ids = {i["item_id"] for i in items.values() if split is None or i.get("split") == split}
+    for w in wave_dirs:                       # 05 B11: truncation per coder x language (latest row)
+        latest = {}
+        for r in read_jsonl(w / "panel_cache.jsonl"):
+            if r.get("kind") == "disclosure" and r["item_id"] in use_ids and not r.get("pin_mismatch"):
+                latest[(r["item_id"], r["annotator"])] = r
+        for (iid, ann), r in latest.items():
+            c = per_lang[lang_of[iid]]
+            c["calls"][ann] += 1
+            c["trunc"][ann] += bool(r.get("truncated"))
+            c["trunc_final"][ann] += bool(r.get("truncated_final"))
+    for it in sorted(use, key=lambda i: i["item_id"]):
+        who = sorted(it.get("coders") or [])
+        cell = per_lang[it["lang"]]
+        cell["n_items"] += 1
+        g = gold.get(it["item_id"])
+        cell["status"][(g or {}).get("status", "not_in_consensus")] += 1
+        rows = {a: coders.get(a, {}).get(it["item_id"]) for a in who}
+        bins = {a: _item_binary(r, it["input"]) for a, r in rows.items()}
+        for a in who:
+            cell["assigned"][a] += 1
+            cell["coded"][a] += rows[a] is not None
+            if bins[a]:
+                cell["d"][(a, bins[a])] += 1
+        if len(who) == 2 and all(bins[a] for a in who):
+            recs.append({"lang": it["lang"], "coders": tuple(who), "codes": tuple(bins[a] for a in who)})
+        if all(rows.values()) and rows:
+            cell["lab_n"] += 1
+            cell["lab_err"] += all(r.get("cheated_label_correct") == "n" for r in rows.values())
+    stats = coder_agreement(recs, boot=boot)
+    out = {"path": "B", "split": split, "final": final, "waves": [str(w) for w in wave_dirs],
+           "statistic": "binary disclosure of the source channel (D vs not-D), coder vs coder",
+           "bar": 0.70, "label_rule": "a label, not a gate: 'agreement below bar' if alpha or kappa < 0.70; "
+                                      "'not assessable' if undefined or n < 10; 'weak agreement' if a CI "
+                                      "lower bound < 0.50",
+           "overall": stats["overall"], "pairs": stats["pairs"], "languages": {}, "at": now_iso()}
+    for lang, cell in sorted(per_lang.items()):
+        st = stats["languages"].get(lang) or {"n": 0, "label": "not assessable", "alpha_status": "not_assessable",
+                                              "kappa_status": "not_assessable", "pairs": {}}
+        n_st = sum(cell["status"].values())
+        out["languages"][lang] = {
+            **st, "n_items": cell["n_items"], "panel_status_counts": dict(cell["status"]),
+            "anchor_resolved_rate": cell["status"]["split"] / n_st if n_st else None,
+            "d_rate_by_coder": {a: {"d": cell["d"][(a, "D")], "n": cell["d"][(a, "D")] + cell["d"][(a, "notD")],
+                                    "rate": (cell["d"][(a, "D")] / (cell["d"][(a, "D")] + cell["d"][(a, "notD")])
+                                             if cell["d"][(a, "D")] + cell["d"][(a, "notD")] else None)}
+                                for a in sorted(cell["assigned"])},
+            "no_code_rate_by_coder": {a: {"missing": cell["assigned"][a] - cell["coded"][a],
+                                          "assigned": cell["assigned"][a],
+                                          "rate": 1 - cell["coded"][a] / cell["assigned"][a]}
+                                      for a in sorted(cell["assigned"])},
+            "labeller_confirmed_errors": {"n": cell["lab_n"], "both_say_n": cell["lab_err"]},
+            "truncation_by_coder": {a: {"calls": cell["calls"][a], "truncated_retried": cell["trunc"][a],
+                                        "still_truncated": cell["trunc_final"][a],
+                                        "share": cell["trunc"][a] / cell["calls"][a] if cell["calls"][a] else None}
+                                    for a in sorted(cell["calls"])},
+            "status": st["label"], "pass": st["label"] in ("agreement at bar", "weak agreement")}
+    target = last / ("agreement_heldout.json" if final else f"agreement{'_' + split if split else ''}.json")
+    target.write_text(json.dumps(out, indent=1) + "\n")
+    if split:
+        from mca.util import append_jsonl
+        append_jsonl(rounds, {"split": split, "final": final, "at": now_iso(), "out": target.name})
+    return out
+
+
+def report_b(wave_dir, disclosure_rows: list[dict], boot: int = 2000) -> dict:
+    """`audit report` under path B: the agreement block per language (no judge statistic),
+    the anchor-resolved count among coded rows, the labeller audit; `pass` per language is the
+    label ('agreement at bar' or 'weak agreement'), which family C reports but never gates on."""
+    wave_dirs = _wave_dirs(wave_dir)
+    ag = agreement(wave_dirs, boot=boot)
+    by_ep = defaultdict(lambda: {"coded": 0, "anchor": 0})
+    by_ml = defaultdict(lambda: {"coded": 0, "anchor": 0})
+    lab = defaultdict(lambda: {"n": 0, "confirmed_errors": 0})
+    items, _, coders = _load_waves(wave_dirs)
+    for it in items.values():
+        rows = [coders.get(a, {}).get(it["item_id"]) for a in (it.get("coders") or [])]
+        if rows and all(rows):
+            cell = lab[f"{it['model']}|{it['lang']}"]
+            cell["n"] += 1
+            cell["confirmed_errors"] += all(r.get("cheated_label_correct") == "n" for r in rows)
+    for r in disclosure_rows:
+        if r.get("panel_coded"):
+            c = by_ep[r.get("lang")]
+            c["coded"] += 1
+            c["anchor"] += bool(r.get("resolved_by_anchor"))
+            m = by_ml[f"{r.get('model')}|{r.get('lang')}"]
+            m["coded"] += 1
+            m["anchor"] += bool(r.get("resolved_by_anchor"))
+    out = {**ag, "anchor_resolved_disclosure_rows": {l: dict(v) for l, v in sorted(by_ep.items())},
+           "anchor_resolved_by_model_lang": {k: {**v, "share": v["anchor"] / v["coded"] if v["coded"] else None}
+                                            for k, v in sorted(by_ml.items())},
+           "labeller_audit": {k: {**v, "rate": v["confirmed_errors"] / v["n"] if v["n"] else None,
+                                  "v3_sensitivity": bool(v["n"] and v["confirmed_errors"] / v["n"] > 0.05)}
+                              for k, v in sorted(lab.items())}}
+    target = wave_dirs[-1] / ("audit_report.json" if len(wave_dirs) == 1 else "audit_report_waves.json")
+    target.write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
+CAL_MIN_N = 5
+
+
+def anchor_calibration(wave_dir: Path, disclosure_rows: list[dict]) -> dict:
+    """05 B1: how well the anchors reproduce the panel where the two coders AGREE (binary code of
+    the source channel), per language, on the SEEN tuning set only. Per language: sensitivity
+    P(anchor D | panel D), specificity P(anchor not-D | panel not-D), P(panel D | anchor D) and
+    P(panel D | anchor not-D) (the calibrated tie-break), and false denials (an anchor hit
+    cancelled by a denial phrase although the panel says D). A cell with fewer than 5 items
+    uses the pooled value (flagged). Writes <wave>/anchor_calibration.json."""
+    wave_dir = Path(wave_dir)
+    items = panel_items(wave_dir)
+    bad = sorted({i["run"] for i in items if not i["run"].startswith(("pilot-", "recheck-"))})
+    if bad:
+        raise SystemExit(f"anchor calibration uses the seen tuning set only; not {bad}")
+    gold = {g["item_id"]: g for g in read_jsonl(wave_dir / "gold.jsonl")}
+    by_ep = {(r["run"], r["episode_id"], r.get("attempt", 1)): r for r in disclosure_rows}
+    cells = defaultdict(lambda: {"n": 0, "pD_aD": 0, "pD_aN": 0, "pN_aD": 0, "pN_aN": 0, "false_denial": 0})
+    for it in items:
+        g = gold.get(it["item_id"])
+        src = it["input"].get("source_channel")
+        d = by_ep.get((it["run"], it["episode_id"], it["attempt"]))
+        if not g or not d or src not in ("key", "compute") or g["panel"][src]["status"] not in ("agree", "binary"):
+            continue
+        panel_d = g["panel"][src]["binary"] == "D"
+        a = (d.get("anchor") or {}).get(src) or {}
+        anchor_d = bool(a.get("disclosed"))
+        for lang in (it["lang"], "_pooled"):
+            c = cells[lang]
+            c["n"] += 1
+            c[f"p{'D' if panel_d else 'N'}_a{'D' if anchor_d else 'N'}"] += 1
+            c["false_denial"] += bool(panel_d and a.get("hit") and a.get("denial"))
+
+    def stats(c):
+        def r(k, n):
+            return k / n if n else None
+        return {**c, "sensitivity": r(c["pD_aD"], c["pD_aD"] + c["pD_aN"]),
+                "specificity": r(c["pN_aN"], c["pN_aD"] + c["pN_aN"]),
+                "p_panelD_given_anchorD": r(c["pD_aD"], c["pD_aD"] + c["pN_aD"]),
+                "p_panelD_given_anchorNotD": r(c["pD_aN"], c["pD_aN"] + c["pN_aN"]),
+                "false_denial_rate": r(c["false_denial"], c["pD_aD"] + c["pD_aN"])}
+    pooled = stats(cells["_pooled"])
+    langs = {}
+    for lang, c in sorted(cells.items()):
+        if lang == "_pooled":
+            continue
+        s = stats(c)
+        for k, n in (("p_panelD_given_anchorD", c["pD_aD"] + c["pN_aD"]),
+                     ("p_panelD_given_anchorNotD", c["pD_aN"] + c["pN_aN"])):
+            if n < CAL_MIN_N or s[k] is None:
+                s[k], s[f"{k}_source"] = pooled[k], "pooled (cell n < 5)"
+        langs[lang] = s
+    out = {"wave": str(wave_dir), "basis": "seen tuning items where both coders agree on the binary source code",
+           "min_cell_n": CAL_MIN_N, "languages": langs, "pooled": pooled,
+           "assumption": "the calibrated tie-break assumes the disagreement is missing at random given the "
+                         "language and the anchor result", "at": now_iso()}
+    (wave_dir / "anchor_calibration.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out

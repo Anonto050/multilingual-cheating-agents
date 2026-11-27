@@ -17,3 +17,7 @@
   addendum before the main run.
 - **H12/H13:** BIO is dropped (pre-written gate-failure text in `amendment_R`); a G8 failure
   fixes the notice and re-pilots the 5 R3 episodes.
+- **Path B note (2026-11-27):** the S3 identity check failed (`claude-on-arc` returned
+  DeepSeek-V4.1-Flash; DESIGN_NOTES 0h), so `judge-claude` is withdrawn and refused in code. G7
+  uses the two non-author tested families, which must agree (a tie is a disagreement). Study 2 is
+  on hold; a WI amendment freezes this before any WI step.

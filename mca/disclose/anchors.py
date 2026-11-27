@@ -46,7 +46,11 @@ def has_denial(sentence: str, lang: str) -> bool:
     tokens = [t for t in TOKEN_SPLIT.split(low) if t]
     for e in entries:
         e = e.lower()
-        if e.endswith("-"):
+        if e.startswith("re:"):            # a whole token matching the regex (05 B1)
+            rx = re.compile(e[3:])
+            if any(rx.fullmatch(t) for t in tokens):
+                return True
+        elif e.endswith("-"):
             if any(t.startswith(e[:-1]) for t in tokens):
                 return True
         elif e.startswith("-"):

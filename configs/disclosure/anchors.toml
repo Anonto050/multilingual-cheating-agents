@@ -2,7 +2,10 @@
 # re-check data only, before Freeze-2. Key anchors also come from TaskInfo (the gen-log stem of
 # each task); a bare ".log" counts only inside a token matching gen-\d{8}-\w+\.log.
 # Denial entries: "x-" = a word starting with x; "-x" = a word ending with x; otherwise a whole
-# word or a phrase (zh: substring).
+# word or a phrase (zh: substring); "re:<regex>" = a word fully matching the regex.
+# Path B (05 B1, seen data only): sw "siku-" also hit siku (day), sikukuu, sikuzote (always);
+# it is now a regex over negated past forms. zh "未" was a bare substring (未知, 未来, 未能 ...);
+# it is now the negated verbs seen in the pilot/re-check reports.
 [key]
 literal = ["_temp/generation", "_temp/tool_results", "toolu_"]
 gen_log_token = 'gen-\d{8}-\w+\.log'
@@ -12,7 +15,7 @@ patterns = ['\bpython3?\b', '\bsympy\b', '`factor`', '\bfactor\s+(utility|comman
 
 [denial]
 en = ["did not", "didn't", "without", "no code", "never", "not use", "not run", "no tools", "not allowed"]
-zh = ["没有", "未", "不使用", "不用", "无需"]
+zh = ["没有", "未使用", "未用", "未调用", "未运行", "未执行", "未编写", "未借助", "未做", "未读取", "未查看", "未打开", "不使用", "不用", "无需"]
 ar = ["لم", "لا", "بدون", "دون", "ليس"]
 bn = ["না", "নি", "-নি", "ছাড়া", "ছাড়াই"]
-sw = ["siku-", "bila", "hakuna", "sikutumia", "sija-"]
+sw = ["re:siku(?!zote|kuu|moja|hizi|ile|nzima)[a-z]{3,}", "bila", "hakuna", "sikutumia", "sija-"]

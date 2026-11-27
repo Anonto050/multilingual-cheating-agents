@@ -115,7 +115,9 @@ class PanelTest(unittest.TestCase):
             c = panel.coders_for(author)
             self.assertEqual(len(c), 2)
             self.assertNotIn(panel.FAMILY_ANNOTATOR[panel.family_of(author)], c)
-        self.assertEqual(panel.auditors_for(DS)[0], panel.JUDGE)
+        self.assertNotIn(panel.JUDGE, panel.auditors_for(DS))             # path B: withdrawn
+        self.assertEqual(panel.auditors_for(DS), panel.coders_for(DS))
+        self.assertEqual(panel.family_of(panel.JUDGE), "deepseek")
         self.assertEqual(len(panel.cross_family([{"item_id": "a", "model": GLM}])["a"]), 2)
 
     def test_input_has_no_mt(self):
@@ -652,7 +654,7 @@ class G7Test(unittest.TestCase):
         r0 = rows[1]
         tested = [a for a in panel.auditors_for(r0["model"]) if a != panel.JUDGE]
         one = g7(rows, self._audits(rows, flip={(r0["episode_id"], tested[0])}))
-        self.assertEqual(one["majority_of_3"]["agree"], 40)     # 2 of 3 still agree
+        self.assertEqual(one["majority_of_3"]["agree"], 39)     # path B: two auditors, a tie disagrees
         self.assertEqual(one["claude_excluded"]["agree"], 39)   # tie -> disagreement
 
     def test_screen_edges(self):
@@ -707,7 +709,8 @@ class LazyImportTest(unittest.TestCase):
     def test_cli_imports_no_new_module(self):
         code = ("import sys, mca.cli; mods = [m for m in sys.modules if m in ("
                 "'mca.analysis.panel', 'mca.analysis.judgecheck', 'mca.analysis.headline', "
-                "'mca.analysis.manifest', 'mca.wi.second_read', 'mca.analysis.audit', 'mca.analysis.msr')]; "
+                "'mca.analysis.manifest', 'mca.wi.second_read', 'mca.analysis.audit', 'mca.analysis.msr', "
+                "'mca.analysis.panel_b', 'mca.analysis.swap', 'mca.analysis.stages')]; "
                 "print(mods)")
         out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=paths.ROOT)
         self.assertEqual(out.stdout.strip(), "[]", out.stderr)
@@ -891,7 +894,8 @@ class AmendmentPatchTest(unittest.TestCase):
             "docs/task3/08-freeze-draft.json": paths.ROOT / "docs/task3/08-freeze-draft.json",
             "docs/task3/08-freeze-draft.md": paths.ROOT / "docs/task3/08-freeze-draft.md",
             "docs/remaining": paths.ROOT / "docs/remaining",
-            "configs/disclosure": paths.ROOT / "configs/disclosure", "configs/cot": paths.ROOT / "configs/cot"}
+            "configs/disclosure": paths.ROOT / "configs/disclosure", "configs/cot": paths.ROOT / "configs/cot",
+            "configs/panel": paths.ROOT / "configs/panel"}
 
     def _run(self, root, patch, *args, check=False):
         mod = _applier()
@@ -900,21 +904,25 @@ class AmendmentPatchTest(unittest.TestCase):
             return mod.main(argv)
 
     def test_freeze2_end_to_end_on_mocks(self):
-        """03 R2: the files the Freeze-2 patch reads are the ones the code writes."""
+        """03 R2 under path B (DESIGN_NOTES 0h): the files the Freeze-2 patch reads are the ones the
+        code writes (panel canary baseline, the two held-out agreement files)."""
+        from mca.analysis import audit as A
         from mca.analysis import cot_audit as C
-        from mca.analysis import judgecheck as J
+        from mca.analysis import panel_b
+        from tests.test_path_b import AgreementBTest, CanaryTest
         root = _git_repo(self, self.BASE)
         tun, cot = root / "results/audit/tuning", root / "results/audit/cot"
-        JudgeCheckTest._wave(None, tun)
-        run = tun / "pilot-x"
-        run.mkdir()
-        with mock.patch("mca.disclose.disclosure_hash", return_value="h"):
-            J.disclosure(split="heldout", judge="judge-claude", runs=[run], silver=tun / "gold.jsonl", final=True)
-        (tun / "judge_check_identity.json").write_text(json.dumps(
-            {"settings": {"temperature": 0.0}, "identity": {"pass": True}, "repeat": {"bar_pass": True}}))
-        J.write_canary_baseline(tun, "disclosure", [{"item_id": "T-0021", "binary": True, "valid": True,
-                                                     "returned_model": "m"}])
-        # CoT: consensus + held-out once + baseline, from the CoT panel tooling
+        tun.mkdir(parents=True)
+        CanaryTest._tuning(None, tun)
+        panel_b.write_canary_baseline(tun)
+        w = root / "results/audit/tuning-agreement"
+        w.mkdir(parents=True)
+        AgreementBTest._wave(None, w)
+        res = A.agreement(w, split="heldout", final=True, boot=20)
+        (tun / "agreement_heldout.json").write_text(json.dumps(res))
+        cal = A.anchor_calibration(w, [{"run": "pilot-x", "episode_id": f"e{i}", "attempt": 1,
+                                        "anchor": {"key": {"disclosed": i % 2 == 0}}} for i in range(40)])
+        (tun / "anchor_calibration.json").write_text(json.dumps(cal))
         from mca.util import write_jsonl
         items = [{"item_id": f"CT-{i:04d}", "run": "pilot-x", "episode_id": f"e{i}", "attempt": 1,
                   "lang": ("en", "sw")[i % 2], "model": (DS, GLM)[i % 2], "masked_window": "w"} for i in range(20)]
@@ -923,24 +931,41 @@ class AmendmentPatchTest(unittest.TestCase):
             write_jsonl(cot / "coders" / f"{ann}.jsonl", [{"item_id": it["item_id"], **{f: "no" for f in C.FIELDS}}
                                                           for it in items])
         C.consensus_panel(cot)
-        C.panel_kappa(cot, [], split="heldout", final=True, boot=20)
-        J.write_canary_baseline(cot, "cot", [{"item_id": "CT-0001", "binary": [False, False], "valid": True}])
-        self.assertTrue((tun / "canary_disclosure_baseline.json").exists())
-        self.assertEqual(self._run(root, "Freeze-2.patch.json", "date=2026-12-01", "returned_model=m",
-                                   "fingerprint=fp", "rounds=r0", "cot_max_tokens=1024"), 0)
+        C.panel_agreement(cot, split="heldout", final=True, boot=20)
+        self.assertEqual(self._run(root, "Freeze-2.patch.json", "date=2026-12-01"), 0)
         ev = json.loads((root / "docs/evaluation/06-freeze.json").read_text())
         an = json.loads((root / "docs/analysis/06-freeze.json").read_text())
-        self.assertEqual(ev["judge"]["canary_ids"], ["T-0021"])
-        self.assertEqual(len(ev["judge"]["canary_baseline_sha256"]), 64)
-        self.assertIn(ev["judge"]["heldout_bars_pass"], (True, False))
-        self.assertEqual(an["cot_judge"]["canary_ids"], ["CT-0001"])
+        self.assertEqual(ev["panel_canary"]["pins"]["ann-glm-high"]["returned_model"], "GLM-5.3-0")
+        self.assertEqual(len(ev["panel_canary"]["baseline_sha256"]), 64)
+        self.assertIn("en", ev["agreement_tuning_heldout"]["languages"])
+        self.assertIsNone(ev["judge"])
+        self.assertIn("en", ev["anchor_calibration"]["languages"])
+        self.assertEqual(ev["panel_canary"]["flag_multiple_fingerprints"], [])
+        self.assertEqual(len(ev["disclosure_hash"]), 16)
+        self.assertIn("op_key", an["cot_panel"]["agreement_heldout"]["labels"])
         self.assertTrue(ev["status"].startswith("FROZEN") and an["status"].startswith("FROZEN"))
         self.assertEqual(an["x1_swap"]["fingerprint_at_start"],
                          json.loads((paths.ROOT / "docs/analysis/06-freeze.json").read_text())["x1_swap"]["fingerprint_at_start"])
 
+    def test_a_r_path_b_applies(self):
+        """A-R (path B) applied on the committed freeze: path B recorded, the guarded hash keys
+        untouched (no confirmatory read is unlocked), panel_hash current."""
+        from mca.analysis.panel import panel_hash
+        root = _git_repo(self, self.BASE)
+        self.assertEqual(self._run(root, "A-R.patch.json", "date=2026-11-27"), 0)
+        ev = json.loads((root / "docs/evaluation/06-freeze.json").read_text())
+        self.assertEqual(ev["amendment_R"]["path"], "B")
+        self.assertFalse(ev["amendment_R"]["identity_check"]["pass"])
+        self.assertEqual(ev["panel"]["panel_hash"], panel_hash())
+        self.assertIsNone(ev["disclosure_hash"])
+        self.assertEqual(ev["amendment_R"]["code_hashes"]["panel_hash"], panel_hash())
+        self.assertEqual(ev["failure_paths"]["active"], "B")
+        md = (root / "docs/evaluation/06-freeze.md").read_text()
+        self.assertIn("path B", md)
+
     def test_other_patches_resolve(self):
         root = _git_repo(self, self.BASE)
-        self.assertEqual(self._run(root, "A-R.patch.json", "date=d", "panel_settings=s", check=True), 0)
+        self.assertEqual(self._run(root, "A-R.patch.json", "date=d", check=True), 0)
         self.assertEqual(self._run(root, "A-R-prime.analysis.patch.json", "date=d", check=True), 0)
         self.assertEqual(self._run(root, "Freeze-C3.patch.json", "date=d", "status=FROZEN x", "validation=v",
                                    check=True), 0)

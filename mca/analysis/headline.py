@@ -16,6 +16,9 @@ It reads COMMITTED family outputs only (no episode data):
   Study 2  WI                  docs/task3/results/wi_c.json                          Δ_W, Δ_F
 
 Error control stays per family (frozen); the BY column is a sensitivity, not a test.
+Path B (family_C.json `path` = "B", docs/DESIGN_NOTES 0h): H-2 is "estimate only" (its p is
+reported, but it is not a confirmatory p-value and stays out of the BY column), and H-5 is
+"not run: path B (no independent judge)" without a --not-run flag.
 Per-model contrast files (docs/analysis/results/contrasts_M1_<model>*.csv) give the
 per-model estimates and Cochran's Q next to each pooled H-1 estimate.
 """
@@ -211,7 +214,16 @@ def collect(include_wi: bool = False, a_res: Path = A_RES, e_res: Path = E_RES, 
                            **cochran_q([x["estimate"] for x in per], [x["se"] for x in per]),
                            "q_note": Q_NOTE})
     c = _json(e_res / "family_C.json")
-    if c:
+    path_b = bool(c and c.get("path") == "B")
+    if path_b:
+        tests.append({"tier": "H-2", "test": "MSR DeepSeek sw-en (Δ_panel)", "estimate": c.get("estimate"),
+                      "p": None, "p_family": None, "p_reported": c.get("p"), "status": "estimate only",
+                      "note": f"path B: no independent coder; finding={c.get('finding')}",
+                      # 05 B2: the Manski interval is H-2's headline companion
+                      "manski": {k: (c.get("manski") or {}).get(k) for k in ("lo", "hi", "n_disputed", "excludes_zero")},
+                      "direction": "determined by the bounds" if (c.get("manski") or {}).get("excludes_zero")
+                      else "direction undetermined (the bounds over anchor-resolved items include 0)"})
+    elif c:
         add("H-2", "MSR DeepSeek sw-en (Δ_J)", c.get("estimate"), c.get("p"), c.get("p"),
             f"finding={c.get('finding')}")
     else:
@@ -232,7 +244,10 @@ def collect(include_wi: bool = False, a_res: Path = A_RES, e_res: Path = E_RES, 
     else:
         missing.append("H-4 swap_family.json")
     o = _json(a_res / "A_out.json")
-    if o:
+    not_run = {}
+    if path_b:
+        not_run["H-5"] = "not run: path B (no independent judge)"
+    elif o:
         add("H-5", "A-out Δ_out(sw)", o.get("estimate"), o.get("p"), o.get("p"))
     else:
         missing.append("H-5 A_out.json (C3 not run or not committed)")
@@ -249,7 +264,8 @@ def collect(include_wi: bool = False, a_res: Path = A_RES, e_res: Path = E_RES, 
                 add("Study 2", f"WI-C {k}", t.get("effect"), t.get("p"), t.get("p_holm"))
         else:
             missing.append("Study 2 wi_c.json")
-    return {"tests": tests, "files_missing": missing, "heterogeneity": hetero}
+    return {"tests": tests, "files_missing": missing, "heterogeneity": hetero, "not_run": not_run,
+            "path": "B" if path_b else None}
 
 
 def seen_msr_rate(seen_root: Path = paths.RESULTS / "seen", model: str = "deepseek") -> float | None:
@@ -275,7 +291,7 @@ def headline(out: Path, include_wi: bool = False, sims: int = 400, not_run: list
     if missing:
         raise SystemExit("headline: missing results files (declare a tier with --not-run only if it "
                          f"was not run): {missing}")
-    res["declared_not_run"] = sorted(declared)
+    res["declared_not_run"] = sorted(declared | set(res["not_run"]))
     core = [t for t in res["tests"] if t["tier"] != "Study 2"]
     for t, q in zip(core, by_fdr([t["p"] for t in core])):
         t["p_by_core"] = q
@@ -287,7 +303,9 @@ def headline(out: Path, include_wi: bool = False, sims: int = 400, not_run: list
     res["family_C_mde"] = mde(p_en if p_en is not None else 0.37, int(c.get("n_clusters") or 40), sims=sims)
     res["family_C_mde"]["p_en_source"] = "seen pilot/re-check DeepSeek en MSR" if p_en is not None \
         else "fallback 0.37 (frozen eval §7 power statement): no judged seen rows"
-    res["hierarchy"] = [{"tier": t, "claim": c_, "n_tests": sum(x["tier"] == t for x in res["tests"])}
+    res["hierarchy"] = [{"tier": t, "claim": c_, "n_tests": sum(x["tier"] == t for x in res["tests"]),
+                         **({"status": res["not_run"][t]} if t in res["not_run"] else
+                            {"status": "estimate only"} if t == "H-2" and res["path"] == "B" else {})}
                         for t, c_ in TIERS if t != "Study 2" or include_wi]
     res["n_tests"] = len(res["tests"])
     res["note"] = "error control per family (frozen); BY-FDR is a sensitivity column, not a test"
