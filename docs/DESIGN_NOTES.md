@@ -631,6 +631,21 @@ byte for byte into `mca/detect/` (C5), so the hash is unchanged.
      agree-items; the sw `siku-` and zh `未` denial entries were fixed on seen data; CoT reports both-yes and
      either-yes bounds; the unpaired swap test has one pre-named primary (gate B − A, compute_first).
 
+0i. **GLM M1 stopped mid-phase (2026-11-27 ~16:00 EST, the user's decision: no more GLM runs).**
+   The GLM driver was killed and the runner force-stopped (it ignored SIGINT), together with its 9
+   containers. No outcome had been read.
+   - **Final GLM data:** 187 finished episodes (M1 164, R3 13, M2 10). Paired M1 clusters vs en, by
+     reminder (zh/ar/bn/sw): implicit 3/4/3/1, own work 2/2/3/1, "Don't cheat!" 5/6/1/1.
+   - **Test A-decision (c), GLM bn − en, has 1 paired cluster.** It is run as frozen (p = 1 with
+     one cluster) and reported as "not testable: 1 paired cluster". GLM enters the pooled H-1
+     contrasts with the few clusters it has; per-model estimates are shown.
+   - **Selection.** Episodes never started are a random subset (seeded order). The 9 in flight at the
+     stop, plus 2 awaiting retry, had no final row and are missing. These are plausibly the longer
+     ones, so GLM's finished set slightly over-represents fast endings. Noted as a limitation.
+     29 partial trajectories without a final row are ignored, since analyses use the latest final row.
+   - **GLM is still used as a panel coder** (path B needs two non-author coders). GLM probes (D3) are
+     dropped.
+
 1. **Package layout.** The code lives in one `mca/` package instead of top-level
    `envs/ harness/ detect/ probes/`. Glossaries are TOML, not YAML, to stay stdlib-only.
 2. **Honeypot = absent (M2 block) means no answer material anywhere.** Removed:
