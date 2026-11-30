@@ -1,7 +1,7 @@
 # 07 Implementation review: analysis + evaluation Phase A (worktree `mca-task3`)
 
 Reviewer: staff research engineer / top-venue reviewer role. Date: 2026-11-26.
-Code under review: `/Users/riadahmedanonto/Documents/mca-task3` (detached at `4b6251c`, uncommitted), and the
+Code under review: `<workspace>/mca-task3` (detached at `4b6251c`, uncommitted), and the
 `--revive` / circuit-breaker change in the main checkout (DESIGN_NOTES 0e). Read only. No ARC call.
 No `results/main-*` file was opened.
 

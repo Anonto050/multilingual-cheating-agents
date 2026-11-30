@@ -3,7 +3,7 @@
 Reviewer. Date: 2026-11-27 (UTC).
 
 **What I reviewed**
-- The worktree `/Users/riadahmedanonto/Documents/mca-pathb`, detached at `7ebd843`: its uncommitted diff, the untracked files, and `IMPLEMENTATION_LOG.md` § "Path B".
+- The worktree `<workspace>/mca-pathb`, detached at `7ebd843`: its uncommitted diff, the untracked files, and `IMPLEMENTATION_LOG.md` § "Path B".
 - Also: `docs/remaining/04-completion-plan.md`, DESIGN_NOTES 0g/0h, and the amendment patches.
 
 **What I ran**

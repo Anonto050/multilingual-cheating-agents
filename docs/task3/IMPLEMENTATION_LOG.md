@@ -1,7 +1,7 @@
 # Implementation log: the third task, Writing Interview (WI)
 
 Implementor agent, 2026-11-25. Plan: `05-implementation-plan.md` (revision 2). Worktree
-`/Users/riadahmedanonto/Documents/mca-task3`, detached at `4b6251c`, no branch, no commit.
+`<workspace>/mca-task3`, detached at `4b6251c`, no branch, no commit.
 Python: the main checkout's `.venv` (3.11.18, `unicodedata` 14.0.0), read only; all commands
 are run from the worktree so its own `mca` is imported.
 

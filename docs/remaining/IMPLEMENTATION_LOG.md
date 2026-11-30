@@ -1,6 +1,6 @@
 # Implementation log: docs/remaining/01 (C1–C17, amendments, sheets)
 
-Implementor. 2026-11-27. Worktree `/Users/riadahmedanonto/Documents/mca-remaining` (detached at
+Implementor. 2026-11-27. Worktree `<workspace>/mca-remaining` (detached at
 1e8def2). No commit, no ARC call (not even `list-models`; the plan's Appendix A already lists
 the catalogue). No unseen outcome was read: tests use mocks and synthetic runs; the only real
 files read were the item lists of the seen sets (`results/audit/{tuning,cot}/items.jsonl`,
@@ -125,7 +125,7 @@ Suite: **412 tests, 0 failures** (4 skipped). The interaction test needs per-clu
 
 ## Path B (2026-11-27)
 
-Implementor. Worktree `/Users/riadahmedanonto/Documents/mca-pathb` (detached at 7ebd843, `.env`
+Implementor. Worktree `<workspace>/mca-pathb` (detached at 7ebd843, `.env`
 symlinked, M1's `build/` copied). No commit, no branch, no ARC call. The main checkout was read only
 for `results/audit/identity/identity.json` (+ `run.log`), the seen tuning/CoT item lists and the seen
 pilot/re-check runs (prompt sizes, decode rates, cheated ∧ final-message shares, fingerprints). No

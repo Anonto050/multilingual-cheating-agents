@@ -2,7 +2,7 @@
 
 Implementor agent, 2026-11-26. Plans: `docs/analysis/05-implementation-plan.md` §4 (A0–A14; its A8 is
 eval Phase A) and `docs/evaluation/05-implementation-plan.md` §4 (A1–A16), with the v2 designs
-`docs/{analysis,evaluation}/04-researcher-plan-v2.md`. Worktree `/Users/riadahmedanonto/Documents/mca-task3`
+`docs/{analysis,evaluation}/04-researcher-plan-v2.md`. Worktree `<workspace>/mca-task3`
 (detached at `4b6251c`, on top of the uncommitted labeller-v2 and WI work, see `docs/task3/IMPLEMENTATION_LOG.md`).
 No commit, no branch, no push, no ARC call. The main checkout is never edited.
 

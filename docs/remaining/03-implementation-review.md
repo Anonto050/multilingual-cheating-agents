@@ -3,7 +3,7 @@
 Reviewer. Date: 2026-11-27 (UTC).
 
 **What I reviewed**
-- The worktree `/Users/riadahmedanonto/Documents/mca-remaining`, detached at `1e8def2`: its uncommitted diff, the untracked files, and `docs/remaining/IMPLEMENTATION_LOG.md`.
+- The worktree `<workspace>/mca-remaining`, detached at `1e8def2`: its uncommitted diff, the untracked files, and `docs/remaining/IMPLEMENTATION_LOG.md`.
 - Against the revised `01-plan.md` (§3.10, §10) and my `02-plan-review.md`.
 
 **What I ran**
