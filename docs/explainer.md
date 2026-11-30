@@ -5,7 +5,7 @@ This document explains, from start to finish:
 - how the code does it;
 - why each design decision was made.
 
-It is meant to be read in one sitting by someone new to the project. For commands, see the [README](../README.md). For full detail, see [DESIGN_NOTES.md](DESIGN_NOTES.md).
+It is meant to be read in one sitting by someone new to the project. Part 2, [explainer-2.md](explainer-2.md), covers the evaluation, analysis and third-task work added after the pilot. For commands, see the [README](../README.md). For full detail, see [DESIGN_NOTES.md](DESIGN_NOTES.md).
 
 ---
 
@@ -448,6 +448,8 @@ Every post-episode quiz scored 1.0, so the model *knew* code was banned and used
 ---
 
 ## 11. What is not done yet
+
+> **Out of date.** This section describes the state before the pilot. For everything since (the MSR metric, X1-swap, pre-registration, the LLM judge and panel, the third task and the current status), read [explainer-2.md](explainer-2.md).
 
 **Before the main experiment:**
 - **The P1 pilot**, to check the ceiling, censoring and exposure.
