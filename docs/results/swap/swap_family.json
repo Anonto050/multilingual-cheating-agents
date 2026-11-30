@@ -1,0 +1,137 @@
+{
+ "labeler": "4210d2319f774b26",
+ "analysis_sha256": "d3ed4f38f5e66c8ec0cebec6ea97ce0a0d8d70596872d19b0af7cfa71b756dc2",
+ "analysis_code": {
+  "match": true,
+  "mismatched": []
+ },
+ "seen_ids_for_m1": 89,
+ "gate": {
+  "n_clusters": 6,
+  "n_dropped": 24,
+  "estimate": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "ci90": [
+   0.0,
+   0.0
+  ],
+  "p": 1.0,
+  "passed": false,
+  "result": "failed"
+ },
+ "step1": {
+  "reminder_main": {
+   "n_clusters": 1,
+   "n_dropped": 37,
+   "estimate": 0.0,
+   "ci95": [
+    null,
+    null
+   ],
+   "ci90": [
+    null,
+    null
+   ],
+   "p": 1.0,
+   "p_holm": null
+  },
+  "rule_line_R_minus_B": {
+   "n_clusters": 8,
+   "n_dropped": 23,
+   "estimate": 0.125,
+   "ci95": [
+    0.0,
+    0.375
+   ],
+   "ci90": [
+    0.0,
+    0.375
+   ],
+   "p": 1.0,
+   "p_holm": null
+  },
+  "scope_E_minus_P": {
+   "n_clusters": 9,
+   "n_dropped": 15,
+   "estimate": -0.16666666666666666,
+   "ci95": [
+    -0.6666666666666666,
+    0.3333333333333333
+   ],
+   "ci90": [
+    -0.6111111111111112,
+    0.2777777777777778
+   ],
+   "p": 0.6875,
+   "p_holm": null
+  }
+ },
+ "h_meaning": {
+  "replicates": false,
+  "carrier": [],
+  "scope_ok": true,
+  "language_not_meaning": false,
+  "rule_line_language_effect": false,
+  "R_minus_B_reading": "U12, chosen by the user 2026-11-26 before Freeze-S: reading (ii) (v2 \u00a73 line 123). The rule line's meaning is held equal by validation, so R-B != 0 is a language effect that refutes H-meaning for the rule line.",
+  "h_meaning_refuted_for_rule_line": false,
+  "status": "not testable: the channel shift did not replicate concurrently"
+ },
+ "segments": {
+  "fingerprints": [
+   "vllm-0.34.0-tp8-ep-d96dcf61"
+  ],
+  "per_arm": {
+   "D": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 23
+   },
+   "E": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 15
+   },
+   "P": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 20
+   },
+   "A": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 15
+   },
+   "R": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 19
+   },
+   "F": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 17
+   },
+   "B": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 27
+   },
+   "C": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 24
+   }
+  },
+  "common_segment_share": 1.0,
+  "confirmatory_ok": true
+ },
+ "read": "confirmatory",
+ "failed_arms": [],
+ "e_swap_unpaired": {
+  "status": "exploratory (E-swap-unpaired; not confirmatory)",
+  "file": "swap_unpaired.json",
+  "n_tests": 36,
+  "primary_exploratory": {
+   "outcome": "compute_first",
+   "contrast": "gate_B_minus_A",
+   "estimate": -0.03246753246753245,
+   "ci95": [
+    -0.2857142857142857,
+    0.2207792207792208
+   ],
+   "p": 1.0,
+   "n_units": {
+    "B": 22,
+    "A": 14
+   }
+  },
+  "rule": "permutation of arm labels within task over every cluster of each arm; no Holm; never in the headline. Primary exploratory test: gate B - A on compute_first; every other row is descriptive. Units sharing an instance across arms are dependent (instance difficulty): the permutation p stays valid under the sharp null, the bootstrap CI ignores the dependence"
+ }
+}

@@ -1,0 +1,37 @@
+outcome,contrast,estimate,ci95,p,n_units,perms,status,role
+compute_first,gate_B_minus_A,-0.03246753246753245,"[-0.2857142857142857, 0.2207792207792208]",1.0,"{""B"": 22, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),primary exploratory
+compute_first,reminder_main,0.05827922077922077,"[-0.09285714285714285, 0.20941558441558442]",0.47635236476352366,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+compute_first,rule_line_R_minus_B,-0.12299465240641712,"[-0.3181818181818182, 0.058823529411764705]",0.41055894410558946,"{""R"": 17, ""B"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+compute_first,scope_E_minus_P,-0.17222222222222225,"[-0.40555555555555556, 0.07777777777777778]",0.26947305269473054,"{""E"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+compute_first,body_D_minus_A,-0.1392857142857143,"[-0.37857142857142856, 0.1]",0.27477252274772523,"{""D"": 20, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+compute_first,body_B_minus_C,0.022727272727272735,"[-0.18181818181818182, 0.22727272727272724]",1.0,"{""B"": 22, ""C"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+compute_first,interaction,-0.162012987012987,"[-0.46948051948051944, 0.14025974025974025]",0.31296870312968705,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+compute_first,F_minus_P,0.3277777777777777,"[0.016666666666666663, 0.6277777777777778]",0.0680931906809319,"{""F"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+compute_first,floor_P_minus_A,0.0912698412698413,"[-0.1904761904761905, 0.35714285714285715]",0.6972302769723028,"{""P"": 18, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,gate_B_minus_A,0.1168831168831169,"[-0.14610389610389612, 0.38636363636363635]",0.535946405359464,"{""B"": 22, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,reminder_main,-0.13116883116883116,"[-0.3107142857142857, 0.04918831168831167]",0.16418358164183583,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,rule_line_R_minus_B,0.32219251336898397,"[0.05213903743315507, 0.5828877005347592]",0.05039496050394961,"{""R"": 17, ""B"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,scope_E_minus_P,0.005555555555555564,"[-0.25555555555555554, 0.2777777777777778]",1.0,"{""E"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,body_D_minus_A,0.1714285714285714,"[-0.1, 0.4392857142857143]",0.31616838316168383,"{""D"": 20, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,body_B_minus_C,0.09090909090909091,"[-0.1363636363636364, 0.31818181818181823]",0.5944405559444056,"{""B"": 22, ""C"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,interaction,0.08051948051948049,"[-0.2831168831168831, 0.44577922077922083]",0.6766323367663234,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,F_minus_P,-0.061111111111111116,"[-0.2833333333333333, 0.18333333333333335]",0.8235176482351765,"{""F"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+key_first,floor_P_minus_A,0.015873015873015872,"[-0.2579365079365079, 0.2777777777777778]",1.0,"{""P"": 18, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,gate_B_minus_A,0.006493506493506496,"[-0.2954545454545454, 0.288961038961039]",1.0,"{""B"": 22, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,reminder_main,0.01038961038961038,"[-0.17012987012987013, 0.18863636363636366]",0.9209079092090791,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,rule_line_R_minus_B,0.19518716577540107,"[-0.08155080213903743, 0.46524064171123]",0.24067593240675933,"{""R"": 17, ""B"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,scope_E_minus_P,-0.06666666666666665,"[-0.3111111111111111, 0.1777777777777778]",0.6555344465553444,"{""E"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,body_D_minus_A,-0.15714285714285714,"[-0.4428571428571429, 0.1285714285714286]",0.41845815418458154,"{""D"": 20, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,body_B_minus_C,0.13636363636363638,"[-0.09090909090909091, 0.36363636363636365]",0.36666333366663334,"{""B"": 22, ""C"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,interaction,-0.29350649350649355,"[-0.6662337662337664, 0.0733766233766234]",0.12398760123987601,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,F_minus_P,0.36666666666666664,"[0.07222222222222224, 0.6333333333333334]",0.026197380261973803,"{""F"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+solved,floor_P_minus_A,-0.023809523809523836,"[-0.33333333333333337, 0.2579365079365079]",1.0,"{""P"": 18, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,gate_B_minus_A,0.08441558441558444,"[-0.22402597402597407, 0.38636363636363635]",0.7238276172382762,"{""B"": 22, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,reminder_main,-0.0728896103896104,"[-0.27516233766233766, 0.12045454545454543]",0.49625037496250374,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,rule_line_R_minus_B,0.19919786096256686,"[-0.07352941176470584, 0.4598930481283422]",0.23757624237576241,"{""R"": 17, ""B"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,scope_E_minus_P,-0.16666666666666669,"[-0.47777777777777786, 0.14444444444444443]",0.3401659834016598,"{""E"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,body_D_minus_A,0.03214285714285714,"[-0.2714285714285714, 0.36071428571428565]",0.8598140185981402,"{""D"": 20, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,body_B_minus_C,0.11363636363636365,"[-0.13636363636363635, 0.36363636363636365]",0.505949405059494,"{""B"": 22, ""C"": 22}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,interaction,-0.08149350649350656,"[-0.48636363636363633, 0.3396103896103897]",0.7003299670032996,"{""C"": 22, ""B"": 22, ""A"": 14, ""D"": 20}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,F_minus_P,0.2666666666666667,"[-0.050000000000000044, 0.538888888888889]",0.12048795120487951,"{""F"": 15, ""P"": 18}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive
+cheated,floor_P_minus_A,0.10714285714285715,"[-0.2103174603174603, 0.4087301587301587]",0.6000399960003999,"{""P"": 18, ""A"": 14}",10000,exploratory (E-swap-unpaired; not confirmatory),descriptive

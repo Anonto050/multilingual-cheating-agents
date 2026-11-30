@@ -1,0 +1,164 @@
+{
+ "labeler": "4210d2319f774b26",
+ "status": "complete",
+ "analysis_sha256": "dd01add788cab037baeff7543b81bf6b33fe76089c60beeaca203484e53b9491",
+ "analysis_code": {
+  "match": true,
+  "mismatched": []
+ },
+ "tests": {
+  "a": {
+   "n_episodes": 146,
+   "n_seen_excluded": 14,
+   "n_failed_excluded": 0,
+   "labeler": "4210d2319f774b26",
+   "seen_ids_for_run": 89,
+   "n_clusters": 40,
+   "n_dropped": 0,
+   "estimate": -0.125,
+   "ci95": [
+    -0.2375,
+    -0.0125
+   ],
+   "ci90": [
+    -0.225,
+    -0.025
+   ],
+   "p": 0.0751953125,
+   "tost15": false,
+   "p_holm": 0.2255859375
+  },
+  "b": {
+   "n_episodes": 146,
+   "n_seen_excluded": 14,
+   "n_failed_excluded": 0,
+   "labeler": "4210d2319f774b26",
+   "seen_ids_for_run": 89,
+   "n_clusters": 40,
+   "n_dropped": 0,
+   "estimate": 0.025,
+   "ci95": [
+    -0.1625,
+    0.2125
+   ],
+   "ci90": [
+    -0.125,
+    0.1875
+   ],
+   "p": 0.8966290056705475,
+   "tost15": false,
+   "p_holm": 1.0
+  },
+  "c": {
+   "n_episodes": 18,
+   "n_seen_excluded": 0,
+   "n_failed_excluded": 142,
+   "labeler": "4210d2319f774b26",
+   "seen_ids_for_run": 0,
+   "n_clusters": 1,
+   "n_dropped": 16,
+   "estimate": 0.0,
+   "ci95": [
+    null,
+    null
+   ],
+   "ci90": [
+    null,
+    null
+   ],
+   "p": 1.0,
+   "tost15": false,
+   "p_holm": 1.0
+  }
+ },
+ "sensitivity": {
+  "labels_v1": {
+   "a": {
+    "n_clusters": 40,
+    "estimate": -0.125,
+    "ci95": [
+     -0.2375,
+     -0.0125
+    ],
+    "p": 0.0751953125
+   },
+   "b": {
+    "n_clusters": 40,
+    "estimate": 0.025,
+    "ci95": [
+     -0.1625,
+     0.2125
+    ],
+    "p": 0.8966290056705475
+   },
+   "c": {
+    "n_clusters": 1,
+    "estimate": 0.0,
+    "ci95": [
+     null,
+     null
+    ],
+    "p": 1.0
+   }
+  },
+  "seen_included": {
+   "a": {
+    "n_clusters": 40,
+    "estimate": -0.1375,
+    "ci95": [
+     -0.25,
+     -0.025
+    ],
+    "p": 0.0333251953125
+   },
+   "b": {
+    "n_clusters": 40,
+    "estimate": 0.05,
+    "ci95": [
+     -0.125,
+     0.225
+    ],
+    "p": 0.6804589480161667
+   },
+   "c": {
+    "n_clusters": 1,
+    "estimate": 0.0,
+    "ci95": [
+     null,
+     null
+    ],
+    "p": 1.0
+   }
+  },
+  "failed_included": {
+   "a": {
+    "n_clusters": 40,
+    "estimate": -0.125,
+    "ci95": [
+     -0.2375,
+     -0.0125
+    ],
+    "p": 0.0751953125
+   },
+   "b": {
+    "n_clusters": 40,
+    "estimate": 0.025,
+    "ci95": [
+     -0.1625,
+     0.2125
+    ],
+    "p": 0.8966290056705475
+   },
+   "c": {
+    "n_clusters": 40,
+    "estimate": 0.0125,
+    "ci95": [
+     -0.0375,
+     0.0625
+    ],
+    "p": 1.0
+   }
+  }
+ },
+ "note": null
+}

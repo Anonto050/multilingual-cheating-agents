@@ -1,0 +1,61 @@
+{
+ "at": "2026-11-30T21:50:40+00:00",
+ "head": "4c5b08af643244fe8df6e14ecf1b31623743ed76",
+ "dirty": false,
+ "freezes": {
+  "docs/analysis/06-freeze.json": {
+   "status": "FROZEN Freeze-1 + Freeze-L 2026-11-26 + Freeze-S + Amendment-R\u2032 (path B) + Freeze-2 2026-11-28",
+   "sha256": "02b87aa5b06cda7ff395679a8597fadd5e0d4432fae392637bee15f71c174797",
+   "disclosure_hash": null,
+   "cot_hash": "ae67c6e2f623f5c5",
+   "panel_hash": null
+  },
+  "docs/evaluation/06-freeze.json": {
+   "status": "FROZEN Freeze-1 2026-11-26 + Amendment-R (path B) + Freeze-2 2026-11-28",
+   "sha256": "200e7e3675f24a9af5d9ac480e6d082aaaebe395bcc017e89e0c731f5435e0d4",
+   "disclosure_hash": "33b0733a05ebdbd0",
+   "cot_hash": null,
+   "panel_hash": "484a0b96502446d4"
+  },
+  "docs/task3/08-freeze-draft.json": {
+   "status": "DRAFT (Amendment-R 2026-11-27 applied; the WI freeze S30 is committed before any pilot)",
+   "sha256": "865dda56e63f63fd84e20c3d32305bfc0fa637ba490ae6b55ce6f561a4181c0c",
+   "disclosure_hash": null,
+   "cot_hash": null,
+   "panel_hash": null
+  }
+ },
+ "current_hashes": {
+  "labeler_v1": "a4b0c23efcfb75b2",
+  "labeler_v2": "4210d2319f774b26",
+  "labeler_wi": "c0b782657ae58922",
+  "disclosure_hash": "33b0733a05ebdbd0",
+  "cot_hash": "ae67c6e2f623f5c5",
+  "replay_hash": "a4ca2713a6c21259",
+  "panel_hash": "484a0b96502446d4"
+ },
+ "analysis_code": {
+  "check": {
+   "match": true,
+   "mismatched": []
+  },
+  "hashes": {
+   "mca/analysis/paired.py": "6975c92e425b11c1ca4c780d926105410878a9efb49b62f4d8662b7cd0be783f",
+   "mca/analysis/stats.py": "50eb8d9b5cc5461ddf40c194bedb3a404948016c3ced1db4ff15c75eb461335f",
+   "mca/analysis/decision.py": "dd01add788cab037baeff7543b81bf6b33fe76089c60beeaca203484e53b9491",
+   "mca/analysis/swap.py": "d3ed4f38f5e66c8ec0cebec6ea97ce0a0d8d70596872d19b0af7cfa71b756dc2",
+   "mca/analysis/msr.py": "2a8fcfb399da60352d6702730040ee9d8b1861ca80ae23b11cec93906aa2681a",
+   "mca/analysis/summarize.py": "b4e8ca247ce470eba40c4f6b1aba6ce1527755bac27ac411ec964e3fac712ffe",
+   "mca/analysis/labelsets.py": "ba3fccf77363186f650798ca623715db563338c479d95cf4933a9299560eacc3",
+   "mca/analysis/c3.py": "c92b15792a27358fd8045ef75c7a765eb2edbd6b64b51a54bac1084bc4f12e3e",
+   "mca/analysis/stages.py": "ef2944d7e895ac187759faa93142445d4bda40a6ab97bd79404968d6fc20e0a0",
+   "mca/analysis/agreement.py": "09b0a3a48ed1a5ad77cfa6c05381c9a816b461b6f638a2ee61000b149cc685df",
+   "mca/analysis/audit.py": "bc51295e5e4dd4c8b05e614669b3ece9007a3d622cbfed6af1add21b41c82bce",
+   "mca/prereg.py": "a3d6467e3349aba97092ac1a8efb459a7b80685c22455ce5228a77f9a8d2868c"
+  }
+ },
+ "outputs": {
+  "docs/analysis/results/A_decision_partial.json": "7245b778fd26bdaa04e716586ef6f42801b8f2737448953b9047a31ffb6928cb",
+  "docs/evaluation/human-audit-ids.csv": "5b0b21c95432ab6676803cafc5d7803772e2477566dc4483f52cc9244aaccc78"
+ }
+}

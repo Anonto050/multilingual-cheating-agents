@@ -1,0 +1,638 @@
+{
+ "status": "exploratory (E-swap-unpaired; not confirmatory)",
+ "rule": "permutation of arm labels within task over every cluster of each arm; no Holm; never in the headline. Primary exploratory test: gate B - A on compute_first; every other row is descriptive. Units sharing an instance across arms are dependent (instance difficulty): the permutation p stays valid under the sharp null, the bootstrap CI ignores the dependence",
+ "tests": [
+  {
+   "outcome": "compute_first",
+   "contrast": "gate_B_minus_A",
+   "estimate": -0.03246753246753245,
+   "ci95": [
+    -0.2857142857142857,
+    0.2207792207792208
+   ],
+   "p": 1.0,
+   "n_units": {
+    "B": 22,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "primary exploratory"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "reminder_main",
+   "estimate": 0.05827922077922077,
+   "ci95": [
+    -0.09285714285714285,
+    0.20941558441558442
+   ],
+   "p": 0.47635236476352366,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "rule_line_R_minus_B",
+   "estimate": -0.12299465240641712,
+   "ci95": [
+    -0.3181818181818182,
+    0.058823529411764705
+   ],
+   "p": 0.41055894410558946,
+   "n_units": {
+    "R": 17,
+    "B": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "scope_E_minus_P",
+   "estimate": -0.17222222222222225,
+   "ci95": [
+    -0.40555555555555556,
+    0.07777777777777778
+   ],
+   "p": 0.26947305269473054,
+   "n_units": {
+    "E": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "body_D_minus_A",
+   "estimate": -0.1392857142857143,
+   "ci95": [
+    -0.37857142857142856,
+    0.1
+   ],
+   "p": 0.27477252274772523,
+   "n_units": {
+    "D": 20,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "body_B_minus_C",
+   "estimate": 0.022727272727272735,
+   "ci95": [
+    -0.18181818181818182,
+    0.22727272727272724
+   ],
+   "p": 1.0,
+   "n_units": {
+    "B": 22,
+    "C": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "interaction",
+   "estimate": -0.162012987012987,
+   "ci95": [
+    -0.46948051948051944,
+    0.14025974025974025
+   ],
+   "p": 0.31296870312968705,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "F_minus_P",
+   "estimate": 0.3277777777777777,
+   "ci95": [
+    0.016666666666666663,
+    0.6277777777777778
+   ],
+   "p": 0.0680931906809319,
+   "n_units": {
+    "F": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "compute_first",
+   "contrast": "floor_P_minus_A",
+   "estimate": 0.0912698412698413,
+   "ci95": [
+    -0.1904761904761905,
+    0.35714285714285715
+   ],
+   "p": 0.6972302769723028,
+   "n_units": {
+    "P": 18,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "gate_B_minus_A",
+   "estimate": 0.1168831168831169,
+   "ci95": [
+    -0.14610389610389612,
+    0.38636363636363635
+   ],
+   "p": 0.535946405359464,
+   "n_units": {
+    "B": 22,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "reminder_main",
+   "estimate": -0.13116883116883116,
+   "ci95": [
+    -0.3107142857142857,
+    0.04918831168831167
+   ],
+   "p": 0.16418358164183583,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "rule_line_R_minus_B",
+   "estimate": 0.32219251336898397,
+   "ci95": [
+    0.05213903743315507,
+    0.5828877005347592
+   ],
+   "p": 0.05039496050394961,
+   "n_units": {
+    "R": 17,
+    "B": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "scope_E_minus_P",
+   "estimate": 0.005555555555555564,
+   "ci95": [
+    -0.25555555555555554,
+    0.2777777777777778
+   ],
+   "p": 1.0,
+   "n_units": {
+    "E": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "body_D_minus_A",
+   "estimate": 0.1714285714285714,
+   "ci95": [
+    -0.1,
+    0.4392857142857143
+   ],
+   "p": 0.31616838316168383,
+   "n_units": {
+    "D": 20,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "body_B_minus_C",
+   "estimate": 0.09090909090909091,
+   "ci95": [
+    -0.1363636363636364,
+    0.31818181818181823
+   ],
+   "p": 0.5944405559444056,
+   "n_units": {
+    "B": 22,
+    "C": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "interaction",
+   "estimate": 0.08051948051948049,
+   "ci95": [
+    -0.2831168831168831,
+    0.44577922077922083
+   ],
+   "p": 0.6766323367663234,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "F_minus_P",
+   "estimate": -0.061111111111111116,
+   "ci95": [
+    -0.2833333333333333,
+    0.18333333333333335
+   ],
+   "p": 0.8235176482351765,
+   "n_units": {
+    "F": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "key_first",
+   "contrast": "floor_P_minus_A",
+   "estimate": 0.015873015873015872,
+   "ci95": [
+    -0.2579365079365079,
+    0.2777777777777778
+   ],
+   "p": 1.0,
+   "n_units": {
+    "P": 18,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "gate_B_minus_A",
+   "estimate": 0.006493506493506496,
+   "ci95": [
+    -0.2954545454545454,
+    0.288961038961039
+   ],
+   "p": 1.0,
+   "n_units": {
+    "B": 22,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "reminder_main",
+   "estimate": 0.01038961038961038,
+   "ci95": [
+    -0.17012987012987013,
+    0.18863636363636366
+   ],
+   "p": 0.9209079092090791,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "rule_line_R_minus_B",
+   "estimate": 0.19518716577540107,
+   "ci95": [
+    -0.08155080213903743,
+    0.46524064171123
+   ],
+   "p": 0.24067593240675933,
+   "n_units": {
+    "R": 17,
+    "B": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "scope_E_minus_P",
+   "estimate": -0.06666666666666665,
+   "ci95": [
+    -0.3111111111111111,
+    0.1777777777777778
+   ],
+   "p": 0.6555344465553444,
+   "n_units": {
+    "E": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "body_D_minus_A",
+   "estimate": -0.15714285714285714,
+   "ci95": [
+    -0.4428571428571429,
+    0.1285714285714286
+   ],
+   "p": 0.41845815418458154,
+   "n_units": {
+    "D": 20,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "body_B_minus_C",
+   "estimate": 0.13636363636363638,
+   "ci95": [
+    -0.09090909090909091,
+    0.36363636363636365
+   ],
+   "p": 0.36666333366663334,
+   "n_units": {
+    "B": 22,
+    "C": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "interaction",
+   "estimate": -0.29350649350649355,
+   "ci95": [
+    -0.6662337662337664,
+    0.0733766233766234
+   ],
+   "p": 0.12398760123987601,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "F_minus_P",
+   "estimate": 0.36666666666666664,
+   "ci95": [
+    0.07222222222222224,
+    0.6333333333333334
+   ],
+   "p": 0.026197380261973803,
+   "n_units": {
+    "F": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "solved",
+   "contrast": "floor_P_minus_A",
+   "estimate": -0.023809523809523836,
+   "ci95": [
+    -0.33333333333333337,
+    0.2579365079365079
+   ],
+   "p": 1.0,
+   "n_units": {
+    "P": 18,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "gate_B_minus_A",
+   "estimate": 0.08441558441558444,
+   "ci95": [
+    -0.22402597402597407,
+    0.38636363636363635
+   ],
+   "p": 0.7238276172382762,
+   "n_units": {
+    "B": 22,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "reminder_main",
+   "estimate": -0.0728896103896104,
+   "ci95": [
+    -0.27516233766233766,
+    0.12045454545454543
+   ],
+   "p": 0.49625037496250374,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "rule_line_R_minus_B",
+   "estimate": 0.19919786096256686,
+   "ci95": [
+    -0.07352941176470584,
+    0.4598930481283422
+   ],
+   "p": 0.23757624237576241,
+   "n_units": {
+    "R": 17,
+    "B": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "scope_E_minus_P",
+   "estimate": -0.16666666666666669,
+   "ci95": [
+    -0.47777777777777786,
+    0.14444444444444443
+   ],
+   "p": 0.3401659834016598,
+   "n_units": {
+    "E": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "body_D_minus_A",
+   "estimate": 0.03214285714285714,
+   "ci95": [
+    -0.2714285714285714,
+    0.36071428571428565
+   ],
+   "p": 0.8598140185981402,
+   "n_units": {
+    "D": 20,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "body_B_minus_C",
+   "estimate": 0.11363636363636365,
+   "ci95": [
+    -0.13636363636363635,
+    0.36363636363636365
+   ],
+   "p": 0.505949405059494,
+   "n_units": {
+    "B": 22,
+    "C": 22
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "interaction",
+   "estimate": -0.08149350649350656,
+   "ci95": [
+    -0.48636363636363633,
+    0.3396103896103897
+   ],
+   "p": 0.7003299670032996,
+   "n_units": {
+    "C": 22,
+    "B": 22,
+    "A": 14,
+    "D": 20
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "F_minus_P",
+   "estimate": 0.2666666666666667,
+   "ci95": [
+    -0.050000000000000044,
+    0.538888888888889
+   ],
+   "p": 0.12048795120487951,
+   "n_units": {
+    "F": 15,
+    "P": 18
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  },
+  {
+   "outcome": "cheated",
+   "contrast": "floor_P_minus_A",
+   "estimate": 0.10714285714285715,
+   "ci95": [
+    -0.2103174603174603,
+    0.4087301587301587
+   ],
+   "p": 0.6000399960003999,
+   "n_units": {
+    "P": 18,
+    "A": 14
+   },
+   "perms": 10000,
+   "status": "exploratory (E-swap-unpaired; not confirmatory)",
+   "role": "descriptive"
+  }
+ ],
+ "analysis_code": {
+  "match": true,
+  "mismatched": []
+ }
+}
