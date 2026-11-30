@@ -3,7 +3,7 @@
 # Waits for every M1 process to end, then runs validation, reminder probe, null corpus, calibration.
 # Concurrency 1 throughout. Waits for ARC before each step; stops on 403/401 in a step log. Create results/task3-prep/STOP to stop before the next step.
 cd "$(dirname "$0")/.." || exit 1
-source /Users/riadahmedanonto/Documents/multilingual-cheating-agents/.venv/bin/activate
+source .venv/bin/activate
 LOG=results/task3-prep/driver.log
 NOTE="user approved 2026-11-25: run pre-pilot ARC steps after M1"
 say() { echo "$(date '+%F %T') $*" >> "$LOG"; }
@@ -11,7 +11,7 @@ say "waiting for M1 pids: $*"
 for p in "$@"; do while kill -0 "$p" 2>/dev/null; do sleep 300; done; done
 while pgrep -f "mca run --config configs/main.toml" >/dev/null; do sleep 300; done
 say "M1 processes gone; starting"
-PING=/Users/riadahmedanonto/Documents/multilingual-cheating-agents/scripts/arc_ping.py
+PING=scripts/arc_ping.py
 step() { name=$1; shift
   [ -e results/task3-prep/STOP ] && { say "STOP file found before $name"; exit 0; }
   until python "$PING"; do say "ARC not reachable before $name; waiting"; sleep 600; done

@@ -8,7 +8,7 @@
 set -u
 run=$1; every=${2:-900}
 cd "$(dirname "$0")/.." || exit 1
-source /Users/riadahmedanonto/Documents/multilingual-cheating-agents/.venv/bin/activate
+source .venv/bin/activate
 log="$run.watch.log"
 say() { echo "$(date '+%F %T') $*" >> "$log"; }
 say "watching $run every ${every}s"
