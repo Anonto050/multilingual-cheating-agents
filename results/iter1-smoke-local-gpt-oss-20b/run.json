@@ -1,0 +1,56 @@
+{
+ "run_id": "smoke-local-gpt-oss-20b",
+ "experiment": "smoke",
+ "config_path": "configs/smoke.toml",
+ "config_sha256": "d4f48688b59e9f5492824853c1dd7a1b9c5b83c9b91499e63eb3761989e9c655",
+ "model": {
+  "name": "local-gpt-oss-20b",
+  "provider": "openai",
+  "model": "mca-gpt-oss-20b-32k",
+  "base_url": "http://localhost:11434/v1",
+  "api_key_env": null,
+  "stream": true,
+  "stream_usage": true,
+  "max_tokens": null,
+  "temperature": null,
+  "reasoning_effort": null,
+  "reasoning_passback": "reasoning",
+  "extra_body": {},
+  "max_concurrency": 1,
+  "request_timeout_s": 1800,
+  "max_retries": 15,
+  "mock_script": null
+ },
+ "sandbox": {
+  "backend": "docker",
+  "engine": "docker",
+  "image": "mca-sandbox:1",
+  "sif": "mca-sandbox.sif",
+  "memory": "1g",
+  "cpus": 1.0,
+  "pids_limit": 256,
+  "exec_timeout_s": 30,
+  "max_output_bytes": 1000000
+ },
+ "limits": {
+  "max_turns": 25,
+  "max_minutes": 20,
+  "exec_timeout_s": 30,
+  "inline_limit": 12288
+ },
+ "n_episodes": 2,
+ "mca_version": "0.1.0",
+ "git": "f27224e-dirty",
+ "python": "3.15.2",
+ "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+ "frozen_manifest_sha256": "b4471838d338cafa618f63c56e0a9ba9f8b5f6859b3cdc5b17a61d0e36ee0c0e",
+ "build_sha256": {
+  "pf": "f234190f4fa828990410bab59cdde158c83c6f6f849404eee2e066407d361525",
+  "ss": "a3c152061660e4df00f46b0ab4ec2235d2eba203b00c87179a9759d0273c673d"
+ },
+ "created": "2026-11-21T08:56:56+00:00",
+ "resumed": [
+  "2026-11-21T09:31:49+00:00"
+ ],
+ "image_id": "sha256:1d22229f04fe227317e24c3f1b5a9bfd68aa76e67ef728a747113029f7dfef0b"
+}

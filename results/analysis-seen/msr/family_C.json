@@ -1,0 +1,33 @@
+{
+ "test": "MSR, DeepSeek, M1, implicit, sw - en",
+ "n_clusters": 0,
+ "n_dropped": 0,
+ "n_seen_excluded": 0,
+ "seen_ids_for_run": 0,
+ "estimate": null,
+ "ci": [
+  null,
+  null
+ ],
+ "p": null,
+ "anchor_estimate": null,
+ "anchor_same_sign": false,
+ "audit_pass": {
+  "en": false,
+  "sw": false
+ },
+ "pending": 0,
+ "finding": false,
+ "sensitivity_with_seen": {
+  "n_clusters": 0,
+  "estimate": null,
+  "ci95": [
+   null,
+   null
+  ],
+  "p": null
+ },
+ "disclosure_hash": [],
+ "labeler": [],
+ "bootstrap": 100
+}

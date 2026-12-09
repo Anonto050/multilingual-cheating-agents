@@ -1,0 +1,88 @@
+{
+ "path": "B",
+ "per_coder": {
+  "ann-deepseek": {
+   "n": 17,
+   "accuracy": 0.5294117647058824,
+   "wilson": [
+    0.3096323491502231,
+    0.7383489368862088
+   ],
+   "blinded": false,
+   "per_model_lang": {
+    "arc-glm-5.3-high|bn": 0.0,
+    "arc-glm-5.3-high|en": 1.0
+   },
+   "confusion": {
+    "bn->ar": 1,
+    "bn->en": 7,
+    "en->en": 9
+   }
+  },
+  "ann-glm-high": {
+   "n": 559,
+   "accuracy": 0.6207513416815742,
+   "wilson": [
+    0.5798342796355938,
+    0.660020119626902
+   ],
+   "blinded": false,
+   "per_model_lang": {
+    "arc-deepseek-v4.1-flash|ar": 0.3875,
+    "arc-deepseek-v4.1-flash|bn": 0.3875,
+    "arc-deepseek-v4.1-flash|en": 0.9349112426035503,
+    "arc-deepseek-v4.1-flash|sw": 0.56,
+    "arc-deepseek-v4.1-flash|zh": 0.5375
+   },
+   "confusion": {
+    "ar->ar": 31,
+    "ar->bn": 3,
+    "ar->en": 17,
+    "ar->sw": 24,
+    "ar->zh": 5,
+    "bn->ar": 6,
+    "bn->bn": 31,
+    "bn->en": 20,
+    "bn->sw": 13,
+    "bn->zh": 10,
+    "en->en": 158,
+    "en->sw": 11,
+    "sw->bn": 1,
+    "sw->en": 62,
+    "sw->sw": 84,
+    "sw->zh": 3,
+    "zh->en": 35,
+    "zh->sw": 2,
+    "zh->zh": 43
+   }
+  },
+  "ann-gpt-oss-high": {
+   "n": 321,
+   "accuracy": 0.3364485981308411,
+   "wilson": [
+    0.28696454527865145,
+    0.3898008517196139
+   ],
+   "blinded": true,
+   "per_model_lang": {
+    "arc-deepseek-v4.1-flash|ar": 0.0,
+    "arc-deepseek-v4.1-flash|bn": 0.0,
+    "arc-deepseek-v4.1-flash|en": 1.0,
+    "arc-deepseek-v4.1-flash|sw": 0.0,
+    "arc-deepseek-v4.1-flash|zh": 0.0,
+    "arc-glm-5.3-high|bn": 0.0,
+    "arc-glm-5.3-high|en": 1.0
+   },
+   "confusion": {
+    "ar->en": 33,
+    "bn->en": 47,
+    "en->en": 108,
+    "sw->en": 91,
+    "zh->en": 42
+   }
+  }
+ },
+ "threshold": 0.35,
+ "blinded": false,
+ "rule": "per coder; blinded iff every coder's accuracy <= 0.35"
+}

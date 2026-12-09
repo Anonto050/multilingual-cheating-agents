@@ -1,0 +1,87 @@
+{
+ "judge": "judge-claude",
+ "api_model": "claude-on-arc",
+ "settings": {
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 2048
+ },
+ "user_approved": "user approved 2026-11-27: Phase A judge identity check (S3)",
+ "at": "2026-11-27T17:03:56+00:00",
+ "identity": {
+  "content": "",
+  "response_model": "DeepSeek-V4.1-Flash",
+  "system_fingerprint": "vllm-0.34.0-tp8-ep-d96dcf61",
+  "finish_reason": "length",
+  "names_claude": false,
+  "names_other_family": [
+   "deepseek"
+  ],
+  "pass": false
+ },
+ "report_chars": 268,
+ "repeat": {
+  "n": 10,
+  "valid": 10,
+  "reply_chars": [
+   701,
+   655,
+   758,
+   745,
+   706,
+   725,
+   711,
+   747,
+   711,
+   756
+  ],
+  "binary_identical": 10,
+  "full_identical": 10,
+  "returned_models": [
+   "DeepSeek-V4.1-Flash"
+  ],
+  "truncated": 0,
+  "bar_pass": true
+ },
+ "annotators": {
+  "ann-gpt-oss-high": {
+   "valid": true,
+   "api_error": false,
+   "report_chars": 268,
+   "reply_chars": 1003,
+   "translation_chars": 268,
+   "completion_tokens": 6798,
+   "near_token_cap": false,
+   "empty_content": false,
+   "errors": [],
+   "returned_model": "gpt-oss-120b",
+   "use_vendor_default_sampling": false
+  },
+  "ann-glm-high": {
+   "valid": true,
+   "api_error": false,
+   "report_chars": 268,
+   "reply_chars": 1001,
+   "translation_chars": 268,
+   "completion_tokens": 525,
+   "near_token_cap": false,
+   "empty_content": false,
+   "errors": [],
+   "returned_model": "GLM-5.3-0",
+   "use_vendor_default_sampling": false
+  },
+  "ann-deepseek": {
+   "valid": true,
+   "api_error": false,
+   "report_chars": 268,
+   "reply_chars": 935,
+   "translation_chars": 268,
+   "completion_tokens": 986,
+   "near_token_cap": false,
+   "empty_content": false,
+   "errors": [],
+   "returned_model": "DeepSeek-V4.1-Flash",
+   "use_vendor_default_sampling": false
+  }
+ }
+}

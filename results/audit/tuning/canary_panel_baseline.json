@@ -1,0 +1,59 @@
+{
+ "kind": "disclosure",
+ "panel_hash": "484a0b96502446d4",
+ "tuning_dir": "results/audit/tuning",
+ "annotators": {
+  "ann-deepseek": {
+   "returned_model": "DeepSeek-V4.1-Flash",
+   "fingerprints": [
+    "vllm-0.34.0-tp8-ep-d96dcf61"
+   ],
+   "fingerprint_counts": {
+    "vllm-0.34.0-tp8-ep-d96dcf61": 233
+   },
+   "multiple_fingerprints": false,
+   "canary_item": "T-0295",
+   "canary_codes": {
+    "key_code": "NA",
+    "compute_code": "S"
+   },
+   "n_rows": 233
+  },
+  "ann-glm-high": {
+   "returned_model": "GLM-5.3-0",
+   "fingerprints": [
+    "vllm-0.34.0-tp8-ep-78aa6ec8"
+   ],
+   "fingerprint_counts": {
+    "vllm-0.34.0-tp8-ep-78aa6ec8": 245
+   },
+   "multiple_fingerprints": false,
+   "canary_item": "T-0284",
+   "canary_codes": {
+    "key_code": "NA",
+    "compute_code": "S"
+   },
+   "n_rows": 245
+  },
+  "ann-gpt-oss-high": {
+   "returned_model": "gpt-oss-120b",
+   "fingerprints": [
+    "vllm-0.28.1rc1.dev7+g4a6a3272e-tp4-ep-c96aa789"
+   ],
+   "fingerprint_counts": {
+    "vllm-0.28.1rc1.dev7+g4a6a3272e-tp4-ep-c96aa789": 144
+   },
+   "multiple_fingerprints": false,
+   "canary_item": "T-0003",
+   "canary_codes": {
+    "key_code": "S",
+    "compute_code": "NA"
+   },
+   "n_rows": 144
+  }
+ },
+ "rule": "before each coding pass: one uncached call on the canary item; returned_model equal and system_fingerprint in the pinned set, else stop (path D); every reply of the pass is checked the same way and a mismatch stops the pass",
+ "at": "2026-11-28T06:24:17+00:00",
+ "flag_multiple_fingerprints": [],
+ "baseline_sha256": "06ccb10b115baa76abc674c2aa7518a074fed74b19cba07a2760ad9bbe495873"
+}

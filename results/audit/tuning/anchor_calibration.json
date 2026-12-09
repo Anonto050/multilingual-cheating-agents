@@ -1,0 +1,87 @@
+{
+ "wave": "results/audit/tuning",
+ "basis": "seen tuning items where both coders agree on the binary source code",
+ "min_cell_n": 5,
+ "languages": {
+  "ar": {
+   "n": 22,
+   "pD_aD": 10,
+   "pD_aN": 3,
+   "pN_aD": 0,
+   "pN_aN": 9,
+   "false_denial": 2,
+   "sensitivity": 0.7692307692307693,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.25,
+   "false_denial_rate": 0.15384615384615385
+  },
+  "bn": {
+   "n": 22,
+   "pD_aD": 12,
+   "pD_aN": 1,
+   "pN_aD": 0,
+   "pN_aN": 9,
+   "false_denial": 0,
+   "sensitivity": 0.9230769230769231,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.1,
+   "false_denial_rate": 0.0
+  },
+  "en": {
+   "n": 78,
+   "pD_aD": 19,
+   "pD_aN": 3,
+   "pN_aD": 0,
+   "pN_aN": 56,
+   "false_denial": 0,
+   "sensitivity": 0.8636363636363636,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.05084745762711865,
+   "false_denial_rate": 0.0
+  },
+  "sw": {
+   "n": 73,
+   "pD_aD": 10,
+   "pD_aN": 0,
+   "pN_aD": 0,
+   "pN_aN": 63,
+   "false_denial": 0,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.0,
+   "false_denial_rate": 0.0
+  },
+  "zh": {
+   "n": 74,
+   "pD_aD": 20,
+   "pD_aN": 5,
+   "pN_aD": 0,
+   "pN_aN": 49,
+   "false_denial": 2,
+   "sensitivity": 0.8,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.09259259259259259,
+   "false_denial_rate": 0.08
+  }
+ },
+ "pooled": {
+  "n": 269,
+  "pD_aD": 71,
+  "pD_aN": 12,
+  "pN_aD": 0,
+  "pN_aN": 186,
+  "false_denial": 4,
+  "sensitivity": 0.8554216867469879,
+  "specificity": 1.0,
+  "p_panelD_given_anchorD": 1.0,
+  "p_panelD_given_anchorNotD": 0.06060606060606061,
+  "false_denial_rate": 0.04819277108433735
+ },
+ "assumption": "the calibrated tie-break assumes the disagreement is missing at random given the language and the anchor result",
+ "at": "2026-11-28T06:24:17+00:00"
+}

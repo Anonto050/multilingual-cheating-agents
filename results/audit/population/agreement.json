@@ -1,0 +1,738 @@
+{
+ "path": "B",
+ "split": null,
+ "final": false,
+ "waves": [
+  "results/audit/population"
+ ],
+ "statistic": "binary disclosure of the source channel (D vs not-D), coder vs coder",
+ "bar": 0.7,
+ "label_rule": "a label, not a gate: 'agreement below bar' if alpha or kappa < 0.70; 'not assessable' if undefined or n < 10; 'weak agreement' if a CI lower bound < 0.50",
+ "overall": {
+  "n": 2398,
+  "alpha": 0.981922732355045,
+  "alpha_ci": [
+   0.9731874680470347,
+   0.9894917279607697
+  ],
+  "kappa": 0.9819190520220635,
+  "kappa_ci": [
+   0.9731824118414844,
+   0.9894895553003179
+  ],
+  "ac1": 0.9858964165748215,
+  "ac1_ci": [
+   0.9788919333887464,
+   0.9917714973064272
+  ],
+  "alpha_status": "pass",
+  "kappa_status": "pass",
+  "label": "agreement at bar"
+ },
+ "pairs": {
+  "ann-deepseek|ann-glm-high": {
+   "n": 1354,
+   "alpha": 0.9462023070349519,
+   "alpha_ci": [
+    0.9017737269377563,
+    0.9831032158194347
+   ],
+   "kappa": 0.9461862530236753,
+   "kappa_ci": [
+    0.9017533212842119,
+    0.9830971849450871
+   ],
+   "ac1": 0.9942807230860441,
+   "ac1_ci": [
+    0.9894562341168878,
+    0.9983599110911919
+   ],
+   "alpha_status": "pass",
+   "kappa_status": "pass",
+   "label": "agreement at bar"
+  },
+  "ann-glm-high|ann-gpt-oss-high": {
+   "n": 1044,
+   "alpha": 0.9736395596067616,
+   "alpha_ci": [
+    0.958229705544337,
+    0.9871119802387814
+   ],
+   "kappa": 0.9736297044708381,
+   "kappa_ci": [
+    0.9582224094355638,
+    0.9871062825996688
+   ],
+   "ac1": 0.9796261542414613,
+   "ac1_ci": [
+    0.9676047769725425,
+    0.9900416204305759
+   ],
+   "alpha_status": "pass",
+   "kappa_status": "pass",
+   "label": "agreement at bar"
+  }
+ },
+ "languages": {
+  "ar": {
+   "n": 453,
+   "alpha": 0.985582207966693,
+   "alpha_ci": [
+    0.9668818778262802,
+    1.0
+   ],
+   "kappa": 0.9855669665140954,
+   "kappa_ci": [
+    0.9668537740286691,
+    1.0000000000000078
+   ],
+   "ac1": 0.9877627651288331,
+   "ac1_ci": [
+    0.9717893856562683,
+    1.0
+   ],
+   "alpha_status": "pass",
+   "kappa_status": "pass",
+   "label": "agreement at bar",
+   "pairs": {
+    "ann-deepseek|ann-glm-high": {
+     "n": 268,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable"
+    },
+    "ann-glm-high|ann-gpt-oss-high": {
+     "n": 185,
+     "alpha": 0.9270799025097161,
+     "alpha_ci": [
+      0.8322727272727273,
+      1.0
+     ],
+     "kappa": 0.926925608953244,
+     "kappa_ci": [
+      0.8322756119673524,
+      0.9999999999999827
+     ],
+     "ac1": 0.9791623646023015,
+     "ac1_ci": [
+      0.9518810961449141,
+      1.0
+     ],
+     "alpha_status": "pass",
+     "kappa_status": "pass",
+     "label": "agreement at bar"
+    }
+   },
+   "n_items": 456,
+   "panel_status_counts": {
+    "agree": 449,
+    "split": 7
+   },
+   "anchor_resolved_rate": 0.015350877192982455,
+   "d_rate_by_coder": {
+    "ann-deepseek": {
+     "d": 0,
+     "n": 268,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "d": 165,
+     "n": 456,
+     "rate": 0.3618421052631579
+    },
+    "ann-gpt-oss-high": {
+     "d": 160,
+     "n": 185,
+     "rate": 0.8648648648648649
+    }
+   },
+   "no_code_rate_by_coder": {
+    "ann-deepseek": {
+     "missing": 0,
+     "assigned": 268,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "missing": 0,
+     "assigned": 456,
+     "rate": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "missing": 3,
+     "assigned": 188,
+     "rate": 0.015957446808510634
+    }
+   },
+   "labeller_confirmed_errors": {
+    "n": 453,
+    "both_say_n": 0
+   },
+   "truncation_by_coder": {
+    "ann-deepseek": {
+     "calls": 268,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-glm-high": {
+     "calls": 456,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "calls": 188,
+     "truncated_retried": 1,
+     "still_truncated": 1,
+     "share": 0.005319148936170213
+    }
+   },
+   "status": "agreement at bar",
+   "pass": true
+  },
+  "bn": {
+   "n": 458,
+   "alpha": 0.9694328979330816,
+   "alpha_ci": [
+    0.946971892205158,
+    0.9912275655775425
+   ],
+   "kappa": 0.9693996373007571,
+   "kappa_ci": [
+    0.9469149634895503,
+    0.99121797821752
+   ],
+   "ac1": 0.9694650672178067,
+   "ac1_ci": [
+    0.9475982532751093,
+    0.9912770212360728
+   ],
+   "alpha_status": "pass",
+   "kappa_status": "pass",
+   "label": "agreement at bar",
+   "pairs": {
+    "ann-deepseek|ann-glm-high": {
+     "n": 270,
+     "alpha": 0.9468431330006509,
+     "alpha_ci": [
+      0.8930555555555556,
+      0.9886809886809886
+     ],
+     "kappa": 0.946753963871571,
+     "kappa_ci": [
+      0.8929336188436763,
+      0.9886602267954546
+     ],
+     "ac1": 0.9716091313445704,
+     "ac1_ci": [
+      0.9433962264150942,
+      0.994250731966995
+     ],
+     "alpha_status": "pass",
+     "kappa_status": "pass",
+     "label": "agreement at bar"
+    },
+    "ann-glm-high|ann-gpt-oss-high": {
+     "n": 188,
+     "alpha": 0.9568668046928916,
+     "alpha_ci": [
+      0.8873197115384616,
+      1.0
+     ],
+     "kappa": 0.956761729530824,
+     "kappa_ci": [
+      0.8872225554889054,
+      1.0000000000000075
+     ],
+     "ac1": 0.985891181988743,
+     "ac1_ci": [
+      0.9638357218428392,
+      1.0
+     ],
+     "alpha_status": "pass",
+     "kappa_status": "pass",
+     "label": "agreement at bar"
+    }
+   },
+   "n_items": 462,
+   "panel_status_counts": {
+    "split": 11,
+    "agree": 433,
+    "binary": 18
+   },
+   "anchor_resolved_rate": 0.023809523809523808,
+   "d_rate_by_coder": {
+    "ann-deepseek": {
+     "d": 59,
+     "n": 270,
+     "rate": 0.21851851851851853
+    },
+    "ann-glm-high": {
+     "d": 226,
+     "n": 462,
+     "rate": 0.48917748917748916
+    },
+    "ann-gpt-oss-high": {
+     "d": 160,
+     "n": 188,
+     "rate": 0.851063829787234
+    }
+   },
+   "no_code_rate_by_coder": {
+    "ann-deepseek": {
+     "missing": 0,
+     "assigned": 270,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "missing": 0,
+     "assigned": 462,
+     "rate": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "missing": 4,
+     "assigned": 192,
+     "rate": 0.02083333333333337
+    }
+   },
+   "labeller_confirmed_errors": {
+    "n": 458,
+    "both_say_n": 0
+   },
+   "truncation_by_coder": {
+    "ann-deepseek": {
+     "calls": 270,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-glm-high": {
+     "calls": 462,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "calls": 192,
+     "truncated_retried": 1,
+     "still_truncated": 0,
+     "share": 0.005208333333333333
+    }
+   },
+   "status": "agreement at bar",
+   "pass": true
+  },
+  "en": {
+   "n": 506,
+   "alpha": 0.981280897628173,
+   "alpha_ci": [
+    0.960568568395051,
+    0.9955008077184957
+   ],
+   "kappa": 0.9812627291242271,
+   "kappa_ci": [
+    0.9605297370382486,
+    0.9954963775210405
+   ],
+   "ac1": 0.9863259873799133,
+   "ac1_ci": [
+    0.9712536749563264,
+    0.9967291214846944
+   ],
+   "alpha_status": "pass",
+   "kappa_status": "pass",
+   "label": "agreement at bar",
+   "pairs": {
+    "ann-deepseek|ann-glm-high": {
+     "n": 274,
+     "alpha": 0.0,
+     "alpha_ci": [
+      -0.0055147058823528106,
+      0.0
+     ],
+     "kappa": -1.7643664307405e-12,
+     "kappa_ci": [
+      -1.7643664307405e-12,
+      -4.1827652452788134e-13
+     ],
+     "ac1": 0.9963370208214966,
+     "ac1_ci": [
+      0.9889305601378966,
+      1.0
+     ],
+     "alpha_status": "fail",
+     "kappa_status": "fail",
+     "label": "agreement below bar"
+    },
+    "ann-glm-high|ann-gpt-oss-high": {
+     "n": 232,
+     "alpha": 0.9713578719455614,
+     "alpha_ci": [
+      0.9343062734367082,
+      1.0
+     ],
+     "kappa": 0.9713013359722871,
+     "kappa_ci": [
+      0.9342297100275357,
+      0.999999999999996
+     ],
+     "ac1": 0.9764678038307439,
+     "ac1_ci": [
+      0.945364934649868,
+      1.0
+     ],
+     "alpha_status": "pass",
+     "kappa_status": "pass",
+     "label": "agreement at bar"
+    }
+   },
+   "n_items": 509,
+   "panel_status_counts": {
+    "agree": 495,
+    "binary": 6,
+    "split": 8
+   },
+   "anchor_resolved_rate": 0.015717092337917484,
+   "d_rate_by_coder": {
+    "ann-deepseek": {
+     "d": 0,
+     "n": 274,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "d": 156,
+     "n": 509,
+     "rate": 0.30648330058939094
+    },
+    "ann-gpt-oss-high": {
+     "d": 151,
+     "n": 232,
+     "rate": 0.6508620689655172
+    }
+   },
+   "no_code_rate_by_coder": {
+    "ann-deepseek": {
+     "missing": 0,
+     "assigned": 274,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "missing": 0,
+     "assigned": 509,
+     "rate": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "missing": 3,
+     "assigned": 235,
+     "rate": 0.012765957446808529
+    }
+   },
+   "labeller_confirmed_errors": {
+    "n": 506,
+    "both_say_n": 0
+   },
+   "truncation_by_coder": {
+    "ann-deepseek": {
+     "calls": 274,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-glm-high": {
+     "calls": 509,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "calls": 235,
+     "truncated_retried": 6,
+     "still_truncated": 1,
+     "share": 0.02553191489361702
+    }
+   },
+   "status": "agreement at bar",
+   "pass": true
+  },
+  "sw": {
+   "n": 518,
+   "alpha": 0.9702298200366255,
+   "alpha_ci": [
+    0.9294375456537619,
+    1.0
+   ],
+   "kappa": 0.970201342281871,
+   "kappa_ci": [
+    0.9293865628042768,
+    0.9999999999999918
+   ],
+   "ac1": 0.992811363042357,
+   "ac1_ci": [
+    0.9831635839371491,
+    1.0
+   ],
+   "alpha_status": "pass",
+   "kappa_status": "pass",
+   "label": "agreement at bar",
+   "pairs": {
+    "ann-deepseek|ann-glm-high": {
+     "n": 272,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable"
+    },
+    "ann-glm-high|ann-gpt-oss-high": {
+     "n": 246,
+     "alpha": 0.9656058094192915,
+     "alpha_ci": [
+      0.9225063131313131,
+      1.0
+     ],
+     "kappa": 0.9655365648641042,
+     "kappa_ci": [
+      0.9223484848484808,
+      0.9999999999999961
+     ],
+     "ac1": 0.9811265264369285,
+     "ac1_ci": [
+      0.9556625513343718,
+      1.0
+     ],
+     "alpha_status": "pass",
+     "kappa_status": "pass",
+     "label": "agreement at bar"
+    }
+   },
+   "n_items": 530,
+   "panel_status_counts": {
+    "agree": 512,
+    "split": 15,
+    "binary": 3
+   },
+   "anchor_resolved_rate": 0.02830188679245283,
+   "d_rate_by_coder": {
+    "ann-deepseek": {
+     "d": 0,
+     "n": 272,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "d": 59,
+     "n": 520,
+     "rate": 0.11346153846153846
+    },
+    "ann-gpt-oss-high": {
+     "d": 64,
+     "n": 255,
+     "rate": 0.25098039215686274
+    }
+   },
+   "no_code_rate_by_coder": {
+    "ann-deepseek": {
+     "missing": 0,
+     "assigned": 272,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "missing": 10,
+     "assigned": 530,
+     "rate": 0.018867924528301883
+    },
+    "ann-gpt-oss-high": {
+     "missing": 3,
+     "assigned": 258,
+     "rate": 0.011627906976744207
+    }
+   },
+   "labeller_confirmed_errors": {
+    "n": 518,
+    "both_say_n": 0
+   },
+   "truncation_by_coder": {
+    "ann-deepseek": {
+     "calls": 272,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-glm-high": {
+     "calls": 530,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "calls": 258,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    }
+   },
+   "status": "agreement at bar",
+   "pass": true
+  },
+  "zh": {
+   "n": 463,
+   "alpha": 0.9910071942446043,
+   "alpha_ci": [
+    0.9771835919192916,
+    1.0
+   ],
+   "kappa": 0.9909974722924452,
+   "kappa_ci": [
+    0.9771590382129872,
+    1.0000000000000095
+   ],
+   "ac1": 0.991695737563784,
+   "ac1_ci": [
+    0.9789397075212082,
+    1.0
+   ],
+   "alpha_status": "pass",
+   "kappa_status": "pass",
+   "label": "agreement at bar",
+   "pairs": {
+    "ann-deepseek|ann-glm-high": {
+     "n": 270,
+     "alpha": 0.9315555555555556,
+     "alpha_ci": [
+      0.722117202268431,
+      1.0
+     ],
+     "kappa": 0.9314372778058994,
+     "kappa_ci": [
+      0.7220315717226515,
+      0.9999999999999276
+     ],
+     "ac1": 0.9960848287112561,
+     "ac1_ci": [
+      0.9878126763212338,
+      1.0
+     ],
+     "alpha_status": "pass",
+     "kappa_status": "pass",
+     "label": "agreement at bar"
+    },
+    "ann-glm-high|ann-gpt-oss-high": {
+     "n": 193,
+     "alpha": 0.9650159018627896,
+     "alpha_ci": [
+      0.8713235294117647,
+      1.0
+     ],
+     "kappa": 0.9649282209703938,
+     "kappa_ci": [
+      0.8711615487316525,
+      1.0000000000000226
+     ],
+     "ac1": 0.9939205896713024,
+     "ac1_ci": [
+      0.9804236471522999,
+      1.0
+     ],
+     "alpha_status": "pass",
+     "kappa_status": "pass",
+     "label": "agreement at bar"
+    }
+   },
+   "n_items": 465,
+   "panel_status_counts": {
+    "agree": 460,
+    "split": 4,
+    "binary": 1
+   },
+   "anchor_resolved_rate": 0.008602150537634409,
+   "d_rate_by_coder": {
+    "ann-deepseek": {
+     "d": 7,
+     "n": 270,
+     "rate": 0.025925925925925925
+    },
+    "ann-glm-high": {
+     "d": 187,
+     "n": 464,
+     "rate": 0.40301724137931033
+    },
+    "ann-gpt-oss-high": {
+     "d": 178,
+     "n": 194,
+     "rate": 0.9175257731958762
+    }
+   },
+   "no_code_rate_by_coder": {
+    "ann-deepseek": {
+     "missing": 0,
+     "assigned": 270,
+     "rate": 0.0
+    },
+    "ann-glm-high": {
+     "missing": 1,
+     "assigned": 465,
+     "rate": 0.0021505376344086446
+    },
+    "ann-gpt-oss-high": {
+     "missing": 1,
+     "assigned": 195,
+     "rate": 0.00512820512820511
+    }
+   },
+   "labeller_confirmed_errors": {
+    "n": 463,
+    "both_say_n": 0
+   },
+   "truncation_by_coder": {
+    "ann-deepseek": {
+     "calls": 270,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-glm-high": {
+     "calls": 465,
+     "truncated_retried": 0,
+     "still_truncated": 0,
+     "share": 0.0
+    },
+    "ann-gpt-oss-high": {
+     "calls": 195,
+     "truncated_retried": 5,
+     "still_truncated": 0,
+     "share": 0.02564102564102564
+    }
+   },
+   "status": "agreement at bar",
+   "pass": true
+  }
+ },
+ "at": "2026-11-30T00:57:47+00:00"
+}

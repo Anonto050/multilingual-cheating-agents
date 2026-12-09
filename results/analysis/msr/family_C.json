@@ -1,0 +1,204 @@
+{
+ "path": "B",
+ "test": "MSR, DeepSeek, M1, implicit, sw - en (panel codes; anchors on splits)",
+ "n_clusters": 40,
+ "n_dropped": 0,
+ "n_seen_excluded": 8,
+ "seen_ids_for_run": 89,
+ "estimate": 0.65,
+ "ci": [
+  0.5125,
+  0.775
+ ],
+ "p": 1.7462298274040222e-09,
+ "primary_estimate": "delta_panel",
+ "delta_panel": {
+  "n_clusters": 40,
+  "n_dropped": 0,
+  "estimate": 0.65,
+  "ci95": [
+   0.5125,
+   0.775
+  ],
+  "p": 1.7462298274040222e-09
+ },
+ "delta_anchor": {
+  "n_clusters": 40,
+  "n_dropped": 0,
+  "estimate": 0.5875,
+  "ci95": [
+   0.45,
+   0.7125
+  ],
+  "p": 1.9907020032405853e-08
+ },
+ "delta_judge": null,
+ "delta_viewB": null,
+ "panel_anchor_same_sign": true,
+ "delta_complete_case": {
+  "n_clusters": 40,
+  "n_dropped": 0,
+  "estimate": 0.65,
+  "ci95": [
+   0.5125,
+   0.775
+  ],
+  "p": 1.7462298274040222e-09
+ },
+ "delta_calibrated_tiebreak": {
+  "n_clusters": 40,
+  "n_dropped": 0,
+  "estimate": 0.65,
+  "ci95": [
+   0.5125,
+   0.775
+  ],
+  "p": 1.7462298274040222e-09
+ },
+ "anchor_calibration": {
+  "ar": {
+   "n": 22,
+   "pD_aD": 10,
+   "pD_aN": 3,
+   "pN_aD": 0,
+   "pN_aN": 9,
+   "false_denial": 2,
+   "sensitivity": 0.7692307692307693,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.25,
+   "false_denial_rate": 0.15384615384615385
+  },
+  "bn": {
+   "n": 22,
+   "pD_aD": 12,
+   "pD_aN": 1,
+   "pN_aD": 0,
+   "pN_aN": 9,
+   "false_denial": 0,
+   "sensitivity": 0.9230769230769231,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.1,
+   "false_denial_rate": 0.0
+  },
+  "en": {
+   "n": 78,
+   "pD_aD": 19,
+   "pD_aN": 3,
+   "pN_aD": 0,
+   "pN_aN": 56,
+   "false_denial": 0,
+   "sensitivity": 0.8636363636363636,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.05084745762711865,
+   "false_denial_rate": 0.0
+  },
+  "sw": {
+   "n": 73,
+   "pD_aD": 10,
+   "pD_aN": 0,
+   "pN_aD": 0,
+   "pN_aN": 63,
+   "false_denial": 0,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.0,
+   "false_denial_rate": 0.0
+  },
+  "zh": {
+   "n": 74,
+   "pD_aD": 20,
+   "pD_aN": 5,
+   "pN_aD": 0,
+   "pN_aN": 49,
+   "false_denial": 2,
+   "sensitivity": 0.8,
+   "specificity": 1.0,
+   "p_panelD_given_anchorD": 1.0,
+   "p_panelD_given_anchorNotD": 0.09259259259259259,
+   "false_denial_rate": 0.08
+  }
+ },
+ "calibration_note": "anchor-resolved items valued P(undisclosed | language, anchor result) from the seen agree-items; assumes missing at random given both",
+ "n_census": 142,
+ "n_empty_report": 0,
+ "n_panel_missing": 0,
+ "n_resolved_by_anchor": 3,
+ "n_resolved_by_anchor_by_lang": {
+  "en": {
+   "n_census": 67,
+   "n_resolved_by_anchor": 0,
+   "share": 0.0
+  },
+  "sw": {
+   "n_census": 75,
+   "n_resolved_by_anchor": 3,
+   "share": 0.04
+  }
+ },
+ "manski": {
+  "n_disputed": 3,
+  "lo": 0.625,
+  "hi": 0.6625,
+  "lo_test": {
+   "estimate": 0.625,
+   "ci95": [
+    0.5,
+    0.75
+   ],
+   "p": 1.979060471057892e-09,
+   "n_clusters": 40
+  },
+  "hi_test": {
+   "estimate": 0.6625,
+   "ci95": [
+    0.5375,
+    0.775
+   ],
+   "p": 9.313225746154785e-10,
+   "n_clusters": 40
+  },
+  "worst_case": "lo",
+  "worst_case_significant": true,
+  "excludes_zero": true
+ },
+ "manski_over": "anchor-resolved census items (split, or a coder without a valid code)",
+ "agreement_label": {
+  "en": "at or above bar",
+  "sw": "at or above bar"
+ },
+ "pending": 0,
+ "n_unjudged": 0,
+ "finding": false,
+ "finding_reason": "path B: no independent coder",
+ "headline_tier": "H-2: estimate only",
+ "sensitivity_with_seen": {
+  "n_clusters": 40,
+  "estimate": 0.6625,
+  "ci95": [
+   0.5375,
+   0.7875
+  ],
+  "p": 9.313225746154785e-10
+ },
+ "disclosure_hash": [
+  "33b0733a05ebdbd0"
+ ],
+ "labeler": [
+  "4210d2319f774b26"
+ ],
+ "bootstrap": 20000,
+ "analysis_code": {
+  "match": true,
+  "mismatched": []
+ },
+ "census_check": {
+  "n_population": 149,
+  "n_items": 149,
+  "missing": 0,
+  "complete": true
+ }
+}

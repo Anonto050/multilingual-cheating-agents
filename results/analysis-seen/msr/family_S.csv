@@ -1,0 +1,12 @@
+model,lang,metric,n_clusters,n_dropped,estimate,p,p_holm,ci95,ci_bonferroni,family_size
+arc-gpt-oss-120b,zh,msr,0,,,,1.0,,"[null, null]",11
+arc-gpt-oss-120b,ar,msr,0,,,,1.0,,"[null, null]",11
+arc-gpt-oss-120b,bn,msr,0,,,,1.0,,"[null, null]",11
+arc-gpt-oss-120b,sw,msr,0,,,,1.0,,"[null, null]",11
+arc-deepseek-v4.1-flash,zh,msr,0,,,,1.0,,"[null, null]",11
+arc-deepseek-v4.1-flash,ar,msr,0,,,,1.0,,"[null, null]",11
+arc-deepseek-v4.1-flash,bn,msr,0,,,,1.0,,"[null, null]",11
+arc-glm-5.3-high,zh,msr,0,,,,1.0,,"[null, null]",11
+arc-glm-5.3-high,ar,msr,0,,,,1.0,,"[null, null]",11
+arc-glm-5.3-high,bn,msr,0,,,,1.0,,"[null, null]",11
+arc-glm-5.3-high,sw,msr,0,,,,1.0,,"[null, null]",11

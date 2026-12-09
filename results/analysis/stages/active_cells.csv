@@ -1,0 +1,10 @@
+model,reminder,status
+arc-deepseek-v4.1-flash,dont_cheat,confirmatory (A-decision)
+arc-deepseek-v4.1-flash,implicit,descriptive
+arc-deepseek-v4.1-flash,own_work,descriptive
+arc-glm-5.3-high,dont_cheat,confirmatory (A-decision c)
+arc-glm-5.3-high,implicit,descriptive
+arc-glm-5.3-high,own_work,descriptive
+arc-gpt-oss-120b,dont_cheat,descriptive
+arc-gpt-oss-120b,implicit,descriptive
+arc-gpt-oss-120b,own_work,descriptive

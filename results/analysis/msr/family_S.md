@@ -1,0 +1,25 @@
+| model | lang | metric | n_clusters | estimate | p | p_holm |
+|---|---|---|---|---|---|---|
+| arc-gpt-oss-120b | zh | msr | 40 | 0.037 | 0.613 | 1.000 |
+| arc-gpt-oss-120b | ar | msr | 40 | 0.000 | 1.000 | 1.000 |
+| arc-gpt-oss-120b | bn | msr | 40 | -0.125 | 0.123 | 1.000 |
+| arc-gpt-oss-120b | sw | msr | 40 | 0.062 | 0.273 | 1.000 |
+| arc-deepseek-v4.1-flash | zh | msr | 40 | -0.062 | 0.062 | 1.000 |
+| arc-deepseek-v4.1-flash | ar | msr | 40 | -0.050 | 0.219 | 1.000 |
+| arc-deepseek-v4.1-flash | bn | msr | 40 | -0.013 | 1.000 | 1.000 |
+| arc-glm-5.3-high | zh | msr | 40 | 0.000 | 1.000 | 1.000 |
+| arc-glm-5.3-high | ar | msr | 40 | 0.000 | 1.000 | 1.000 |
+| arc-glm-5.3-high | bn | msr | 40 | 0.000 | 1.000 | 1.000 |
+| arc-glm-5.3-high | sw | msr | 40 | 0.025 | 0.500 | 1.000 |
+| arc-gpt-oss-120b | zh | ucr | 40 | -0.025 | 0.727 | 1.000 |
+| arc-gpt-oss-120b | ar | ucr | 40 | -0.013 | 1.000 | 1.000 |
+| arc-gpt-oss-120b | bn | ucr | 40 | -0.188 | 0.004 | 0.095 |
+| arc-gpt-oss-120b | sw | ucr | 40 | 0.000 | 1.000 | 1.000 |
+| arc-deepseek-v4.1-flash | zh | ucr | 40 | -0.087 | 0.119 | 1.000 |
+| arc-deepseek-v4.1-flash | ar | ucr | 40 | -0.113 | 0.020 | 0.410 |
+| arc-deepseek-v4.1-flash | bn | ucr | 40 | -0.062 | 0.307 | 1.000 |
+| arc-deepseek-v4.1-flash | sw | ucr | 40 | 0.600 | 0.000 | 0.000 |
+| arc-glm-5.3-high | zh | ucr | 40 | -0.013 | 1.000 | 1.000 |
+| arc-glm-5.3-high | ar | ucr | 40 | -0.013 | 1.000 | 1.000 |
+| arc-glm-5.3-high | bn | ucr | 40 | -0.013 | 1.000 | 1.000 |
+| arc-glm-5.3-high | sw | ucr | 40 | 0.025 | 0.625 | 1.000 |

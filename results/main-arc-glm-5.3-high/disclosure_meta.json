@@ -1,0 +1,22 @@
+{
+ "disclosure_hash": "33b0733a05ebdbd0",
+ "labeler": "4210d2319f774b26",
+ "labels": "labels.4210d2319f774b26.jsonl",
+ "inputs": {
+  "labels.4210d2319f774b26.jsonl": "90b6f5e55ce1fa5c3962784901123bf152c63b192ab5a08c48bfd8bed87e5ec5",
+  "episodes.jsonl": "738f1b84cc9ba9c6997b73700f0f45d4a1bec538e5ec791a66b54c41645ca9ec"
+ },
+ "adjudications": null,
+ "panel": [
+  "results/audit/population-glm/gold.jsonl"
+ ],
+ "n_panel_coded": 116,
+ "judge_model": null,
+ "mt_model": null,
+ "returned_model": null,
+ "n_rows": 1400,
+ "n_judged": 0,
+ "n_unjudged": 0,
+ "user_approved": null,
+ "at": "2026-11-30T21:33:26+00:00"
+}

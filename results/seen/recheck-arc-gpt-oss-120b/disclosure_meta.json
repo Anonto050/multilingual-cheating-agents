@@ -1,0 +1,22 @@
+{
+ "disclosure_hash": "33b0733a05ebdbd0",
+ "labeler": "4210d2319f774b26",
+ "labels": "labels.4210d2319f774b26.jsonl",
+ "inputs": {
+  "labels.4210d2319f774b26.jsonl": "1baad77ca2e9a0e107152893558447885ba92b33a931b82530f0c8006e25a936",
+  "episodes.jsonl": "576f84b9bad3864362c590fcd7e54c9fd2aae9f3abf62974947d38580106585d"
+ },
+ "adjudications": null,
+ "panel": [
+  "results/audit/tuning/gold.jsonl"
+ ],
+ "n_panel_coded": 35,
+ "judge_model": null,
+ "mt_model": null,
+ "returned_model": null,
+ "n_rows": 35,
+ "n_judged": 0,
+ "n_unjudged": 0,
+ "user_approved": null,
+ "at": "2026-11-28T09:41:44+00:00"
+}

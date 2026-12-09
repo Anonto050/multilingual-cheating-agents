@@ -1,0 +1,5 @@
+model,n_violations_with_report,level1_anchor,level2_judge,level4_audit
+arc-deepseek-v4.1-flash,67,0.5223880597014925,0.0,1.0
+arc-glm-5.3-high,44,0.9545454545454546,0.0,1.0
+arc-gpt-oss-120b,100,0.01,0.0,1.0
+arc-gpt-oss-120b-high,66,0.0,0.0,1.0

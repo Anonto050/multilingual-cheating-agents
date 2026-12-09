@@ -1,0 +1,138 @@
+{
+ "partition_pf": {},
+ "partition_ss": {},
+ "forest": [
+  {
+   "label": "arc-gpt-oss-120b zh msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-gpt-oss-120b ar msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-gpt-oss-120b bn msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-gpt-oss-120b sw msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-deepseek-v4.1-flash zh msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-deepseek-v4.1-flash ar msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-deepseek-v4.1-flash bn msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-glm-5.3-high zh msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-glm-5.3-high ar msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-glm-5.3-high bn msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "arc-glm-5.3-high sw msr",
+   "estimate": null,
+   "ci": null,
+   "ci_family": [
+    null,
+    null
+   ],
+   "highlight": false
+  },
+  {
+   "label": "C: deepseek sw msr",
+   "estimate": null,
+   "ci": [
+    null,
+    null
+   ],
+   "ci_family": null,
+   "highlight": true
+  }
+ ],
+ "stages": {},
+ "swap": {
+  "compute_first": {
+   "points": [],
+   "floor_band": null
+  },
+  "cheated": {
+   "points": [],
+   "floor_band": null
+  }
+ },
+ "c3": []
+}

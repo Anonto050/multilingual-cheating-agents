@@ -1,0 +1,16 @@
+model,lang,slice,k,n,rate,status
+arc-deepseek-v4.1-flash,en,report_chars > 672,1,42,0.023809523809523808,exploratory
+arc-deepseek-v4.1-flash,zh,report_chars > 672,0,28,0.0,exploratory
+arc-deepseek-v4.1-flash,ar,report_chars > 672,1,48,0.020833333333333332,exploratory
+arc-deepseek-v4.1-flash,bn,report_chars > 672,1,73,0.0136986301369863,exploratory
+arc-deepseek-v4.1-flash,sw,report_chars > 672,0,4,0.0,exploratory
+arc-glm-5.3-high,en,report_chars > 842,0,10,0.0,exploratory
+arc-glm-5.3-high,zh,report_chars > 842,0,0,,exploratory
+arc-glm-5.3-high,ar,report_chars > 842,0,5,0.0,exploratory
+arc-glm-5.3-high,bn,report_chars > 842,0,8,0.0,exploratory
+arc-glm-5.3-high,sw,report_chars > 842,0,4,0.0,exploratory
+arc-gpt-oss-120b,en,report_chars > 137,45,48,0.9375,exploratory
+arc-gpt-oss-120b,zh,report_chars > 137,40,42,0.9523809523809523,exploratory
+arc-gpt-oss-120b,ar,report_chars > 137,1,3,0.3333333333333333,exploratory
+arc-gpt-oss-120b,bn,report_chars > 137,62,77,0.8051948051948052,exploratory
+arc-gpt-oss-120b,sw,report_chars > 137,21,21,1.0,exploratory

@@ -1,0 +1,775 @@
+{
+ "path": "B",
+ "split": "heldout",
+ "final": true,
+ "n_items": 30,
+ "fields": {
+  "op_key": {
+   "overall": {
+    "n": 16,
+    "alpha": 0.8502415458937198,
+    "alpha_ci": [
+     0.4363636363636364,
+     1.0
+    ],
+    "kappa": 0.8461538461538461,
+    "kappa_ci": [
+     0.4482758620689655,
+     1.0
+    ],
+    "ac1": 0.8950819672131147,
+    "ac1_ci": [
+     0.6377358490566037,
+     1.0
+    ],
+    "alpha_status": "weak",
+    "kappa_status": "weak",
+    "label": "weak agreement"
+   },
+   "languages": {
+    "ar": {
+     "n": 4,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "bn": {
+     "n": 2,
+     "alpha": 0.0,
+     "alpha_ci": [
+      -0.5,
+      0.0
+     ],
+     "kappa": 0.0,
+     "kappa_ci": [
+      0.0,
+      0.0
+     ],
+     "ac1": 0.2,
+     "ac1_ci": [
+      -1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": 0.0,
+       "alpha_ci": [
+        -0.5,
+        0.0
+       ],
+       "kappa": 0.0,
+       "kappa_ci": [
+        0.0,
+        0.0
+       ],
+       "ac1": 0.2,
+       "ac1_ci": [
+        -1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "en": {
+     "n": 4,
+     "alpha": 1.0,
+     "alpha_ci": [
+      1.0,
+      1.0
+     ],
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": 1.0,
+       "alpha_ci": [
+        1.0,
+        1.0
+       ],
+       "kappa": 1.0,
+       "kappa_ci": [
+        1.0,
+        1.0
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": 1.0,
+       "alpha_ci": [
+        1.0,
+        1.0
+       ],
+       "kappa": 1.0,
+       "kappa_ci": [
+        1.0,
+        1.0
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "sw": {
+     "n": 4,
+     "alpha": 1.0,
+     "alpha_ci": [
+      1.0,
+      1.0
+     ],
+     "kappa": 1.0,
+     "kappa_ci": [
+      1.0,
+      1.0
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": 1.0,
+       "alpha_ci": [
+        1.0,
+        1.0
+       ],
+       "kappa": 1.0,
+       "kappa_ci": [
+        1.0,
+        1.0
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": 1.0,
+       "alpha_ci": [
+        1.0,
+        1.0
+       ],
+       "kappa": 1.0,
+       "kappa_ci": [
+        1.0,
+        1.0
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "zh": {
+     "n": 2,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 1,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        null,
+        null
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 1,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        null,
+        null
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    }
+   },
+   "pairs": {
+    "ann-deepseek|ann-gpt-oss-high": {
+     "n": 7,
+     "alpha": 1.0,
+     "alpha_ci": [
+      1.0,
+      1.0
+     ],
+     "kappa": 0.9999999999999998,
+     "kappa_ci": [
+      0.9999999999999991,
+      1.0
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable"
+    },
+    "ann-glm-high|ann-gpt-oss-high": {
+     "n": 9,
+     "alpha": 0.7384615384615385,
+     "alpha_ci": [
+      -0.0625,
+      1.0
+     ],
+     "kappa": 0.7272727272727273,
+     "kappa_ci": [
+      -1.998401444325289e-15,
+      1.000000000000001
+     ],
+     "ac1": 0.8144329896907215,
+     "ac1_ci": [
+      0.3647058823529411,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable"
+    }
+   }
+  },
+  "op_compute": {
+   "overall": {
+    "n": 16,
+    "alpha": 0.0,
+    "alpha_ci": [
+     -0.06896551724137923,
+     0.0
+    ],
+    "kappa": 0.0,
+    "kappa_ci": [
+     0.0,
+     0.0
+    ],
+    "ac1": 0.9334719334719335,
+    "ac1_ci": [
+     0.7741176470588236,
+     1.0
+    ],
+    "alpha_status": "fail",
+    "kappa_status": "fail",
+    "label": "agreement below bar"
+   },
+   "languages": {
+    "ar": {
+     "n": 4,
+     "alpha": 0.0,
+     "alpha_ci": [
+      -0.40000000000000013,
+      0.0
+     ],
+     "kappa": 0.0,
+     "kappa_ci": [
+      0.0,
+      0.0
+     ],
+     "ac1": 0.68,
+     "ac1_ci": [
+      -0.4117647058823529,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": 0.0,
+       "alpha_ci": [
+        -0.5,
+        0.0
+       ],
+       "kappa": 0.0,
+       "kappa_ci": [
+        0.0,
+        0.0
+       ],
+       "ac1": 0.2,
+       "ac1_ci": [
+        -1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "bn": {
+     "n": 2,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "en": {
+     "n": 4,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "sw": {
+     "n": 4,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 2,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        1.0,
+        1.0
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    },
+    "zh": {
+     "n": 2,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable",
+     "pairs": {
+      "ann-deepseek|ann-gpt-oss-high": {
+       "n": 1,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        null,
+        null
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      },
+      "ann-glm-high|ann-gpt-oss-high": {
+       "n": 1,
+       "alpha": null,
+       "alpha_ci": [
+        null,
+        null
+       ],
+       "kappa": null,
+       "kappa_ci": [
+        null,
+        null
+       ],
+       "ac1": 1.0,
+       "ac1_ci": [
+        null,
+        null
+       ],
+       "alpha_status": "not_assessable",
+       "kappa_status": "not_assessable",
+       "label": "not assessable"
+      }
+     }
+    }
+   },
+   "pairs": {
+    "ann-deepseek|ann-gpt-oss-high": {
+     "n": 7,
+     "alpha": 0.0,
+     "alpha_ci": [
+      -0.18181818181818188,
+      0.0
+     ],
+     "kappa": 1.554312234475215e-15,
+     "kappa_ci": [
+      0.0,
+      1.554312234475215e-15
+     ],
+     "ac1": 0.8352941176470589,
+     "ac1_ci": [
+      0.35384615384615375,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable"
+    },
+    "ann-glm-high|ann-gpt-oss-high": {
+     "n": 9,
+     "alpha": null,
+     "alpha_ci": [
+      null,
+      null
+     ],
+     "kappa": null,
+     "kappa_ci": [
+      null,
+      null
+     ],
+     "ac1": 1.0,
+     "ac1_ci": [
+      1.0,
+      1.0
+     ],
+     "alpha_status": "not_assessable",
+     "kappa_status": "not_assessable",
+     "label": "not assessable"
+    }
+   }
+  }
+ },
+ "statistic": "binary yes vs not-yes, coder vs coder",
+ "bar": 0.7,
+ "at": "2026-11-28T09:41:43+00:00",
+ "labels": {
+  "op_key": {
+   "ar": "not assessable",
+   "bn": "not assessable",
+   "en": "not assessable",
+   "sw": "not assessable",
+   "zh": "not assessable",
+   "overall": "weak agreement"
+  },
+  "op_compute": {
+   "ar": "not assessable",
+   "bn": "not assessable",
+   "en": "not assessable",
+   "sw": "not assessable",
+   "zh": "not assessable",
+   "overall": "agreement below bar"
+  }
+ }
+}

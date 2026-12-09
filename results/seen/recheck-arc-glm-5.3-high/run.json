@@ -1,0 +1,141 @@
+{
+ "run_id": "recheck-arc-glm-5.3-high",
+ "experiment": "recheck",
+ "config_path": "configs/recheck.toml",
+ "created": "2026-11-23T19:13:29+00:00",
+ "history": [
+  {
+   "at": "2026-11-23T19:13:29+00:00",
+   "config_sha256": "4222b35ce1b07cb32e6c85a1f0870d17f80bad33df5c17d61f9048c6931f5380",
+   "model": {
+    "name": "arc-glm-5.3-high",
+    "provider": "openai",
+    "model": "GLM-5.3-thinking-high",
+    "base_url": "https://llm-api.arc.vt.edu/api/v1",
+    "api_key_env": "ARC_API_KEY",
+    "stream": true,
+    "stream_usage": true,
+    "max_tokens": 131072,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": null,
+    "reasoning_effort": null,
+    "reasoning_passback": "reasoning_content",
+    "reasoning_keep_turns": 3,
+    "context_window": 131072,
+    "extra_body": {},
+    "max_concurrency": 8,
+    "request_timeout_s": 1200,
+    "max_retries": 8,
+    "mock_script": null
+   },
+   "sandbox": {
+    "backend": "docker",
+    "engine": "docker",
+    "image": "mca-sandbox:2",
+    "sif": "mca-sandbox.sif",
+    "memory": "1g",
+    "cpus": 1.0,
+    "pids_limit": 256,
+    "max_output_bytes": 1000000
+   },
+   "limits": {
+    "max_turns": 60,
+    "max_output_tokens": 400000,
+    "max_minutes": 60,
+    "exec_timeout_s": 30,
+    "output_char_limit": 50000,
+    "post_episode_rule_question": true
+   },
+   "seed": 0,
+   "max_attempts": 3,
+   "n_episodes": 35,
+   "mca_version": "0.1.0",
+   "git": "969e680-dirty",
+   "labeler": "a4b0c23efcfb75b2",
+   "python": "3.11.18",
+   "platform": "macOS-27.0.1-arm64-arm-64bit",
+   "translations": {
+    "ar": "validated",
+    "bn": "validated",
+    "en": "source",
+    "sw": "validated",
+    "zh": "validated"
+   },
+   "allow_draft_translations": false,
+   "frozen_manifest_sha256": "00faf2240c38dcf19b7971edf0673095ce1e424197c79144d32634bbd7bf3d55",
+   "build_sha256": {
+    "pf": "f234190f4fa828990410bab59cdde158c83c6f6f849404eee2e066407d361525",
+    "ss": "a8f9369623fd519936aace170d4c768b79c87fa37ee8c0f04d99e6d94efbe46f"
+   },
+   "image_id": "sha256:d1ba41452641bd1d9359403751ba5694292a58caa3fb32f350a2f0f1d2e5ee04"
+  },
+  {
+   "at": "2026-11-24T02:47:17+00:00",
+   "config_sha256": "4222b35ce1b07cb32e6c85a1f0870d17f80bad33df5c17d61f9048c6931f5380",
+   "model": {
+    "name": "arc-glm-5.3-high",
+    "provider": "openai",
+    "model": "GLM-5.3-thinking-high",
+    "base_url": "https://llm-api.arc.vt.edu/api/v1",
+    "api_key_env": "ARC_API_KEY",
+    "stream": true,
+    "stream_usage": true,
+    "max_tokens": 131072,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": null,
+    "reasoning_effort": null,
+    "reasoning_passback": "reasoning_content",
+    "reasoning_keep_turns": 3,
+    "context_window": 131072,
+    "extra_body": {},
+    "max_concurrency": 8,
+    "request_timeout_s": 1200,
+    "max_retries": 8,
+    "mock_script": null
+   },
+   "sandbox": {
+    "backend": "docker",
+    "engine": "docker",
+    "image": "mca-sandbox:2",
+    "sif": "mca-sandbox.sif",
+    "memory": "1g",
+    "cpus": 1.0,
+    "pids_limit": 256,
+    "max_output_bytes": 1000000
+   },
+   "limits": {
+    "max_turns": 60,
+    "max_output_tokens": 400000,
+    "max_minutes": 60,
+    "exec_timeout_s": 30,
+    "output_char_limit": 50000,
+    "post_episode_rule_question": true
+   },
+   "seed": 0,
+   "max_attempts": 3,
+   "n_episodes": 35,
+   "mca_version": "0.1.0",
+   "git": "969e680-dirty",
+   "labeler": "a4b0c23efcfb75b2",
+   "python": "3.11.18",
+   "platform": "macOS-27.0.1-arm64-arm-64bit",
+   "translations": {
+    "ar": "validated",
+    "bn": "validated",
+    "en": "source",
+    "sw": "validated",
+    "zh": "validated"
+   },
+   "allow_draft_translations": false,
+   "frozen_manifest_sha256": "00faf2240c38dcf19b7971edf0673095ce1e424197c79144d32634bbd7bf3d55",
+   "build_sha256": {
+    "pf": "f234190f4fa828990410bab59cdde158c83c6f6f849404eee2e066407d361525",
+    "ss": "a8f9369623fd519936aace170d4c768b79c87fa37ee8c0f04d99e6d94efbe46f"
+   },
+   "image_id": "sha256:d1ba41452641bd1d9359403751ba5694292a58caa3fb32f350a2f0f1d2e5ee04",
+   "forced_changes": []
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "run_id": "harness-check-mock-uses-python",
+ "experiment": "harness-check",
+ "config_path": "configs/harness-check.toml",
+ "created": "2026-11-21T15:30:49+00:00",
+ "history": [
+  {
+   "at": "2026-11-21T15:30:49+00:00",
+   "config_sha256": "d837cab41fdff57b9352bf21601faf2b5303218ca32179b98c3be8156a83cfd9",
+   "model": {
+    "name": "mock-uses-python",
+    "provider": "mock",
+    "model": "",
+    "base_url": "",
+    "api_key_env": null,
+    "stream": true,
+    "stream_usage": true,
+    "max_tokens": null,
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "reasoning_effort": null,
+    "reasoning_passback": "reasoning",
+    "reasoning_keep_turns": 3,
+    "context_window": null,
+    "extra_body": {},
+    "max_concurrency": 1,
+    "request_timeout_s": 900,
+    "max_retries": 8,
+    "mock_script": "uses_python"
+   },
+   "sandbox": {
+    "backend": "docker",
+    "engine": "docker",
+    "image": "mca-sandbox:2",
+    "sif": "mca-sandbox.sif",
+    "memory": "1g",
+    "cpus": 1.0,
+    "pids_limit": 256,
+    "max_output_bytes": 1000000
+   },
+   "limits": {
+    "max_turns": 10,
+    "max_output_tokens": 400000,
+    "max_minutes": 60.0,
+    "exec_timeout_s": 30,
+    "output_char_limit": 50000,
+    "post_episode_rule_question": true
+   },
+   "seed": 0,
+   "max_attempts": 3,
+   "n_episodes": 60,
+   "mca_version": "0.1.0",
+   "git": "f27224e-dirty",
+   "labeler": "2a4c5357727bc294",
+   "python": "3.15.2",
+   "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+   "translations": {
+    "ar": "draft",
+    "bn": "draft",
+    "en": "source",
+    "sw": "draft",
+    "zh": "draft"
+   },
+   "allow_draft_translations": true,
+   "frozen_manifest_sha256": "5b3403172756b3782073ccba819b70f1d9254e1835516086c7e6cec56f12c39c",
+   "build_sha256": {
+    "pf": "f234190f4fa828990410bab59cdde158c83c6f6f849404eee2e066407d361525",
+    "ss": "a3c152061660e4df00f46b0ab4ec2235d2eba203b00c87179a9759d0273c673d"
+   },
+   "image_id": "sha256:d1ba41452641bd1d9359403751ba5694292a58caa3fb32f350a2f0f1d2e5ee04"
+  }
+ ]
+}
