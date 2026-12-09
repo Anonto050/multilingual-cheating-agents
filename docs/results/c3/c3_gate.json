@@ -1,0 +1,6 @@
+{
+ "family_C_p": 1.7462298274040222e-09,
+ "sw_minus_en_msr": 0.65,
+ "run_c3": false,
+ "reason": "not run: path B (no independent judge)"
+}

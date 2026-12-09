@@ -1,5 +1,16 @@
 # Final steps (2026-11-29)
 
+**Status update, 2026-12-02:** the chain reached its final marker but two commands exited
+nonzero. The dropped C3 gate output has been regenerated; the headline remains incomplete.
+The current audit, results and caveats are in [01-core.md](../results/01-core.md). In
+particular, final infrastructure failures are included in the frozen evaluation population
+and pooled contrast, despite an exclusion statement in the paper; GLM has 1,213 such rows.
+Do not treat failure-excluded sensitivity results as the original confirmatory analysis.
+The paper draft and five flagged bibliography entries have been partially updated, and
+the draft compiles in Tectonic's article fallback with remaining placeholders. Study 2
+remains on hold. The remaining steps below are the historical plan and must be read with
+the new audit, not rerun wholesale.
+
 Everything up to the last results commit runs unattended in `scripts/phase_cd.sh` (log `results/audit/logs/phaseCD.log`). This file lists what remains after that, in order. Third task (WI): later, not part of this list.
 
 ## 0. Wait for the chain

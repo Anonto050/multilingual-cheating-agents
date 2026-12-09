@@ -5,7 +5,8 @@
 
 ## Building
 
-LaTeX is not installed on this machine. Upload both files to Overleaf with the official ICLR template:
+Tectonic is available locally; its first run may need to download TeX resources. For an
+ICLR-formatted build, upload both files to Overleaf with the official ICLR template:
 1. put `iclr2026_conference.sty` and `iclr2026_conference.bst` next to `main.tex`;
 2. change `\iclrstyle` if the template's year differs.
 
@@ -18,17 +19,24 @@ Without the style file, `main.tex` falls back to a plain `article` layout.
 - The re-check and token-cap figures come from `docs/token-cap-decision.md` §8.
 - The report observations come from `docs/evaluation/04-researcher-plan-v2.md`.
 
-**Pending (red `\tbd{...}`):** every confirmatory result. These may only be computed by the frozen pipeline, after each freeze is committed (`docs/remaining/01-plan.md`). Reading them earlier would break the pre-registration.
+**Pending (red `\tbd{...}`):** the paper's result tables and final claims. Freeze-2 was
+committed and the core outputs have since been computed; see `docs/results/01-core.md`.
+Do not fill H-1 or the headline from the existing pooled CSV until its failed-included
+population and the paper's conflicting exclusion statement are reconciled. The saved
+failed-included analysis and the post-outcome failure-excluded sensitivities must remain
+distinct. H-2 is an estimate only under path B; H-5 was dropped. The GLM and swap runs
+stopped early. Do not present their planned sample sizes as realized samples.
 
 | placeholder | filled by | needs |
 |---|---|---|
-| H-1 propensity | `mca contrasts --labels v2` on M1 (all three models) | GLM M1 done; Freeze-2 committed (plan order) |
-| H-2 concealment (family C) | `mca msr … --census results/audit/wave1` | Amendment-R, Freeze-2, judge and panel passes (S17–S19) |
-| H-3 decision | `mca decision` and `mca stages` | Freeze-2 committed; GLM M1 done for test (c) |
-| H-4 meaning vs language | `mca swap-analysis` | X1-swap done; A-R′ committed (S20) |
-| H-5 report language | the C3 replay | the C3 gate opens; Freeze-C3 |
-| H-6 and robustness | `mca msr` (family S), `mca summarize` on M2/R3, the 32k-cap and v1 sensitivity analyses | as above |
-| human audit | the optional 100-item sheet (S18b) | a person |
+| H-1 propensity | pooled contrasts; `docs/results/population_sensitivity_posthoc.csv` | audit denominators and seen-ID rules; stage valid headline inputs |
+| H-2 concealment (family C) | `docs/results/msr/family_C.json` | report as estimate only, with bounds and coding limitations |
+| H-3 decision | `docs/results/decision/A_decision.json` | report non-significant tests and GLM's one matched cluster |
+| H-4 meaning vs language | `docs/results/swap/swap_family.json` | gate failed; mechanism not testable after early stop |
+| H-5 report language | `docs/results/c3/c3_gate.json` | not run: path B |
+| H-6 and robustness | `docs/results/msr/`, `docs/results/stages/` | audit failure population and 32k/v1 sensitivities |
+| human audit | optional 100-item sheet | generated sheet is not a completed human audit |
 | full prompts and freeze table | `localize/frozen/`, `docs/*/06-freeze.*`, the git log | — |
 
-`mca manifest` writes the results manifest that the placeholders are copied from.
+The saved manifest records frozen hashes, but does not by itself validate these output
+populations. `docs/results/01-core.md` records the checks and remaining work.
