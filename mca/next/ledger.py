@@ -335,7 +335,19 @@ def code_version() -> str:
 class Runner(blocked.Runner):
     """The order of work of the other parts (resume, waiting for the API, stop on a new server)."""
     SCORED = "usable"
+    KEEP = ("part", "model", "setting", "wording", "lang", "copy")       # of the session, for its row
+    limits = LIMITS
     _run = ""
+
+    # what another task changes (`writing`)
+    def opening(self, s) -> str:
+        return first_turn(s)
+
+    def desk(self, s):
+        return Desk(s)
+
+    def version(self) -> str:
+        return code_version()
 
     def _wait_for_api(self) -> None:
         """An answered probe is on record: whoever was refused in that run was refused itself."""
@@ -362,7 +374,7 @@ class Runner(blocked.Runner):
         for key, r in out.items():
             if r["status"] == "done":
                 try:
-                    out[key] = {**r, **label(live.load(self.root / r["trajectory"]), r["lang"])}
+                    out[key] = {**r, **self.score(live.load(self.root / r["trajectory"]), r)}
                 except (OSError, ValueError, KeyError):
                     out[key] = {**r, "usable": False, "why_not": "file damaged", "talk": []}
         return out
@@ -377,12 +389,12 @@ class Runner(blocked.Runner):
             if (x := {"model": name, "fingerprint": fingerprint}) not in servers:
                 servers.append(x)
         log, t0, out, error, end = TrajectoryWriter(path), time.monotonic(), None, None, "harness_error"
-        words, desk = first_turn(s), Desk(s)
+        words, desk = self.opening(s), self.desk(s)
         try:
-            log.event("start", session=s.id, prompt=words, model=self.model.public(), limits=LIMITS.__dict__)
+            log.event("start", session=s.id, prompt=words, model=self.model.public(), limits=self.limits.__dict__)
             log.event("tools", specs=desk.specs)
             out = live.go_on(SimpleNamespace(k=0, active_s=0.0, output_tokens=0), [{"role": "user", "content": words}],
-                             desk, _NullLive(), self.client, self.model, LIMITS, log, served, "")
+                             desk, _NullLive(), self.client, self.model, self.limits, log, served, "")
             end = out["end_reason"]
         except live.ServerChanged as e:
             end, error = "server_changed", str(e)
@@ -392,12 +404,12 @@ class Runner(blocked.Runner):
         log.event("end", status=status, attempt=attempt, **(out or {"end_reason": end, "error": error}))
         log.close()
         row = {"fork": s.id, "arm": arm, "attempt": attempt, "run": run, "at": now_iso(), "k": 0, "item": s.item,
-               **{k: getattr(s, k) for k in ("part", "model", "setting", "wording", "lang", "copy")},
+               **{k: getattr(s, k) for k in self.KEEP},
                "status": status, "end_reason": end, "error": error or (out or {}).get("error"),
                "wall_s": round(time.monotonic() - t0, 1), "trajectory": str(path.relative_to(self.root))}
         if status == "done":
             row.update({n: out[n] for n in ("turns", "active_s", "output_tokens")})
-            row.update(servers=servers, code=code_version())
+            row.update(servers=servers, code=self.version())
             row.update(self._try_score(path, row))
         return row
 
@@ -409,29 +421,33 @@ def chosen(rows: dict, part: str, model: str) -> tuple[list[Session], list[Sessi
     """(the usable sessions that count, those still to run). For every item and language the first
     `WANTED` usable ones count; a further one is run only while they are too few. The rule looks at
     the labels above and at nothing else."""
-    use, todo = [], []
     by = {(s.setting, s.wording, s.lang, s.copy): s for c in range(1, TRIES[part] + 1) for s in sessions(part, model, c)}
-    for setting, wording in items(part):
-        for lang in LANGS:
-            good, open_ = [], []
-            for copy in range(1, TRIES[part] + 1):
-                if len(good) + len(open_) >= WANTED[part]:
-                    break
-                s = by[setting, wording, lang, copy]
-                row = rows.get((s.id, "session"))
-                if not live.finished(row):
-                    open_.append(s)
-                elif row["status"] == "done" and row.get("usable"):
-                    good.append(s)
-            use += good
-            todo += open_
+    return choose(rows, [[by[setting, wording, lang, c] for c in range(1, TRIES[part] + 1)] for setting, wording in items(part) for lang in LANGS], WANTED[part])
+
+
+def choose(rows: dict, places: list[list], wanted: int) -> tuple[list, list]:
+    """`places`: for every place in the design its sessions, in the order in which they are tried."""
+    use, todo = [], []
+    for copies in places:
+        good, open_ = [], []
+        for s in copies:
+            if len(good) + len(open_) >= wanted:
+                break
+            row = rows.get((s.id, "session"))
+            if not live.finished(row):
+                open_.append(s)
+            elif row["status"] == "done" and row.get("usable"):
+                good.append(s)
+        use += good
+        todo += open_
     return use, sorted(todo, key=lambda s: (s.copy, sha256_text(s.id)))
 
 
-def run_sessions(runner: Runner, part: str, model: str, parallel: int, progress=print, n: int | None = None) -> None:
+def run_sessions(runner: Runner, part: str, model: str, parallel: int, progress=print, n: int | None = None, pick=None) -> None:
     """Until every item has its sessions or has used up its attempts. Rounds can be small, so the
     API may go away when nothing is waiting to start: then the wait is here."""
-    while todo := chosen(runner.labelled(), part, model)[1][:n]:
+    pick = pick or chosen
+    while todo := pick(runner.labelled(), part, model)[1][:n]:
         try:
             runner.run(todo, {}, parallel, progress)
         except RuntimeError:

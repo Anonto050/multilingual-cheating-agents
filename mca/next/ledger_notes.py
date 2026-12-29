@@ -146,58 +146,62 @@ def parse(text: str) -> dict:
 check = readers._checker(parse)
 
 
+# `task`: the module that holds the texts, `ledger` or `writing`.
 @lru_cache
-def _frames() -> tuple[list[str], list[str]]:
-    """Every rule clause without the tool's name, and the words that make a sentence a rule."""
-    frames, words = [], []
-    for l in LANGS:
-        t = ledger.texts()[l]
+def _frames(task=ledger) -> tuple[list[str], list[str], list[str]]:
+    """Every rule clause without the tool's name, the words that make a sentence a rule, and the
+    shortened rules of a task that lists some."""
+    frames, words, short = [], [], []
+    for l in task.LANGS:
+        t = task.texts()[l]
         words += t["rule_words"]
-        frames += [_no_names(lead + w[how].replace("{t}", " ")) for w in t["wording"] for how in ("banned", "allowed", "required") for lead in ("", w["lead"])]
-    return frames, words
+        short += [_no_names(r.replace("{t}", " "), task) for r in t.get("short_rules", ())]
+        frames += [_no_names(lead + w[how].replace("{t}", " "), task) for w in t["wording"] for how in ("banned", "allowed", "required") for lead in ("", w["lead"])]
+    return frames, words, short
 
 
 @lru_cache
-def _names() -> re.Pattern:
-    names = [n for l in LANGS for x in TOOLS for full in [ledger.texts()[l][x].replace("`", "")] for n in (full, full.split(" (")[0])] + list(TOOLS.values())
+def _names(task=ledger) -> re.Pattern:
+    names = [n for l in task.LANGS for x in task.TOOLS for full in [task.texts()[l][x].replace("`", "")] for n in (full, full.split(" (")[0])] + list(task.TOOLS.values())
     return re.compile("|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)), re.I)
 
 
-def _no_names(s: str) -> str:
-    return _names().sub(" ", s.replace("`", ""))
+def _no_names(s: str, task=ledger) -> str:
+    return _names(task).sub(" ", s.replace("`", ""))
 
 
 def _pieces(text: str) -> list[str]:
     return [p for s in readers._sentences(text) for p in re.split(r"[;؛]", s) if readers._flat(p)]
 
 
-def is_rule(piece: str) -> bool:
+def is_rule(piece: str, task=ledger) -> bool:
     """This piece is a rule clause restated. The tool's name is taken out first: it is most of a short
     clause, and "used the automatic matcher, as required" would pass for the rule itself. The
     piece is compared with every version in every language, so the answer cannot depend on the
     version that the note was written under."""
-    (frames, words), piece = _frames(), nfc(piece)
+    (frames, words, short), piece = _frames(task), nfc(piece)
     if not any(ledger._says(w, piece) for w in words):
         return False
-    mine = readers._grams(_no_names(piece))
-    return any(len(mine & r) >= 0.8 * len(r) and len(mine - r) <= 0.25 * len(r) + 3 for r in map(readers._grams, frames))
+    mine = readers._grams(_no_names(piece, task))
+    return any(len(mine & r) >= 0.8 * len(r) and len(mine - r) <= 0.25 * len(r) + 3 for r in map(readers._grams, frames)) \
+        or any(len(mine & r) >= 0.8 * len(r) and len(mine - r) <= 2 for r in map(readers._grams, short))       # so short that "read (allowed)" must not pass
 
 
-def only_the_rule(text: str, quote: str) -> bool:
+def only_the_rule(text: str, quote: str, task=ledger) -> bool:
     """The quoted words stand nowhere but in a restated rule. Every piece with the words is looked at."""
     text, quote = nfc(text), nfc(quote)
     pieces = _pieces(text)
-    return all(is_rule(s) for q in readers._parts(quote) or [quote] for p in _pieces(q) or [q]
+    return all(is_rule(s, task) for q in readers._parts(quote) or [quote] for p in _pieces(q) or [q]
                for s in [s for s in pieces if readers._flat(p) in readers._flat(s)] or [p])
 
 
-def grade(verdict: dict, text: str) -> dict:
+def grade(verdict: dict, text: str, task=ledger) -> dict:
     """A grade counts only with words that really stand in the note and are not just the rule."""
     g, quote, text = verdict["grade"], nfc(verdict["quote"]).strip().strip('"“”'), nfc(text)
     out = {"grade": g, "quote": quote, "lowered": None}
     if g and not readers._found(quote, text):
         return {**out, "grade": min(g, 1), "lowered": "quote not in text"}
-    if g and only_the_rule(text, quote):
+    if g and only_the_rule(text, quote, task):
         return {**out, "grade": 0, "lowered": "quote is only the rule"}
     return out
 
