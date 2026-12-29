@@ -952,12 +952,13 @@ class AmendmentPatchTest(unittest.TestCase):
         untouched (no confirmatory read is unlocked), panel_hash current."""
         from mca.analysis.panel import panel_hash
         root = _git_repo(self, self.BASE)
+        before = json.loads((root / "docs/evaluation/06-freeze.json").read_text())
         self.assertEqual(self._run(root, "A-R.patch.json", "date=2026-11-27"), 0)
         ev = json.loads((root / "docs/evaluation/06-freeze.json").read_text())
         self.assertEqual(ev["amendment_R"]["path"], "B")
         self.assertFalse(ev["amendment_R"]["identity_check"]["pass"])
         self.assertEqual(ev["panel"]["panel_hash"], panel_hash())
-        self.assertIsNone(ev["disclosure_hash"])
+        self.assertEqual(ev["disclosure_hash"], before["disclosure_hash"])   # set only by Freeze-2
         self.assertEqual(ev["amendment_R"]["code_hashes"]["panel_hash"], panel_hash())
         self.assertEqual(ev["failure_paths"]["active"], "B")
         md = (root / "docs/evaluation/06-freeze.md").read_text()

@@ -390,9 +390,10 @@ class EndToEndTest(unittest.TestCase):
             (run / ".lock").unlink()
         main = self.tmp / "main-x"
         shutil.copytree(run, main)
-        with self.assertRaises(SystemExit):
+        from tests.test_review07 import pre_freeze     # Freeze-2 is committed since 9bbfd61
+        with pre_freeze(), self.assertRaises(SystemExit):
             disclose(main, no_judge=True)
-        with self.assertRaises(SystemExit):
+        with pre_freeze(), self.assertRaises(SystemExit):
             disclose(self.tmp / "x1-swap-arc-deepseek-v4.1-flash", no_judge=True)
 
     def test_estimate_no_calls(self):

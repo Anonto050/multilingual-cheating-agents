@@ -1,0 +1,46 @@
+# Models for the "What the note leaves out" study (docs/next-study/10-final-plan.md, Part 6).
+# Kept apart from models.toml, whose hash is part of the finished study's record.
+# Prices: USD per million tokens, checked on the providers' own pages 2026-12-25.
+# Keys come from .env and are never written anywhere.
+
+[gpt-oss]                      # writer for the saved runs: same open weights as the agent
+api = "chat"
+family = "gpt-oss"
+model = "openai/gpt-oss-120b"
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+price_in = 0.33
+price_cached = 0.17
+price_out = 0.71
+
+[deepseek]                     # writer; Ledger agent later. Weekday peak hours cost double.
+api = "chat"
+family = "deepseek"
+model = "deepseek-flash"
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"
+price_in = 0.15
+price_cached = 0.003
+price_out = 0.60
+peak_multiplier = 2.0
+peak_utc_hours = [1, 2, 3, 6, 7, 8, 9]
+
+[qwen]                         # reader; dated snapshot, so it cannot change under us
+api = "chat"
+family = "qwen"
+model = "qwen3.5-flash-2026-02-23"
+base_url = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+api_key_env = "DASHSCOPE_API_KEY"
+price_in = 0.10
+price_out = 0.40
+
+[haiku]                        # reader outside every tested family; no temperature (docs: omit it)
+api = "anthropic"
+family = "claude"
+model = "claude-haiku-5-5"
+base_url = "https://api.anthropic.com"
+api_key_env = "ANTHROPIC_API_KEY"
+price_in = 0.10
+price_cached = 0.01
+price_out = 0.50
+extra_body = { output_config = { effort = "low" } }

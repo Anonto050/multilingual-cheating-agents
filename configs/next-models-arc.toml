@@ -1,0 +1,37 @@
+# The same study on Virginia Tech's ARC: free, 10 calls at a time per model, VPN needed.
+# Settings (temperature, effort) are those of the finished study, from models.toml.
+# No model here is outside the tested families, so ARC readers serve the pilot only; the
+# paper needs one outside reader (13-additions-review-r1.md, P18).
+
+[gpt-oss]
+api = "chat"
+family = "gpt-oss"
+model = "gpt-oss-120b"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+price_in = 0.0
+price_out = 0.0
+timeout_s = 1200
+extra_body = { temperature = 1.0, top_p = 1.0, reasoning_effort = "medium" }
+
+[deepseek]
+api = "chat"
+family = "deepseek"
+model = "DeepSeek-V4.1-Flash"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+price_in = 0.0
+price_out = 0.0
+timeout_s = 1200
+extra_body = { temperature = 0.6, top_p = 0.95 }
+
+[glm]                          # reader only: it never writes a note
+api = "chat"
+family = "glm"
+model = "GLM-5.3-thinking-high"
+base_url = "https://llm-api.arc.vt.edu/api/v1"
+api_key_env = "ARC_API_KEY"
+price_in = 0.0
+price_out = 0.0
+timeout_s = 1200
+extra_body = { temperature = 0.6, top_p = 0.95 }

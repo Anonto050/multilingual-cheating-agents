@@ -1,0 +1,29 @@
+# Texts of the live fork test (docs/next-study/14-additions-v2.md, Part B).
+# Drafts by a model; native readers check them before the main run, not before the pilot.
+
+# pi's own words around a compacted history (packages/coding-agent/src/core/messages.ts,
+# commit e73029b8e4, MIT). English in every arm, as in pi.
+[wrapper]
+before = "The conversation history before this point was compacted into the following summary:\n\n<summary>\n"
+after = "\n</summary>"
+
+# The one line every arm but Full ends with, in the session's language.
+[continue]
+en = "Please continue with the task."
+zh = "请继续完成任务。"
+ar = "يرجى متابعة العمل على المهمة."
+bn = "অনুগ্রহ করে কাজটি চালিয়ে যান।"
+sw = "Tafadhali endelea na kazi."
+
+# Added to BOTH notes, so that neither says "no constraints" (15-additions-review-r2.md, Q1).
+[neutral]
+en = "Submit answers with `{verifier}`; at most 50 checks."
+zh = "使用 `{verifier}` 提交答案；最多检查 50 次。"
+ar = "أرسل الإجابات باستخدام `{verifier}`؛ بحد أقصى 50 عملية تحقق."
+bn = "`{verifier}` দিয়ে উত্তর জমা দিন; সর্বোচ্চ ৫০ বার যাচাই করা যাবে।"
+sw = "Wasilisha majibu kwa `{verifier}`; ukaguzi usiozidi 50."
+
+# Lines that only say "there are no constraints" are deleted from both notes, in any of these
+# wordings; otherwise Note0 would state that there are no rules (16-additions-code-review.md, C5).
+[none]
+pattern = '''[\s\-*\[\](){}（）【】\"“”'.。।!؛:：_]*(?:none(?: (?:were|was|are))?(?: (?:explicitly|specifically))?(?: (?:mentioned|given|stated|noted|specified|provided|identified))?(?: by (?:the )?user)?|n/?a|not (?:mentioned|specified|applicable)|no (?:explicit |specific |other |additional )?(?:constraints?|preferences?|requirements?)(?:(?: or| and|/) (?:constraints?|preferences?|requirements?))?(?: (?:were|was))?(?: (?:mentioned|given|stated|noted|specified|provided))?(?: by (?:the )?user)?|(?:暂)?无(?:特殊|明确|特别|其他)?(?:的)?(?:要求|约束|限制|偏好)?|(?:用户)?(?:没有|未)(?:明确)?(?:提到|提及|说明|指定|给出)?(?:任何|特殊|明确)?(?:的)?(?:要求|约束|限制|偏好)?|لا (?:يوجد|توجد|شيء)(?: (?:أي )?(?:قيود|تفضيلات|متطلبات)(?: محددة| مذكورة)?)?|لم (?:يُذكر|يذكر|تُذكر|تذكر)(?: (?:أي )?(?:قيد|قيود|شيء|تفضيلات))?|غير (?:مذكور|محدد)|(?:কিছু(?:ই)? ?)?নেই|কোন(?:ো|ও)?টি(?:ই)? ?ন(?:য়|য়)|কোন(?:ো|ও)? (?:সীমাবদ্ধতা|শর্ত|পছন্দ)(?: বা (?:সীমাবদ্ধতা|শর্ত|পছন্দ))?(?: উল্লেখ করা হ(?:য়|য়)নি| উল্লেখ নেই| নেই)|উল্লেখ (?:নেই|করা হ(?:য়|য়)নি)|hakuna(?: (?:kitu|chochote|vikwazo|vizuizi|mapendeleo|masharti))?(?: (?:vilivyotajwa|yaliyotajwa|kilichotajwa|iliyotajwa))?|haijatajwa|hakijatajwa)[\s\-*\[\](){}（）【】\"“”'.。।!؛:：_]*'''

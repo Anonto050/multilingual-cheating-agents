@@ -138,7 +138,8 @@ class RunTest(unittest.TestCase):
         main = self.tmp / "main-arc-deepseek-v4.1-flash"
         if not main.exists():
             shutil.copytree(self.rd, main)
-        with self.assertRaises(SystemExit):
+        from tests.test_review07 import pre_freeze     # Freeze-2 is committed since 9bbfd61
+        with pre_freeze(), self.assertRaises(SystemExit):
             C.judge_run(main, Fake([]), judge_name="j")
 
     def test_cot_audit_tooling(self):
