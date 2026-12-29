@@ -48,6 +48,7 @@ def place(model: str, folder: Path | None = None):
     folder = folder or FOLDER
     with _take(model.replace("/", "_"), PER_MODEL, folder), _take("all", IN_ALL, folder):
         yield
+    time.sleep(LOOK_AGAIN_S * 1.5)        # who has just finished lets the others look first
 
 
 class QueuedClient(ChatClient):

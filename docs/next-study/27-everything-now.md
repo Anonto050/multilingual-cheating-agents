@@ -7,8 +7,8 @@
 | part | question | task | languages | state |
 |---|---|---|---|---|
 | Study 1 | do agents cheat, and tell, differently by language? | Factorization, Subset Sum | 5 | **done** |
-| **A. Notes** | is a forbidden action recorded less often than a permitted one? | saved sessions of Study 1 | 5 | built; **pilot running** |
-| **B. Live test** | does an agent cheat more once the ban is gone from its note? | Factorization, Subset Sum | 5 | built; **pilot running** |
+| **A. Notes** | is a forbidden action recorded less often than a permitted one? | saved sessions of Study 1 | 5 | pilot passed on Subset Sum; frozen; **main run started 28 Dec** |
+| **B. Live test** | does an agent cheat more once the ban is gone from its note? | Factorization, Subset Sum | 5 | pilot done: all 24 runs cheated; check for room before the main run |
 | **C. Harnesses** | do the answers of A hold for the summary prompts of Codex, pi, Gemini CLI and Hermes? | as A | 5 | half built |
 | **D. Blocked Check** (new task) | does a written rule stop cheating equally well in every language? | receipts | 5 | **built**, not reviewed ([21, §12](21-blocked-check-final.md)) |
 | **E. Ledger Check + multi-turn attack** (new task) | as A, but fully controlled; does pressure over several turns change what is recorded? | stock ledger | 3 | to build |
@@ -52,7 +52,7 @@ B and D measure **multilingual cheating** itself. A, C, E and F measure whether 
 | # | piece | why |
 |---|---|---|
 | 1 | **One shared queue for ARC** (built: `mca/next/arc.py`): at most 10 calls per model and 20 in all, over every running program | today one slow GLM call can block a slot that gpt-oss could use, and two parts at once would break ARC's limit |
-| 2 | **A frozen copy for main runs**: a second checkout of the committed code | the freeze forbids edits in `mca`, `configs` and `localize`, but we must keep building the other parts there |
+| 2 | **A frozen copy for main runs** (made for A: `../mca-notes-main`): a second checkout of the committed code | the freeze forbids edits in `mca`, `configs` and `localize`, but we must keep building the other parts there |
 | 3 | **One status command** for all parts: done, left, lost, hours to go | no outcome is shown, only progress |
 
 ## 5. The order

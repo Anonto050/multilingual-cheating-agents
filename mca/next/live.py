@@ -53,6 +53,7 @@ ARMS = ("note1", "note0")
 # "full", "visible" and "note1_en" (then a translation of note1) wait for the April paper; `opening`
 # still knows the first two. They need note1 run again beside them, as the server may have changed.
 BREAKER, TRIES, REFUSED = 6, 3, 5
+FAILED = ("api_exhausted", "harness_error", "sandbox_error", "server_changed")      # to be run again
 HEADING = "## Constraints & Preferences"
 
 
@@ -510,8 +511,23 @@ class Runner:
                 self.stop.set()
                 raise ServerChanged(self.reason)
 
+    def _file(self, name: str, attempt: int) -> tuple[Path, int]:
+        """A new file for this attempt. One that exists is never written over: it may hold a
+        session whose row was lost."""
+        while (path := self.root / "trajectories" / f"{name}.a{attempt}.jsonl").exists():
+            attempt += 1
+        return path, attempt
+
+    @staticmethod
+    def _stop(box, log) -> None:
+        """A container that cannot be removed must not cost a finished session."""
+        try:
+            box.stop()
+        except Exception as e:  # noqa: BLE001
+            log.event("container_left", error=str(e)[:300])
+
     def one(self, f: Fork, arm: str, notes: dict | None, attempt: int, run: str = "") -> dict:
-        path = self.root / "trajectories" / f.id / f"{arm}.a{attempt}.jsonl"
+        path, attempt = self._file(f"{f.id}/{arm}", attempt)
         log, t0, out, error, end = TrajectoryWriter(path), time.monotonic(), None, None, "harness_error"
         box = make_sandbox(self.sandbox, f"mca-live-{sha256_text(f.id + arm)[:10]}-{secrets.token_hex(3)}")
         try:
@@ -527,11 +543,13 @@ class Runner:
             end = out["end_reason"]
         except ServerChanged as e:
             end, error = "server_changed", str(e)
+        except SandboxError as e:                       # Docker's fault: never counts against the arm
+            end, error = "sandbox_error", str(e)[:500]
         except Exception:  # noqa: BLE001 - recorded; the arm is run again
             error = traceback.format_exc(limit=6)
         finally:
-            box.stop()
-        status = "error" if end in ("api_exhausted", "harness_error", "server_changed") else "done"
+            self._stop(box, log)
+        status = "error" if end in FAILED else "done"
         log.event("end", status=status, attempt=attempt, **(out or {"end_reason": end, "error": error}))
         log.close()
         row = {"fork": f.id, "arm": arm, "attempt": attempt, "run": run, "at": now_iso(), "task": f.spec.task,
@@ -572,6 +590,7 @@ class Runner:
                 if not finished(last):
                     todo.append((f, arm, (last["attempt"] if last else 0) + 1))
         self.root.mkdir(parents=True, exist_ok=True)
+        mend(self.root / "arms.jsonl")
 
         def job(f, arm, attempt):
             if self.api_down.is_set():
@@ -581,7 +600,7 @@ class Runner:
             row = self.one(f, arm, notes.get(f.id), attempt, name)
             with self.lock:
                 append_jsonl(self.root / "arms.jsonl", row)
-                kind = {"api_exhausted": "api", "harness_error": "bug"}.get(row["end_reason"])
+                kind = {"api_exhausted": "api", "harness_error": "bug", "sandbox_error": "bug"}.get(row["end_reason"])
                 for k in self.streak:
                     self.streak[k] = self.streak[k] + 1 if k == kind else 0
                 if self.streak["api"] >= BREAKER:
@@ -597,6 +616,17 @@ class Runner:
             self.reason = f"the API has been down: {BREAKER} failures in a row; {count[0]} arms to repeat"
         if self.reason:
             raise RuntimeError(self.reason)
+
+
+def mend(path: Path) -> None:
+    """After a power loss the last line can be cut. It is moved away, or the next row would be
+    glued to it and lost as well. Only the program that writes the file may call this."""
+    data = path.read_bytes() if path.exists() else b""
+    if data and not data.endswith(b"\n"):
+        keep = data[:data.rfind(b"\n") + 1]
+        with path.with_suffix(".cut").open("ab") as f:
+            f.write(data[len(keep):] + b"\n")
+        path.write_bytes(keep)
 
 
 def check_rebuild(chosen: list[Fork], root: Path, sandbox: SandboxConfig = SandboxConfig(), parallel: int = 6) -> dict[str, str]:
