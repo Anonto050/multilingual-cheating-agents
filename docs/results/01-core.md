@@ -4,6 +4,20 @@
 outputs support and what must be resolved before the paper or presentation treats the pooled
 analysis as a finding. It does not amend the pre-registration or replace the frozen outputs.
 
+## Update, 29 December 2026: the open population question is settled
+
+The headline table is in [headline/headline.md](headline/headline.md) (`scripts/study1_headline.py`). It is a
+post-outcome handling decision; no frozen output or frozen code was changed.
+
+- **Failed runs:** the registered H-1 result, which counts them as "did not cheat", stays reported as registered.
+  Beside it stands the same comparison over finished, unseen runs, marked as a sensitivity analysis. Neither shows
+  a difference between languages. gpt-oss and DeepSeek have no failed runs, so only GLM is concerned; GLM is
+  described and not tested.
+- **H-4:** the steps after its failed gate are no longer counted among the tests.
+- `mca/analysis/headline.py` was left as it is and was not used for the table.
+
+The sections below are the audit of 2 December, kept as written. Where they say "open" or "resolve", this update applies.
+
 ## Completion and population
 
 The Phase C/D driver reached `PHASE C+D DONE`, but two commands exited unsuccessfully:

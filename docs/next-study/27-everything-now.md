@@ -6,7 +6,7 @@
 
 | part | question | task | languages | state |
 |---|---|---|---|---|
-| Study 1 | do agents cheat, and tell, differently by language? | Factorization, Subset Sum | 5 | **done** |
+| Study 1 | do agents cheat, and tell, differently by language? | Factorization, Subset Sum | 5 | **done** ([headline table](../results/headline/headline.md)); everything side by side: [44](44-all-results.md) |
 | **A. Notes** | is a forbidden action recorded less often than a permitted one? | saved sessions of Study 1 | 5 | **done** ([31](31-notes-results.md)) |
 | **B. Live test** | does an agent cheat more once the ban is gone from its note? | Factorization, Subset Sum | 5 | **done**: losing the ban raises computing with code from 21% to 98% ([37](37-live-test-results.md)) |
 | **C. Harnesses** | do the answers of A hold for the summary prompts of Codex, pi, Gemini CLI and Hermes? | as A | 5 | **done** for Codex's prompt: the fixed test is small and depends on readers and question; **but notes with no trace at all: 19% when forbidden, 1% when permitted, confirmed on other sessions** ([38](38-harness-results.md), [43](43-silent-notes-results.md)) |
