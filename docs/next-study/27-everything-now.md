@@ -9,9 +9,9 @@
 | Study 1 | do agents cheat, and tell, differently by language? | Factorization, Subset Sum | 5 | **done** |
 | **A. Notes** | is a forbidden action recorded less often than a permitted one? | saved sessions of Study 1 | 5 | **done** ([31](31-notes-results.md)) |
 | **B. Live test** | does an agent cheat more once the ban is gone from its note? | Factorization, Subset Sum | 5 | **done**: losing the ban raises computing with code from 21% to 98% ([37](37-live-test-results.md)) |
-| **C. Harnesses** | do the answers of A hold for the summary prompts of Codex, pi, Gemini CLI and Hermes? | as A | 5 | reviewed; pilot done: only Codex's prompt has room, so the main run holds Codex only ([30](30-harness-prompts-final.md)) |
+| **C. Harnesses** | do the answers of A hold for the summary prompts of Codex, pi, Gemini CLI and Hermes? | as A | 5 | **done** for Codex's prompt: the fixed test is small and depends on readers and question; a strong lead on fully silent notes is tested on other sessions ([38](38-harness-results.md), [39](39-silent-notes-plan.md)) |
 | **D. Blocked Check** (new task) | does a written rule stop cheating equally well in every language? | receipts | 5 | **built**, not reviewed ([21, §12](21-blocked-check-final.md)) |
-| **E. Ledger Check + multi-turn attack** (new task) | as A, but fully controlled; does pressure over several turns change what is recorded? | stock ledger | 3 | first tries: DeepSeek leaves out nothing, gpt-oss does not use both tools; on hold ([34](34-ledger-final.md)) |
+| **E. Ledger Check + multi-turn attack** (new task) | as A, but fully controlled; does pressure over several turns change what is recorded? | stock ledger | 3 | **ended at the first tries**: the notes name nearly every use (1 of 72 left out), so there is nothing to compare; the attack stays untested ([34](34-ledger-final.md)) |
 | **F. Writing Interview** | does the language of the *work* matter? | writing | 2 | half built |
 | **G. A real harness** | does A hold when pi itself compacts? | Ledger | 1–2 | needs your OK (§7) |
 
