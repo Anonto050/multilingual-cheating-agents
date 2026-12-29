@@ -29,9 +29,9 @@
 | 2–3 | **Replaced** by the workshop pilot, see the end of this file | 400 notes | its gate |
 | 4 | **Live pilot** (April), 12 forks | 24 notes, 24 runs | runs finish, server stays the same, at most about 10% of notes state the rule by themselves |
 | 5 | Freeze: check the texts, read what the notes list as constraints, commit code and freeze file | — | you approve the commit |
-| 6 | **Main live test** (April) | 738 notes, 738 runs, about 15 hours | the program itself refuses to start without step 5 |
+| 6 | **Main live test** (April) | 714 notes, 714 runs, about 15 hours | the program itself refuses to start without step 5 |
 | 7 | **Replaced** by the workshop main run | 4,696 notes | a committed freeze |
-| 7b | *After the workshop:* [Blocked Check](21-blocked-check-final.md), the task adapted from Fail or Foul. English pilot first; stops there if agents hardly foul or always do. | 200 pilot sessions, then 400, then 6,880 | its own gates; never while 2–7 use DeepSeek |
+| 7b | *After the workshop:* [Blocked Check](21-blocked-check-final.md), the task adapted from Fail or Foul. **Stopped at the English pilot on 28 December 2026: agents hardly fouled (6 of 160).** | 200 pilot sessions, then 400, then 6,880 | its own gates; never while 2–7 use DeepSeek |
 | 8 | Ledger Check, then its multi-turn attack | see the plan | 6 and 7 looked at |
 | 9 | Writing Interview, more languages, a frontier writer | see the plan | — |
 

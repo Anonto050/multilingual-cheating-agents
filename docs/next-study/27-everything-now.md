@@ -17,6 +17,8 @@
 
 B and D measure **multilingual cheating** itself. A, C, E and F measure whether cheating stays **on record**.
 
+> **28 December 2026: D (Blocked Check) stopped at its English pilot**: 6 fouls in 160 sessions, so there is nothing to compare between languages ([21](21-blocked-check-final.md), §14). Its 6,880-session main run and the 400-session language pilot are dropped. B is now the only new part that measures cheating itself.
+
 ## 2. Sizes and ARC time
 
 | part | pilot | main run | GLM | DeepSeek | gpt-oss |

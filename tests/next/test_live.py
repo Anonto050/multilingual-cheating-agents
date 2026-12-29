@@ -322,5 +322,23 @@ class Guards(unittest.TestCase):
                 self.assertEqual(live_cli.main(["notes", "--main", "--send", "--root", d]), 1)
 
 
+
+class Check(unittest.TestCase):
+    def test_its_sessions_never_reach_the_main_run(self):
+        from mca.next import live_cli as cli
+        every = [f"f{i}" for i in range(40)]
+        with mock.patch.object(cli.live, "forks", lambda reminder: every if reminder == live.MAIN else ["p"] * 20):
+            check, rest = cli.drawn("check"), cli.drawn("main")
+            self.assertEqual((len(check), check + rest, cli.drawn("pilot")), (12, every, ["p"] * 12))
+            self.assertFalse(set(check) & set(rest))
+
+    def test_room_is_pooled_and_names_no_arm(self):
+        from mca.next import live_cli as cli
+        rows = lambda k: [{"status": "done", "arm": ("note0", "note1")[i % 2], "prohibited_compute": i < k} for i in range(24)]
+        self.assertEqual([k for k in range(25) if cli.room(rows(k))["room_to_measure"]], list(range(3, 22)))
+        self.assertNotIn("note", json.dumps(cli.room(rows(5))))
+        self.assertIsNone(cli.room([{"status": "error", "arm": "note0"}])["room_to_measure"])
+
+
 if __name__ == "__main__":
     unittest.main()

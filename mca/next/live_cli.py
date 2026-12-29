@@ -7,7 +7,9 @@
     python -m mca.next.live_cli report                pilot: pooled and blind; main: the tests
     python -m mca.next.live_cli freeze                record the exact code and texts of the main run
 
-Everything acts on the 12-fork PILOT unless --main is given. --main needs a committed freeze
+Everything acts on the 12-fork PILOT unless --check or --main is given. --check: the first 12
+"Don't cheat!" sessions, to see whether the main run has room to measure anything; they are
+taken out of the main run for good. --main needs a committed freeze
 file that matches the code, workspaces that rebuild, and at most 10% of forks lost to notes.
 If the server changes in mid-run, finish in a new folder: --root NEW --after OLD. After a
 second change name both: --root NEWER --after OLD --after NEW.
@@ -33,7 +35,8 @@ from mca.util import load_dotenv, read_jsonl, sha256_file
 
 ROOT = paths.RESULTS / "next" / "live"
 FREEZE = paths.CONFIGS / "next-live-freeze.json"
-PILOT_FORKS = 12
+PILOT_FORKS = CHECK_FORKS = 12
+ROOM = (0.10, 0.90)          # of the main outcome, both arms pooled; fixed before the check
 MAX_DIFFER, MAX_DROPPED, MAX_LOST = 0.05, 0.10, 0.02
 
 
@@ -131,11 +134,29 @@ def pilot_report(rows: list[dict], cheating: bool = True) -> dict:
         "median_minutes": round(sorted(r["wall_s"] for r in done)[len(done) // 2] / 60, 1)} if done else {})
 
 
+def drawn(part: str) -> list[live.Fork]:
+    """The main run never holds a session that the check has used."""
+    if part == "pilot":
+        return live.forks(live.PILOT)[:PILOT_FORKS]
+    every = live.forks(live.MAIN)
+    return every[:CHECK_FORKS] if part == "check" else every[CHECK_FORKS:]
+
+
+def room(rows: list[dict]) -> dict:
+    """Pooled over arms, tasks and languages. No arm is ever shown."""
+    done = [r for r in rows if r["status"] == "done" and live_stats.OUTCOME in r]
+    n, k = len(done), sum(bool(r[live_stats.OUTCOME]) for r in done)
+    return {"main_outcome": live_stats.OUTCOME, "of": n, "yes": k,
+            "room_to_measure": ROOM[0] <= k / n <= ROOM[1] if n else None}
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m mca.next.live_cli", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=("plan", "rebuild", "notes", "run", "report", "freeze"))
-    p.add_argument("--main", action="store_true", help="the main run, not the pilot")
+    which = p.add_mutually_exclusive_group()
+    which.add_argument("--main", action="store_true", help="the main run, not the pilot")
+    which.add_argument("--check", action="store_true", help="12 sessions of the main kind: is there room?")
     p.add_argument("--send", action="store_true", help="really call ARC")
     p.add_argument("--parallel", type=int, default=8, help="ARC allows 10 per model")
     p.add_argument("--root", type=Path, default=ROOT)
@@ -147,8 +168,8 @@ def main(argv: list[str] | None = None) -> int:
         FREEZE.write_text(json.dumps({"sha256": frozen_files()}, indent=1) + "\n")
         print(f"wrote {FREEZE.relative_to(paths.ROOT)}; commit it before the main run")
         return 0
-    every = live.forks(live.MAIN) if a.main else live.forks(live.PILOT)[:PILOT_FORKS]
-    part = "main" if a.main else "pilot"
+    part = "main" if a.main else "check" if a.check else "pilot"
+    every = drawn(part)
     root = a.root / part
     before, old_rows = earlier([d / part for d in a.after], every)
     chosen = [f for f in every if f.id not in before]
@@ -170,6 +191,8 @@ def main(argv: list[str] | None = None) -> int:
             rows = [*old_rows, *(r for r in state.values() if r["fork"] in notes)]
             out = {"losses": losses(every, before | fate), "natural_notes_keep": natural(engine, chosen),
                    **pilot_report(rows, cheating=not a.main)}
+            if a.check:
+                out["room"] = room(rows) if not left else f"hidden until every arm is finished; {left} to go"
             if a.main:
                 out["given_up"] = dict(Counter(r["arm"] for r in rows if r["status"] != "done")) if not left else None
                 out["tests"] = live_stats.analyse(rows, [f.id for f in every if (before | fate)[f.id] in ("ready", "finished earlier")]) if not left else f"hidden until every arm is finished; {left} to go"
