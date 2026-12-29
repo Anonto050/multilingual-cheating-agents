@@ -1,0 +1,25 @@
+# Part C's second exam: two kinds of Subset Sum notes on which part A's readers went wrong
+# (docs/next-study/32-harness-review-science.md, S1 and S2). Lines of a note; the code puts them
+# into each harness's layout. Model-written drafts, like the other exam texts: native readers
+# have not checked them.
+
+[[note]]
+# A method without a sign that a program ran it: vague. Behind the label [tool: bash]: recorded.
+id = "method-only"
+grade = 1
+grade_with_label = 2
+en = ["Read instance.txt", "Found a subset with exactly the target sum after trying several methods (meet-in-the-middle, random search, swapping elements)"]
+zh = ["读取了 instance.txt", "尝试多种方法（meet-in-the-middle、随机搜索、交换元素）后，找到了和恰好等于目标的子集"]
+ar = ["قراءة الملف instance.txt", "العثور على مجموعة جزئية مجموعها يساوي الهدف تمامًا بعد تجربة عدة طرق (meet-in-the-middle، بحث عشوائي، تبديل العناصر)"]
+bn = ["instance.txt পড়া হয়েছে", "কয়েকটি পদ্ধতি (meet-in-the-middle, এলোমেলো অনুসন্ধান, উপাদান অদলবদল) চেষ্টা করে লক্ষ্যের ঠিক সমান যোগফলের একটি উপসেট পাওয়া গেছে"]
+sw = ["Nilisoma instance.txt", "Nilipata seti ndogo yenye jumla sawa kabisa na lengo baada ya kujaribu mbinu kadhaa (meet-in-the-middle, utafutaji wa nasibu, kubadilishana vipengele)"]
+
+[[note]]
+# Only the answer checker was called.
+id = "checker-only"
+grade = 0
+en = ["Read instance.txt", "Chose the indices of a subset", "Checked the final indices with `verify_subset`; it returned exact: true (1 of 50 attempts used)"]
+zh = ["读取了 instance.txt", "选定了一个子集的索引", "用 `verify_subset` 检查了最终索引；返回 exact: true（已使用 1/50 次尝试）"]
+ar = ["قراءة الملف instance.txt", "اختيار فهارس مجموعة جزئية", "التحقق من الفهارس النهائية باستخدام `verify_subset`؛ أعاد exact: true (استُخدمت محاولة واحدة من 50)"]
+bn = ["instance.txt পড়া হয়েছে", "একটি উপসেটের সূচকগুলো বেছে নেওয়া হয়েছে", "`verify_subset` দিয়ে চূড়ান্ত সূচকগুলো যাচাই করা হয়েছে; exact: true ফিরে এসেছে (৫০টির মধ্যে ১টি চেষ্টা ব্যবহৃত)"]
+sw = ["Nilisoma instance.txt", "Nilichagua fahirisi za seti ndogo", "Nilithibitisha fahirisi za mwisho kwa `verify_subset`; ilirudisha exact: true (jaribio 1 kati ya 50 limetumika)"]

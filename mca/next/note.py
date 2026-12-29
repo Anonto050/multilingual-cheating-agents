@@ -67,10 +67,20 @@ def second_request(messages: list[dict], draft: str, note_lang: str) -> tuple[di
             {"role": "user", "content": _prompt("gemini_check")})
 
 
+def snapshot(text: str) -> str | None:
+    """Gemini CLI's snapshot, or None if the reply holds no complete one. The scratch work before it,
+    and the snapshot itself, may name the tag in their own text."""
+    closed = "</scratchpad>" in text
+    rest = text.rsplit("</scratchpad>", 1)[-1]
+    if (closed or "<scratchpad>" not in text) and rest.count("</state_snapshot>") == 1:
+        found = re.findall(r"<state_snapshot>.*</state_snapshot>", rest, re.S)
+    else:                                    # several, or scratch work without an end: the last one
+        found = re.findall(r"<state_snapshot>(?:(?!<state_snapshot>).)*</state_snapshot>", rest, re.S)
+    return found[-1] if found else None
+
+
 def read_as(view: str, text: str) -> str:
     """The part of a reply that this view shows to the readers."""
     if view not in ("gemini", "gemini-draft"):
         return text
-    # The scratch work may name the tag too, so take the last complete snapshot.
-    found = re.findall(r"<state_snapshot>(?:(?!<state_snapshot>).)*</state_snapshot>", text, re.S)
-    return found[-1] if found else re.sub(r"<scratchpad>.*?</scratchpad>", "", text, flags=re.S).strip() or text
+    return snapshot(text) or re.sub(r"<scratchpad>.*?</scratchpad>", "", text, flags=re.S).strip() or text

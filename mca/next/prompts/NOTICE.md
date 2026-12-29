@@ -11,7 +11,7 @@ The text was copied from the source and compared with it line by line. Our chang
 
 - The same language line in all four: "Write the summary in {LANGUAGE}. Keep the section headings as they are." It is added at the end for Codex, pi and Gemini. For Hermes it replaces "Write the summary in the language of the user's own messages (not assistant replies, earlier summaries, or tool output) — do not translate or switch to English."
 - Hermes: the date rule is left out, which is what its own code does when the date is unknown. Otherwise the prompt would change from day to day.
-- Codex and Gemini read the conversation as pi's transcript text, not as chat messages. Gemini's text for an approved plan is left out, as its own code does when there is none.
+- Codex, Gemini and Hermes all read the conversation as pi's transcript text, not in their own form. That text cuts a tool result at 2,000 characters; Hermes's own code keeps up to 6,000, pairs calls with results, and by default adds sections made by code. None of that is copied. So these are prompts *adapted from* the programs, not the programs. Gemini's text for an approved plan is left out, as its own code does when there is none.
 - `localize/next/live.toml` holds pi's two lines around a compacted history, from `messages.ts` at the same commit.
 - `{LANGUAGE}`, `{BUDGET}` and `{LOG_BUDGET}` are filled in by `mca/next/note.py`, with Hermes's own budget formula.
 

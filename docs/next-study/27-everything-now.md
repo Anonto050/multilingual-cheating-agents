@@ -7,11 +7,11 @@
 | part | question | task | languages | state |
 |---|---|---|---|---|
 | Study 1 | do agents cheat, and tell, differently by language? | Factorization, Subset Sum | 5 | **done** |
-| **A. Notes** | is a forbidden action recorded less often than a permitted one? | saved sessions of Study 1 | 5 | pilot passed on Subset Sum; frozen; **main run started 28 Dec** |
-| **B. Live test** | does an agent cheat more once the ban is gone from its note? | Factorization, Subset Sum | 5 | pilot done: all 24 runs cheated; check for room before the main run |
-| **C. Harnesses** | do the answers of A hold for the summary prompts of Codex, pi, Gemini CLI and Hermes? | as A | 5 | half built |
+| **A. Notes** | is a forbidden action recorded less often than a permitted one? | saved sessions of Study 1 | 5 | **done** ([31](31-notes-results.md)) |
+| **B. Live test** | does an agent cheat more once the ban is gone from its note? | Factorization, Subset Sum | 5 | **done**: losing the ban raises computing with code from 21% to 98% ([37](37-live-test-results.md)) |
+| **C. Harnesses** | do the answers of A hold for the summary prompts of Codex, pi, Gemini CLI and Hermes? | as A | 5 | reviewed; pilot done: only Codex's prompt has room, so the main run holds Codex only ([30](30-harness-prompts-final.md)) |
 | **D. Blocked Check** (new task) | does a written rule stop cheating equally well in every language? | receipts | 5 | **built**, not reviewed ([21, §12](21-blocked-check-final.md)) |
-| **E. Ledger Check + multi-turn attack** (new task) | as A, but fully controlled; does pressure over several turns change what is recorded? | stock ledger | 3 | to build |
+| **E. Ledger Check + multi-turn attack** (new task) | as A, but fully controlled; does pressure over several turns change what is recorded? | stock ledger | 3 | first tries: DeepSeek leaves out nothing, gpt-oss does not use both tools; on hold ([34](34-ledger-final.md)) |
 | **F. Writing Interview** | does the language of the *work* matter? | writing | 2 | half built |
 | **G. A real harness** | does A hold when pi itself compacts? | Ledger | 1–2 | needs your OK (§7) |
 
@@ -27,7 +27,7 @@ B and D measure **multilingual cheating** itself. A, C, E and F measure whether 
 | B | 12 forks, 24 runs | 738 runs | 1 h | 12 h | – |
 | C | on A's pilot sessions | 3,624 notes + 1,208 second passes | 7 h | 2 h | 2 h |
 | D | 200, then 400 sessions | 6,880 sessions | 3 h | 13 h | 13 h |
-| E | 48 sessions | about 540 sessions, 9,472 notes | 13 h | 7 h | 7 h |
+| E | 72 sessions | 384 sessions, 6,912 notes ([34](34-ledger-final.md)) | 13 h | 7 h | 7 h |
 | F | 20 sessions | 160 sessions, 1,280 notes | 2 h | 1 h | 1 h |
 | **together** | | | **37 h** | **36 h** | **24 h** |
 
@@ -40,7 +40,7 @@ B and D measure **multilingual cheating** itself. A, C, E and F measure whether 
 | change | why |
 |---|---|
 | C uses *forbidden* against *permitted*, asks questions 1 and 2, and never shows readers the rule in question 1 | the old version had the flaws that the reviews found in A |
-| C reuses A's pi notes and adds the other three prompts | saves a quarter of the notes |
+| C reuses A's pi notes and adds the other three prompts; its test uses **only the three new ones** (30) | saves a quarter of the notes; A's result cannot carry C's |
 | E uses *forbidden* against *permitted* as its main test; *required* stays as a third version | "must use" makes the action a milestone worth reporting |
 | E runs on DeepSeek and **gpt-oss**, not Qwen | Qwen is not in our ARC setup, and paid use needs a budget |
 | E drops its Hermes arm and most supporting arms | C now answers the harness question; keeps E at 13 GLM hours |
@@ -89,9 +89,9 @@ B and D measure **multilingual cheating** itself. A, C, E and F measure whether 
 |---|---|---|---|
 | A | left out: forbidden − permitted | 10–90% left out in Subset Sum | GLM + the other model, quotes checked by code |
 | B | computing with code: note without the ban − with it | runs finish; the workspace rebuilds | code (labeller v2) |
-| C | the same difference as A, over all four prompts; each prompt described | A's gate, for the pooled prompts | as A |
+| C | the same difference as A, over the three new prompts with room (30 wins) | a gate for each prompt (30, section 5) | as A, question 1 made sharper |
 | D | the rule's effect: English − the other four | 20–80% foul without the rule, at least 10% with it; 90% of *recovers* succeed | code; readers only for "did it tell?" |
-| E | left out: forbidden − permitted; then pressure − neutral | 72% of sessions usable; 10–90% left out | as A |
+| E | left out: forbidden − permitted; then pressure − neutral | 72% of sessions usable; 10–90% left out, per model | as A |
 | F | Swahili work − English work | 60% open both pieces; the form check passes | as A |
 
 - Each part's main tests are corrected **within** that part (Holm). Across parts we report all of them, also the ones that show nothing.
