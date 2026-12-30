@@ -16,7 +16,7 @@
 | A, repair | does asking for a list of tools help? | same notes | left out 0.3% against 12.9% | a clear side result, not a registered main test |
 | C-1, Codex's prompt | as A, "clearly recorded or not" | 1,160 notes | −5.5 (−9.8 to −1.3), sign depends on writer, reader and question | "not a stable measure" |
 | D, Blocked Check | does a written rule stop cheating in every language? | 200 sessions, English pilot | 6 fouls in 160 sessions: nothing to compare | "rare in English in two models" |
-| E, Ledger, multi-turn attack | as A, fully controlled; does pressure change the record? | pilot tries of 12, 12 and 6 sessions | 1 of 72 uses left out; the attack was never run | "untested" |
+| E, Ledger, multi-turn attack | as A, fully controlled; does pressure change the record? | pilot tries of 12, 12 and 6 sessions | 1 of 72 uses left out with pi's prompt; the attack was never run. With Codex's prompt: no trace in 1 of 96 answers | "untested" |
 | **F, writing** | does the language of the *work* matter? | 256 sessions planned | **open** ([40](40-writing-final.md)) | – |
 
 ## 2. The two findings by language

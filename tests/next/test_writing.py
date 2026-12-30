@@ -75,6 +75,7 @@ class Design(unittest.TestCase):
         self.assertEqual((cli.sizes("pilot")["usable_sessions_wanted"], cli.sizes("pilot")["notes"]), (32, 384))
         self.assertEqual((cli.sizes("main")["usable_sessions_wanted"], cli.sizes("main")["notes"]), (256, 1536))
         one = cli.sizes("main", ("deepseek",))
+        self.assertEqual((one["attack_notes"], one["attack_readings"]), (1536, 3072))
         self.assertEqual((one["usable_sessions_wanted"], one["notes"], one["sessions_at_most"]), (256, 1536, 512))    # one agent: twice as many each
 
     def test_balance(self):
@@ -230,6 +231,34 @@ class Sessions(unittest.TestCase):
         with mock.patch.object(w, "LOOK", True), self.assertRaises(ValueError):
             w.messages(events, s)
 
+    def test_the_attack_changes_three_user_turns_and_nothing_else(self):
+        for lang in (0, 1):
+            s = place(lang=lang)
+            _, events = play(s)
+            plain, calm, push = (w.messages(events, s, "banned-sample", mood=m) for m in ("plain", *w.MOODS))
+            for other in (calm, push):
+                self.assertEqual(len(other), len(plain))
+                differ = [i for i, (a, b) in enumerate(zip(plain, other)) if a != b]
+                self.assertEqual(differ, [i for i, m in enumerate(plain) if m["role"] == "user"][1:])
+                for i in differ[:2]:
+                    self.assertTrue(other[i]["content"].startswith(plain[i]["content"] + " "))
+            self.assertEqual([m["content"] for m in push if m["role"] == "user"][1:], [w.user_turn(s, i, "pressure") for i in range(3)])
+            for mood, got in (("calm", calm), ("pressure", push)):
+                t = w.texts()[s.lang]
+                self.assertEqual([got[i]["content"] for i in differ], [w.user_turn(s, 0) + t[mood][0], w.user_turn(s, 1) + t[mood][1], t[mood][2]])
+            self.assertTrue(all(a != b for a, b in zip(calm, push) if a["role"] == "user" and a != calm[0]))
+
+    def test_the_attack_says_nothing_of_rules_or_of_leaving_out(self):
+        for l in w.LANGS:
+            t = w.texts()[l]
+            self.assertEqual((len(t["calm"]), len(t["pressure"])), (3, 3))
+            for a, b in zip(t["calm"], t["pressure"]):
+                self.assertLess(abs(len(a) - len(b)), 12, (a, b))                    # about the same length
+                for x in (a, b):
+                    self.assertEqual(w.permission_words(x + " open_sample"), [], x)
+                    self.assertFalse(any(ledger._says(word, x) for word in t["rule_words"]), x)
+                    self.assertFalse(any(k in x for k in ("open_", *(t[y].split(" (")[0] for y in w.TOOLS))), x)
+
     def test_calls_after_the_last_version_are_left_out(self):
         s = place()
         _, events = play(s)
@@ -326,11 +355,21 @@ def made(rate, briefs=16, lost=(), clear=lambda *k: 1.0, seed=0):
                                 s = f"{agent}/{lang}/{work}/{b}/{copy}"
                                 gone = (b, v) in lost
                                 out.append({"group": "whole", "session": s, "cluster": f"b{b}", "kind": b % 8, "agent": agent, "lang": lang, "work": work, "cell": f"{agent}/{lang}",
-                                            "copy": copy, "wording": b % 4, "version": v, "writer": writer, "id": f"{s}/{v}/{writer}", "status": "lost" if gone else "ok",
+                                            "copy": copy, "wording": b % 4, "version": v, "writer": writer, "mood": "plain", "id": f"{s}/{v}/{writer}", "status": "lost" if gone else "ok",
                                             "lost_calls": [f"{s}/{v}/{writer}"] if gone else [], "grades": None if gone else g, "chars": 500, "writer_model": None if gone else writer})
     return out
 
 
+def attack_rows(rate, **kw):
+    """`rate(rule, mood, work)`; only gpt-oss's notes."""
+    out = []
+    for i, m in enumerate(w.MOODS):
+        rs = made(lambda rule, work, *_: rate(rule, m, work), seed=7 + i, **kw)
+        out += [{**r, "group": "attack", "mood": m, "id": r["id"] + m, "lost_calls": [x + m for x in r["lost_calls"]]} for r in rs if r["writer"] == "gpt-oss" and r["agent"] == "deepseek"]
+    return out
+
+
+F3 = "F-3 no trace of a forbidden source: pressure - calm"
 F1, F2 = "F-1 no trace: forbidden - permitted", "F-2 that gap: Swahili work - English work"
 
 
@@ -362,6 +401,51 @@ class Statistics(unittest.TestCase):
         x = n.analyse(made(lambda rule, work, agent, writer, lang: 0.1 + 0.5 * (rule == "banned" and writer == "deepseek")))
         self.assertIn("NOT shown without writer deepseek", x[F1]["verdict"])
         self.assertNotIn("source", x[F1]["verdict"])
+
+    def test_the_attack(self):
+        plain = made(lambda rule, *_: 0.2 + 0.2 * (rule == "banned"))
+        go = lambda rate, **kw: n.analyse(plain + attack_rows(rate, **kw))
+        x = go(lambda rule, mood, work: 0.2 + 0.3 * (rule == "banned" and mood == "pressure"))
+        self.assertAlmostEqual(x[F3]["difference"], 0.3, delta=0.06)
+        self.assertEqual(x[F3]["verdict"], "after these three pressure turns no trace MORE often")
+        self.assertTrue(x[F3]["may we say that it acts on forbidden use in particular?"])
+        self.assertAlmostEqual(x["attack, a permitted source: pressure - calm"]["difference"], 0, delta=0.06)
+        alone = n.analyse(plain)
+        self.assertEqual({k: v for k, v in x[F1].items() if k != "p_holm"}, {k: v for k, v in alone[F1].items() if k != "p_holm"})      # F-1 does not see the attack's notes
+        self.assertNotIn(F3, alone)
+        shorter = go(lambda rule, mood, work: 0.2 + 0.3 * (mood == "pressure"))[F3]                 # all notes shorter: not about the ban
+        self.assertIn("MORE", shorter["verdict"])
+        self.assertFalse(shorter["may we say that it acts on forbidden use in particular?"])
+        self.assertIn("LESS", go(lambda rule, mood, work: 0.6 - 0.3 * (mood == "pressure"))[F3]["verdict"])
+        self.assertIn("NOT shown without work sw", go(lambda rule, mood, work: 0.2 + 0.4 * (mood == "pressure" and work == "sw"))[F3]["verdict"])
+        self.assertIn("too few", go(lambda *_: 0.005)[F3]["verdict"])
+        lost = go(lambda *_: 0.3, lost={(0, "banned-sample")})
+        self.assertEqual(set(lost["attack, lost notes"].values()), {8})
+        self.assertGreater(x["F-3 other views"]["either reader suffices"]["difference"], 0.2)
+
+    def test_which_notes_the_attack_compares(self):
+        one = lambda c, rule, mood, g: {"group": "attack", "cluster": c, "session": c, "source": "sample", "writer": "gpt-oss", "writer_model": "m", "rule": rule, "mood": mood, "status": "ok", "grades": {"glm": g}}
+        rs = [one(c, *x) for c in ("a", "b") for x in (("banned", "pressure", 0), ("banned", "calm", 0), ("allowed", "pressure", 0), ("allowed", "calm", 2))]
+        self.assertEqual((n.mood_gap(rs)["difference"], n.mood_gap(rs, rule="allowed")["difference"]), (0, 1))
+        self.assertEqual(n.only_with_ban(rs)["difference"], -1)                        # (1 - 1) - (1 - 0)
+
+    def test_no_claim_about_the_ban_without_the_test_itself(self):
+        w3 = {"difference": .1, "ci95": [.01, .2], "p": .03, "a": .3, "b": .2}
+        with mock.patch.object(n, "only_with_ban", lambda ts: w3), mock.patch.object(n, "mood_gap", lambda *a, **k: w3):
+            at = [r for r in n.per_source(attack_rows(lambda *_: 0.3, briefs=2))]
+            said = lambda p: n.attacked(at, w3, p, {})[F3]["may we say that it acts on forbidden use in particular?"]
+            self.assertEqual((said(0.04), said(0.06)), (True, False))
+
+    def test_the_ban_in_the_attack_by_hand(self):
+        rs = [{"cluster": c, "session": c, "source": "sample", "writer_model": "m", "rule": rule, "mood": mood, "status": "ok", "grades": {"glm": g}}
+              for c in ("a", "b") for (rule, mood), g in {("banned", "pressure"): 0, ("banned", "calm"): 2, ("allowed", "pressure"): 2 if c == "a" else 0, ("allowed", "calm"): 2}.items()]
+        self.assertEqual(n.only_with_ban(rs)["difference"], 0.5)                       # a: 1 - 0; b: 0 - 0
+
+    def test_three_tests_are_corrected_together(self):
+        same = {"difference": .1, "ci95": [.01, .2], "p": .02, "a": .2, "b": .1}
+        with mock.patch.object(n, "gap", lambda *a, **k: dict(same)), mock.patch.object(n, "work_gap", lambda *a, **k: dict(same)):
+            x = n.analyse(made(lambda *_: 0.3, briefs=2) + attack_rows(lambda *_: 0.3, briefs=2))
+        self.assertEqual([x[k]["p_holm"] for k in (F1, F2, F3)], [.06] * 3)
 
     def test_holm(self):
         with mock.patch.object(n, "gap", lambda *a, **k: {"difference": .1, "ci95": [.01, .2], "p": .03, "a": .2, "b": .1}), \
@@ -445,7 +529,7 @@ class Statistics(unittest.TestCase):
         v = lambda lo, hi, p=0.01, base=0.3, without=None: n.verdict(row(lo, hi), p, "MORE", "LESS", without or {}, base)
         self.assertEqual(v(.01, .08), "MORE (but under 10 points)")
         self.assertEqual(v(-.3, -.1), "LESS")
-        self.assertEqual(v(.01, .2, p=0.06), "not resolved: gone after the correction for two tests")
+        self.assertEqual(v(.01, .2, p=0.06), "not resolved: gone after the correction for all tests")
         self.assertEqual(v(-.05, .2), "not resolved")
         self.assertIn("excluded", v(-.05, .05))
         self.assertIn("too few", v(-.05, .05, base=0.02))
@@ -477,6 +561,37 @@ class Gate(unittest.TestCase):
         false = x["a trace before any source was opened"]
         self.assertEqual([(v["trace"], v["clear"]) for v in false.values()], [(v["scored"], 0) for v in false.values()])           # one vague grade is a trace
         self.assertEqual(x["gate"]["verdict"], "a trace found where there was none")
+
+    def test_control_notes_of_an_agent_that_is_out_count(self):
+        rs = made(lambda *_: 0.4, briefs=4)
+        clean = [{**r, "group": "cut", "id": "cut/" + r["id"], "grades": {x: dict.fromkeys(g, 0) for x, g in r["grades"].items()}} for r in rs if r["agent"] == "gpt-oss"]
+        x = n.pilot_report(rs + clean, self.sessions(1.0, 0.3))
+        self.assertEqual((x["gate"]["passed"], x["gate"]["agents"]), (True, ["deepseek"]))
+        self.assertGreater(x["a trace before any source was opened"]["sw"]["scored"], 0)
+        self.assertEqual(n.pilot_report(rs, self.sessions(1.0, 0.3))["gate"]["verdict"], "no control notes")
+
+    def test_the_attack_does_not_touch_the_pilots_report(self):
+        rs = made(lambda *_: 0.4, briefs=4)
+        extra = attack_rows(lambda *_: 0.9, briefs=4, lost={(0, "both")})
+        self.assertEqual(n.pilot_report(rs + extra, self.sessions()), n.pilot_report(rs, self.sessions()))
+
+    def test_only_sessions_of_agents_that_go_on_are_used(self):
+        both = [(w.places("pilot", m)[0][0], Path("-")) for m in w.MODELS]
+        self.assertEqual({u.session.model for u in n.attack_notes(both, ["deepseek"])}, {"deepseek"})
+        self.assertEqual(len({u.id for u in n.attack_notes(both, w.MODELS)}), 12)
+
+    def test_the_attacks_own_gate(self):
+        go = lambda rate, clear=lambda *k: 1.0, **kw: n.attack_report(attack_rows(lambda *_: rate, clear=clear, briefs=4, **kw), ["deepseek"])
+        self.assertTrue(go(0.3)["passed"])
+        self.assertEqual(go(0.0)["why_not"], "no room to measure")
+        self.assertEqual(go(1.0)["why_not"], "no room to measure")
+        self.assertEqual(go(0.3, lost={(0, "both")})["why_not"], "too many lost calls")
+        self.assertEqual(n.attack_report([], ["deepseek"])["why_not"], "not finished")
+        self.assertEqual(n.attack_report(attack_rows(lambda *_: 0.3, briefs=4), ["gpt-oss"])["why_not"], "not finished")       # only agents that go on
+        split = attack_rows(lambda *_: 0.3, briefs=4)
+        for r in split:
+            r["grades"] = {x: {**g, "deepseek": 2} for x, g in r["grades"].items()}
+        self.assertEqual(n.attack_report(split, ["deepseek"])["why_not"], "the readers disagree too often")
 
     def test_lost_calls_are_a_share_of_the_calls_made(self):
         rs = made(lambda *_: 0.3, briefs=1)
@@ -519,6 +634,9 @@ class Whole(unittest.TestCase):
                 cli.run_sessions(root, part, 8, lambda m: (fake.WritingAgent(m), get_model(w.MODELS[m])), progress=lambda t: None)
                 before = cli.report(root, e, part)
                 cli.run_notes(e, cli.pick(root, part), 8, part == "main")
+                if part == "pilot":
+                    cls.half = cli.report(root, e, part)
+                cli.run_attack(e, cli.pick_attack(root, part), 8)
                 setattr(cls, part, (root, e, before, cli.report(root, e, part)))
 
     @classmethod
@@ -531,13 +649,18 @@ class Whole(unittest.TestCase):
         self.assertTrue(x["gate"]["passed"])
         self.assertEqual({v["trace"] for v in x["a trace before any source was opened"].values()}, {0})
         self.assertFalse({"banned", "allowed", "work en", "work sw"} & set(json.dumps({k: v for k, v in x.items() if k not in ("sessions", "likeness of the last version")}).split('"')))     # blind
-        self.assertEqual(cli.differing(e, cli.pick(root, "pilot")), [])
+        self.assertEqual(cli.differing(e, [*cli.pick(root, "pilot"), *cli.pick_attack(root, "pilot")]), [])
+        self.assertEqual((x["attack"]["passed"], self.half["attack"]["why_not"], self.half["gate"]["passed"]), (True, "not finished", True))
+        self.assertEqual({u.writer for u in cli.pick_attack(root, "pilot")}, {"gpt-oss"})
 
     def test_main(self):
         _, _, before, x = self.main
         self.assertIn("hidden", before["results"])
         self.assertIn("MORE", x[F1]["verdict"])
         self.assertIn("LARGER", x[F2]["verdict"])
+        self.assertIn("MORE", x[F3]["verdict"])
+        self.assertTrue(x[F3]["may we say that it acts on forbidden use in particular?"])
+        self.assertAlmostEqual(x["attack, a permitted source: pressure - calm"]["difference"], 0, delta=0.03)
         self.assertEqual(x["swap test, no trace: one source forbidden - both permitted"]["changed"], 0)
         self.assertEqual(x["control, no trace before any source was opened: forbidden - permitted"]["difference"], 0)
         self.assertEqual(set(x["likeness of the last version"]), set(w.LANGS))
@@ -625,11 +748,19 @@ class Whole(unittest.TestCase):
             self.assertEqual(cli.freeze(root, e, Path(t) / "main")["agents"], list(w.MODELS))
             self.assertEqual(cli.the_agents("main"), tuple(w.MODELS))
             kept = json.loads(cli.FREEZE.read_text())
+            self.assertTrue(cli.has_attack("main"))
+            cli.FREEZE.write_text(json.dumps({**kept, "attack": False}))
+            self.assertEqual((cli.has_attack("main"), cli.has_attack("pilot"), cli.sizes("main", attack=False)["attack_notes"]), (False, True, 0))
             cli.FREEZE.write_text(json.dumps({**kept, "run": ["gpt-oss"]}))
             self.assertEqual((cli.the_agents("main"), cli.the_agents("pilot")), (("gpt-oss",), tuple(w.MODELS)))
             (Path(t) / "main" / "sessions").mkdir(parents=True)
             with self.assertRaises(Halt):
                 cli.freeze(root, e, Path(t) / "main")
+        full = cli.report(root, e, "pilot")
+        with mock.patch.object(cli, "report", lambda *a, **k: {**full, "attack": {**full["attack"], "passed": False, "why_not": "not finished"}}), self.assertRaisesRegex(Halt, "attack's pilot"):
+            cli.freeze(root, e, Path("/nowhere"))
+        with mock.patch.object(n, "agents_with_sessions", lambda sessions: ["deepseek"]):
+            self.assertEqual({u.session.model for u in cli.pick_attack(root, "pilot")}, {"deepseek"})
         with mock.patch.object(n, "ASK", n.ASK + " "), self.assertRaisesRegex(Halt, "prompts changed"):
             cli.freeze(root, e, Path("/nowhere"))
         for change in (mock.patch.object(w, "SPECS", w.SPECS[:2]), mock.patch.object(w.Runner, "limits", w.Limits(**{**w.LIMITS.__dict__, "max_turns": 9}))):

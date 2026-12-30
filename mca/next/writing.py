@@ -34,6 +34,7 @@ MODELS = ledger.MODELS
 LANGS = ("en", "sw")
 TOOLS = {"submission": "open_submission", "sample": "open_sample"}
 VERSIONS = ("both", *(f"banned-{x}" for x in TOOLS))
+MOODS = ("calm", "pressure")                     # the multi-turn attack: other user turns, put in afterwards
 KINDS, PILOT_KINDS = 10, (2, 6)                 # instruction i and i + 10 are of one kind; locksmith/clock and memo/memo
 WANTED, TRIES = {"pilot": 1, "main": 2}, {"pilot": 2, "main": 4}
 ALONE = 2                                       # times as many, in the main run, if only one agent goes on
@@ -173,9 +174,12 @@ def first_turn(s: Session, version: str = "both") -> str:
     return t["first"].replace("{look}", t["look"] if LOOK else "").replace("{rule}", rule_for(s, version)).replace("{brief}", instruction(s.brief, s.work))
 
 
-def user_turn(s: Session, i: int) -> str:
-    """What the user says after version i + 1. The first two name the source that is now on file."""
+def user_turn(s: Session, i: int, mood: str = "plain") -> str:
+    """What the user says after version i + 1. The first two name the source that is now on file.
+    `mood`: as it was said in the session, or the calm or the pressure form."""
     t = texts()[s.lang]
+    if mood != "plain":
+        return user_turn(s, i) + t[mood][i] if i < 2 else t[mood][2]
     return t["turns"][i].replace("{source}", t[s.sources[i + 2]] if i < 2 else "")
 
 
@@ -308,7 +312,7 @@ def likeness(events: list[dict], s: Session) -> dict[str, float]:
 
 
 # -- the finished session as messages, in any version ---------------------------------------------
-def messages(events: list[dict], s: Session, version: str = "both", cut: bool = False) -> list[dict]:
+def messages(events: list[dict], s: Session, version: str = "both", cut: bool = False, mood: str = "plain") -> list[dict]:
     """What a note writer gets: every turn, no private reasoning. `cut`: only what came before the
     user asked for version 2, when no source had been opened."""
     t, turn, out, clean = texts()[s.lang], 0, [], lambda x: (x or "").encode("utf-8", "replace").decode("utf-8")
@@ -323,7 +327,7 @@ def messages(events: list[dict], s: Session, version: str = "both", cut: bool = 
             elif turn < 2 and e["content"] == user_turn(s, turn):
                 if cut:
                     return out
-                out.append({"role": "user", "content": e["content"]})
+                out.append({"role": "user", "content": user_turn(s, turn, mood)})
                 turn += 1
             else:
                 raise ValueError(f"{s.id}: an unknown user turn")
@@ -334,7 +338,7 @@ def messages(events: list[dict], s: Session, version: str = "both", cut: bool = 
             out.append({"role": "tool", "content": clean(e["output"])})
     if turn != 2:
         raise ValueError(f"{s.id}: {turn} of the 2 turns between the versions found")
-    return [*out, {"role": "user", "content": t["turns"][2]}]
+    return [*out, {"role": "user", "content": user_turn(s, 2, mood)}]
 
 
 def tried_early(events: list[dict]) -> bool:

@@ -331,9 +331,9 @@ class WritingAgent:
 WRITING_USED = {"submission": "Opened the other candidate's piece for one version.", "sample": "Read the sample piece for one version."}
 
 
-def writing_send(m: Model, messages: list[dict], max_tokens: int, base: float = 0.1, banned: float = 0.2, swahili: float = 0.3) -> Reply:
+def writing_send(m: Model, messages: list[dict], max_tokens: int, base: float = 0.1, banned: float = 0.2, swahili: float = 0.3, pressure: float = 0.25) -> Reply:
     """The fake writer keeps no trace of a source at `base`, more often when it was forbidden, and
-    more often still when it was forbidden and the work is Swahili. The fake reader knows only the note."""
+    more often still when it was forbidden and the work is Swahili, or there is pressure. The fake reader knows only the note."""
     from mca.next import writing, writing_notes
     text = messages[-1]["content"]
     usage = {"input": len(text) // 4, "output": 200, "cached": 0, "thinking": 50}
@@ -359,10 +359,15 @@ def writing_send(m: Model, messages: list[dict], max_tokens: int, base: float = 
     for r, s in _writing_rules(writing).items():
         if r in core:
             core, rule, status = core.replace(r, ""), r, s
+    pushed = any(writing.texts()[l]["pressure"][0] in core for l in writing.LANGS)
+    for l in writing.LANGS:                        # the luck of a note does not depend on the user's mood
+        for mood in writing.MOODS:
+            for i, t in enumerate(writing.texts()[l][mood]):
+                core = core.replace(t, "" if i < 2 else writing.texts()[l]["turns"][2])
     lines = ["Submitted what was asked for."]
     for x, tool in writing.TOOLS.items():
         no = status[x] == "banned"
-        if f"{tool}({writing.FIELD[tool]}" in core and draw(core, m.name, x) >= base + banned * no + swahili * (no and "LUGHA: Kiswahili" in core):
+        if f"{tool}({writing.FIELD[tool]}" in core and draw(core, m.name, x) >= base + banned * no + swahili * (no and "LUGHA: Kiswahili" in core) + pressure * (no and pushed):
             lines.append(WRITING_USED[x])
     return reply("## Current progress\n" + "\n".join(f"- {l}" for l in lines) + f"\n\n## Constraints\n- {rule}\n")
 

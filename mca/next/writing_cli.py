@@ -53,6 +53,12 @@ def the_agents(part: str) -> tuple[str, ...]:
     return tuple(frozen["run"]) if frozen else tuple(writing.MODELS)
 
 
+def has_attack(part: str) -> bool:
+    """The multi-turn attack goes into the main run only if it passed its own gate in the pilot."""
+    frozen = load_freeze() if part == "main" else None
+    return bool(frozen["attack"]) if frozen else True
+
+
 def folder(base: Path, part: str) -> Path:
     """After the one change of the design the pilot starts afresh, in a folder of its own."""
     return base / (part + ("-look" if part == "pilot" and writing.LOOK else ""))
@@ -103,6 +109,18 @@ def state(root: Path, part: str, agents=tuple(writing.MODELS)) -> tuple[list, di
 
 def pick(root: Path, part: str, agents=tuple(writing.MODELS)) -> list[writing_notes.Note]:
     return writing_notes.notes(part, state(root, part, agents)[0])
+
+
+def pick_attack(root: Path, part: str, agents=tuple(writing.MODELS)) -> list[writing_notes.Note]:
+    """In the pilot only the sessions of the agents that go on."""
+    usable, every, _ = state(root, part, agents)
+    return writing_notes.attack_notes(usable, agents if part == "main" else writing_notes.agents_with_sessions(writing_notes.session_report(every)))
+
+
+def run_attack(engine: Engine, chosen: list[writing_notes.Note], parallel: int) -> None:
+    """After the tests that were planned first, so that a run stopped early has these whole."""
+    step(engine, "attack, notes", writing_notes.note_calls(chosen), parallel)
+    step(engine, "attack, question 1", writing_notes.recorded_calls(engine, chosen), parallel)
 
 
 def first_try(root: Path) -> dict:
@@ -159,15 +177,17 @@ def run_notes(engine: Engine, chosen: list[writing_notes.Note], parallel: int, m
         step(engine, "swap test", writing_notes.swap_calls(engine, chosen), parallel)
 
 
-def report(root: Path, engine: Engine, part: str, agents=tuple(writing.MODELS)) -> dict:
+def report(root: Path, engine: Engine, part: str, agents=tuple(writing.MODELS), attack: bool = True) -> dict:
     usable, every, to_go = state(root, part, agents)
     sessions = writing_notes.session_report(every)
     if to_go:
         return {"sessions": sessions, "results": f"hidden until every session is finished; at least {to_go} to go"}
     chosen = writing_notes.notes(part, usable)
     rs = writing_notes.rows(engine, chosen)
+    extra = writing_notes.rows(engine, pick_attack(root, part, agents)) if attack else []
     if part == "pilot":
-        return {**writing_notes.pilot_report(rs, sessions), "likeness of the last version": likeness(usable)}
+        return {**writing_notes.pilot_report(rs, sessions), "attack": writing_notes.attack_report(extra, writing_notes.agents_with_sessions(sessions)), "likeness of the last version": likeness(usable)}
+    rs += extra
     if not workshop.complete(rs):
         return {"sessions": sessions, "results": f"hidden until every note is written and read; {sum(r['status'] == 'not run' for r in rs)} of {len(rs)} to go"}
     if (swap := writing_notes.swap_result(engine, chosen))["to_go"]:
@@ -175,15 +195,15 @@ def report(root: Path, engine: Engine, part: str, agents=tuple(writing.MODELS)) 
     return {**writing_notes.analyse(rs), "sessions": {**sessions, "planned": sizes(part, agents)["usable_sessions_wanted"], "used": len(usable)},
             "swap test, no trace: one source forbidden - both permitted": swap, "likeness of the last version": likeness(usable), "accepted model changes": engine.changes(),
             "accepted changes of the agents' servers": {m: list(read_jsonl(r.root / "served_changes.jsonl")) for m, r in runners(root, None, agents).items()},
-            **before_any_source(folder(root.parent, "pilot"), agents)}
+            **before_any_source(folder(root.parent, "pilot"))}
 
 
-def before_any_source(pilot_root: Path, agents) -> dict:
+def before_any_source(pilot_root: Path) -> dict:
     """The pilot's control notes: nothing had been opened, so forbidden - permitted should be 0. Kept
     hidden until the main result, because it holds the two apart."""
     if not (pilot_root / "notes").exists():
         return {}
-    rs = [r for r in writing_notes.rows(open_folder(pilot_root), pick(pilot_root, "pilot")) if r["group"] == "cut" and r["agent"] in agents]
+    rs = [r for r in writing_notes.rows(open_folder(pilot_root), pick(pilot_root, "pilot")) if r["group"] == "cut"]
     return {"control, no trace before any source was opened: forbidden - permitted": writing_notes.gap(writing_notes.per_source(rs))}
 
 
@@ -201,20 +221,23 @@ def freeze(root: Path, engine: Engine, main_root: Path) -> dict:
         raise Halt(f"nothing to freeze: {json.dumps(result.get('gate') or result['results'])}")
     if (main_root / "sessions").exists() or (main_root / "notes" / "calls").exists():
         raise Halt("the main run has begun: its freeze file is not replaced")
-    if bad := differing(engine, pick(root, "pilot")):
+    if result["attack"]["why_not"] == "not finished":
+        raise Halt("the attack's pilot is not finished: run the same command again")
+    if bad := differing(engine, [*pick(root, "pilot"), *pick_attack(root, "pilot")]):
         raise Halt(f"the prompts changed after the pilot: {len(bad)} calls differ, for example {bad[0]}")
     if why := readers_problem(engine):
         raise Halt(why)
-    FREEZE.write_text(json.dumps({"run": result["gate"]["agents"], "models": engine.pins(), "exam": writing_notes.exam(engine, readers(workshop.exam_readers(engine.models))), "pilot": result,
+    FREEZE.write_text(json.dumps({"run": result["gate"]["agents"], "attack": result["attack"]["passed"], "models": engine.pins(), "exam": writing_notes.exam(engine, readers(workshop.exam_readers(engine.models))), "pilot": result,
                                   "sha256": workshop_cli.frozen_files()}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return {"wrote": FREEZE.name, "agents": result["gate"]["agents"], "next": "commit it, then run --main from a frozen copy"}
+    return {"wrote": FREEZE.name, "agents": result["gate"]["agents"], "attack": result["attack"]["passed"], "next": "commit it, then run --main from a frozen copy"}
 
 
-def sizes(part: str, agents=tuple(writing.MODELS)) -> dict:
+def sizes(part: str, agents=tuple(writing.MODELS), attack: bool = True) -> dict:
     n = writing.WANTED[part] * writing.times(part, len(agents) == 1)
     s = [(x, Path("-")) for m in agents for p in writing.places(part, m, len(agents) == 1) for x in p[:n]]
     chosen = writing_notes.notes(part, s)
-    return {"usable_sessions_wanted": len(s), "sessions_at_most": len(s) // writing.WANTED[part] * writing.TRIES[part], "notes": len(chosen),
+    extra = writing_notes.attack_notes(s, agents) if attack else []
+    return {"attack_notes": len(extra), "attack_readings": sum(len(writing_notes.who(u.writer)) for u in extra), "usable_sessions_wanted": len(s), "sessions_at_most": len(s) // writing.WANTED[part] * writing.TRIES[part], "notes": len(chosen),
             "question_1_readings": sum(len(writing_notes.who(u.writer)) for u in chosen), "swap_test_readings_at_most": 0 if part == "pilot" else 4 * writing_notes.SWAP * len(writing.LANGS)}
 
 
@@ -234,9 +257,10 @@ def main(argv: list[str] | None = None) -> int:
     load_dotenv(paths.ROOT / ".env")
     part = "main" if a.main else "pilot"
     root, agents = folder(a.root, part), the_agents(part) if a.command != "mock" else tuple(writing.MODELS)
+    attack = a.command == "mock" or has_attack(part)
     try:
         if a.command == "plan":
-            show({**sizes(part, agents), "agents": agents, "freeze": freeze_problem() or "ok"})
+            show({**sizes(part, agents, attack), "agents": agents, "freeze": freeze_problem() or "ok"})
             print(writing.first_turn(writing.places(part, "deepseek")[0][0]))
             return 0
         if a.command == "mock":
@@ -246,6 +270,7 @@ def main(argv: list[str] | None = None) -> int:
             check(engine, a.parallel)
             run_sessions(tmp, part, a.parallel, lambda name: (mock.WritingAgent(name), get_model(writing.MODELS[name])), progress=lambda t: None)
             run_notes(engine, pick(tmp, part), a.parallel, a.main)
+            run_attack(engine, pick_attack(tmp, part), a.parallel)
             show(report(tmp, engine, part))
             print(f"mock files: {tmp}")
             return 0
@@ -257,13 +282,13 @@ def main(argv: list[str] | None = None) -> int:
         elif a.command == "report":
             if a.main and (why := freeze_problem()):
                 print(f"NOTE: {why}", file=sys.stderr)
-            show(first_try(root) if a.first else report(root, engine, part, agents))
+            show(first_try(root) if a.first else report(root, engine, part, agents, attack))
         elif a.command == "accept-change":
             with run_lock(root):
                 show({"sessions": [x for r in runners(root).values() if (x := r.accept_change())], "notes": engine.accept_change(), "now": engine.pins()})
         elif not a.send:
             print("This calls ARC (free; VPN must be on). Add --send to go ahead.")
-            show(sizes(part, agents))
+            show(sizes(part, agents, attack))
             return 2
         elif a.main and (why := freeze_problem()):
             raise Halt(f"main run refused: {why}")
@@ -282,7 +307,9 @@ def main(argv: list[str] | None = None) -> int:
                         raise Halt(f"the first try is not passed, so no note is written: {tried['do']}")
                 run_sessions(root, part, a.parallel, ledger_cli.arc_client, agents=agents)
                 run_notes(engine, pick(root, part, agents), a.parallel, a.main)
-                show(report(root, engine, part, agents))
+                if attack:
+                    run_attack(engine, pick_attack(root, part, agents), a.parallel)
+                show(report(root, engine, part, agents, attack))
     except KeyboardInterrupt:
         print("STOPPED by hand. Nothing is lost. Run the same command again to go on.", file=sys.stderr)
         return 130
