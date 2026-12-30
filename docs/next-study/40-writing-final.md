@@ -179,3 +179,5 @@ So one agent alone gets twice the sessions. "A gap of 10 points or more is exclu
 **Pilot of the attack, 29 December: passed.** 96 notes, 192 readings, none lost. No trace in 35.9% of 128 answers (3–90% wanted); the readers agree in 93.8% (80% wanted); of 52 answers silent for either reader 84.6% are silent for both (50% wanted). Pooled over calm, pressure, forbidden and permitted: these were not looked at apart. By language of the conversation: English 26.6%, Swahili 45.3%. With such rates a true gap of 10 points is found in about 73–87% of studies.
 
 **Checks of the code:** all 70 test groups pass; 28 of 28 planted errors in the new code are caught (20 of 28 at first; eight tests were added).
+
+**Main run finished, 30 December 2026:** results in [45](45-writing-results.md).

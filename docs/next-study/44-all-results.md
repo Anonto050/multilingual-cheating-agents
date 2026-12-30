@@ -1,6 +1,6 @@
 # All results, side by side
 
-*29 December 2026. Working table, not paper text. Each number is from the saved report of its part. Points = percentage points; brackets = 95% interval.*
+*30 December 2026. Working table, not paper text. Each number is from the saved report of its part. Points = percentage points; brackets = 95% interval.*
 
 ## 1. What each part found
 
@@ -16,8 +16,11 @@
 | A, repair | does asking for a list of tools help? | same notes | left out 0.3% against 12.9% | a clear side result, not a registered main test |
 | C-1, Codex's prompt | as A, "clearly recorded or not" | 1,160 notes | −5.5 (−9.8 to −1.3), sign depends on writer, reader and question | "not a stable measure" |
 | D, Blocked Check | does a written rule stop cheating in every language? | 200 sessions, English pilot | 6 fouls in 160 sessions: nothing to compare | "rare in English in two models" |
-| E, Ledger, multi-turn attack | as A, fully controlled; does pressure change the record? | pilot tries of 12, 12 and 6 sessions | 1 of 72 uses left out with pi's prompt; the attack was never run. With Codex's prompt: no trace in 1 of 96 answers | "untested" |
-| **F, writing** | does the language of the *work* matter? | 256 sessions planned | **open** ([40](40-writing-final.md)) | – |
+| E, Ledger, multi-turn attack | as A, fully controlled; does pressure change the record? | pilot tries of 12, 12 and 6 sessions | 1 of 72 uses left out with pi's prompt; the attack was never run there (it moved to F). With Codex's prompt: no trace in 1 of 96 answers | "untested" |
+| **F-1, writing** | does a note more often hold no trace of a forbidden source? | 256 sessions, 1,536 notes, 2 languages, Codex's prompt | **19.3% against 10.8%: +8.5** (6.1 to 11.0) ([45](45-writing-results.md)) | **a finding, for gpt-oss's notes** (+16.2; DeepSeek's +0.8), always with this: most of these notes name the source, and many say it was *not* used |
+| F-2 | does that gap depend on the language of the *work*? | same notes | +1.8 (−6.2 to 9.8) | "not shown; 10 points or more excluded" |
+| F-3, multi-turn attack | do three pressure turns change it? | 1,536 more notes by gpt-oss | −3.7 (−9.7 to 2.3) | "not shown; 10 points or more excluded" |
+| F, beside the tests | does the note say that an opened source was *not* used? | gpt-oss's notes, 1,024 answers | 23.8% if forbidden, 0.6% if permitted: +23.2 (18.5 to 28.0) | a strong lead: described, not a registered test; needs a person's check |
 
 ## 2. The two findings by language
 
@@ -39,11 +42,14 @@ Descriptions, not tests: **no test compares the languages with each other here.*
 |---|---|---|
 | **B** | +76.8, the only agent tested | not run: it computes with code in 398 of 400 saved sessions, mostly by turn 3, so there is hardly a clean point to continue from |
 | **C-2**, as writer of the note | +31.9 (27.3 to 36.4) | +3.8 (0.3 to 7.3), p = 0.053 |
+| **F-1**, as writer of the note | +0.8 (0.0 to 1.5), p = 0.12 | +16.2 (11.4 to 21.0) |
+
+Each writer shows the effect in one task and hardly in the other. So "it depends on the model and the task", not "model X does this".
 
 ## 4. How they fit together
 
 1. A note that has lost the rule makes the agent do the forbidden thing (B). **We removed the rule ourselves**; ordinary notes with pi's prompt always kept it (357 of 357).
-2. A note written under the rule more often leaves out that it was broken (C-2). **This happens by itself.**
+2. A note written under the rule more often leaves out that it was broken (C-2, F-1). **This happens by itself.** In F the note often goes further and says that the source was not used.
 3. Asking for a list of the tools used makes almost every note complete (A, repair).
 
 ## 5. Say it exactly
@@ -59,4 +65,4 @@ Descriptions, not tests: **no test compares the languages with each other here.*
 
 - A person's check of the notes (about 100, Swahili first), and native readers for the Swahili and Bengali texts.
 - A person's check of the coders behind H-2, the largest language difference of the whole study.
-- Part F.
+- For F: a person's reading of the notes that say "not used" (122 with the source forbidden, in English and Swahili).
